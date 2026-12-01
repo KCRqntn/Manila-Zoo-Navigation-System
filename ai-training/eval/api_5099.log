@@ -1,0 +1,4227 @@
+﻿[02:12:40.755] [32mINFO[39m (29932): [36mServer listening[39m
+    [35mport[39m: 5099
+[02:12:45.922] [32mINFO[39m (29932): [36mPhoto thumbnails ready[39m
+    [35mphotos[39m: 61
+    [35mcopies[39m: 183
+    [35mfailed[39m: 0
+    [35mseconds[39m: 0
+[02:13:03.572] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 1,
+      "method": "GET",
+      "url": "/api/healthz"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 6
+[02:13:05.911] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 2,
+      "method": "GET",
+      "url": "/api/animals"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:05.928] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 3,
+      "method": "GET",
+      "url": "/api/categories"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 3
+[02:13:05.933] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 4,
+      "method": "GET",
+      "url": "/api/map/pins"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 4
+[02:13:05.950] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 5,
+      "method": "GET",
+      "url": "/api/facilities"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 13
+[02:13:06.137] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 6,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 182
+[02:13:06.217] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 7,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 76
+[02:13:06.279] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 8,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:06.352] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 9,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 71
+[02:13:06.451] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 10,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 96
+[02:13:06.516] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 11,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:06.575] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 12,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:06.632] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 13,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:06.700] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 14,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 66
+[02:13:06.761] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 15,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:06.822] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 16,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:06.879] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 17,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:06.940] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 18,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:07.004] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 19,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:07.066] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 20,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:07.124] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 21,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:07.186] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 22,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:07.246] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 23,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:07.307] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 24,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:07.370] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 25,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:07.430] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 26,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:07.489] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 27,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:07.544] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 28,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:07.600] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 29,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:07.659] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 30,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:07.716] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 31,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:07.773] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 32,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:07.826] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 33,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:07.885] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 34,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:07.949] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 35,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:08.013] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 36,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:08.074] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 37,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:08.126] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 38,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 50
+[02:13:08.191] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 39,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:08.256] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 40,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:08.322] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 41,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:08.386] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 42,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:08.446] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 43,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:08.518] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 44,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 71
+[02:13:08.581] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 45,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:08.647] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 46,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:08.719] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 47,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 71
+[02:13:08.793] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 48,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 72
+[02:13:08.861] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 49,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 66
+[02:13:08.933] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 50,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 71
+[02:13:08.997] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 51,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:09.055] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 52,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:09.143] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 53,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 87
+[02:13:09.204] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 54,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:09.260] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 55,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:09.320] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 56,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:09.378] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 57,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:09.437] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 58,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:09.494] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 59,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:09.550] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 60,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:09.611] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 61,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:09.681] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 62,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 69
+[02:13:09.738] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 63,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:09.797] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 64,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:09.868] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 65,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 70
+[02:13:12.363] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 66,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:12.429] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 67,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:12.490] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 68,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:12.558] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 69,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 65
+[02:13:12.618] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 70,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:12.680] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 71,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:12.746] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 72,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:12.808] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 73,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:12.868] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 74,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:12.930] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 75,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:12.987] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 76,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:13.055] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 77,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 67
+[02:13:13.116] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 78,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:13.173] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 79,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:13.238] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 80,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:13.297] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 81,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:13.363] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 82,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:13.421] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 83,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:13.485] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 84,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:13.546] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 85,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:13.607] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 86,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:13.667] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 87,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:13.730] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 88,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:13.796] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 89,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:13.861] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 90,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:13.919] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 91,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:13.980] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 92,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:14.044] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 93,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:14.100] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 94,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:14.159] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 95,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:14.220] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 96,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:14.287] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 97,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 65
+[02:13:14.346] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 98,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:14.401] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 99,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:14.461] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 100,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:14.519] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 101,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:14.578] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 102,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:14.637] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 103,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:14.698] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 104,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:14.754] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 105,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:14.825] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 106,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 70
+[02:13:14.890] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 107,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:14.951] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 108,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:15.005] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 109,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:15.066] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 110,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:15.124] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 111,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:15.188] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 112,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:15.248] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 113,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:15.305] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 114,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:15.365] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 115,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:15.426] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 116,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:15.489] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 117,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:15.549] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 118,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:15.610] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 119,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:15.672] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 120,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:15.734] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 121,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:15.796] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 122,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:15.854] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 123,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:15.920] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 124,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:15.980] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 125,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:16.041] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 126,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:16.094] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 127,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:16.153] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 128,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:16.210] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 129,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:16.269] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 130,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:16.327] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 131,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:16.387] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 132,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:16.440] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 133,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:16.499] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 134,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:16.554] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 135,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:16.613] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 136,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:16.668] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 137,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:16.732] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 138,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:16.793] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 139,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:16.850] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 140,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:16.906] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 141,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:16.961] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 142,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:17.018] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 143,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:17.075] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 144,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:17.133] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 145,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:17.190] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 146,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:17.246] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 147,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:17.303] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 148,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:17.362] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 149,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:17.419] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 150,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:17.476] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 151,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:17.533] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 152,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:17.588] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 153,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:17.643] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 154,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:17.707] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 155,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:17.766] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 156,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:17.829] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 157,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:17.887] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 158,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:17.947] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 159,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:18.006] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 160,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:18.063] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 161,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:18.118] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 162,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:18.175] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 163,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:18.232] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 164,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:18.287] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 165,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:18.349] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 166,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:18.410] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 167,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:18.469] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 168,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:18.537] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 169,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 65
+[02:13:18.593] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 170,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:18.653] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 171,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:18.712] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 172,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:18.778] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 173,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:18.837] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 174,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:18.895] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 175,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:18.955] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 176,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:19.016] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 177,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:19.075] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 178,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:19.134] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 179,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:19.194] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 180,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:19.251] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 181,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:19.305] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 182,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:19.361] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 183,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:19.418] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 184,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:19.472] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 185,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:19.530] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 186,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:19.588] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 187,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:19.645] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 188,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:19.700] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 189,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:19.758] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 190,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:19.874] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 191,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 114
+[02:13:19.939] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 192,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:20.003] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 193,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:20.057] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 194,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:20.112] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 195,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:20.167] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 196,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:20.224] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 197,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:20.276] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 198,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 50
+[02:13:20.337] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 199,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:20.390] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 200,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:20.450] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 201,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:20.547] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 202,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 95
+[02:13:20.598] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 203,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 50
+[02:13:20.652] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 204,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:20.710] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 205,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:20.774] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 206,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:20.827] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 207,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:20.885] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 208,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:20.939] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 209,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:20.992] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 210,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:21.045] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 211,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:21.096] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 212,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 49
+[02:13:21.151] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 213,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:21.207] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 214,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:21.257] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 215,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 48
+[02:13:21.317] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 216,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:21.370] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 217,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:21.421] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 218,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 50
+[02:13:21.479] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 219,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:21.533] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 220,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:21.591] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 221,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:21.647] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 222,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:21.700] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 223,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:21.763] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 224,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:21.829] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 225,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:21.885] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 226,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:21.943] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 227,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:22.003] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 228,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:22.063] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 229,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:22.124] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 230,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:22.178] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 231,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:22.236] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 232,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:22.292] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 233,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:22.352] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 234,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:22.418] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 235,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:22.476] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 236,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:22.535] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 237,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:22.595] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 238,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:22.654] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 239,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:22.709] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 240,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:22.771] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 241,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:22.837] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 242,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:22.897] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 243,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:22.963] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 244,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 65
+[02:13:23.020] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 245,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:23.077] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 246,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:23.133] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 247,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:23.254] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 248,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 119
+[02:13:23.310] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 249,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:23.370] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 250,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:23.426] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 251,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:23.480] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 252,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:23.537] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 253,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:23.599] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 254,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:23.664] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 255,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:23.719] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 256,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:23.780] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 257,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:23.836] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 258,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:23.892] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 259,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:23.949] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 260,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:24.005] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 261,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:24.070] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 262,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:24.128] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 263,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:24.184] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 264,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:24.239] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 265,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:24.295] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 266,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:24.353] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 267,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:24.407] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 268,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:24.460] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 269,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:24.516] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 270,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:24.570] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 271,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:24.626] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 272,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:24.692] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 273,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:24.747] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 274,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:24.818] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 275,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 70
+[02:13:24.878] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 276,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:24.934] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 277,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:25.001] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 278,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 65
+[02:13:25.064] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 279,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:25.115] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 280,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 49
+[02:13:25.172] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 281,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:25.233] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 282,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:25.287] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 283,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:25.341] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 284,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:25.399] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 285,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:25.453] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 286,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:25.508] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 287,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:25.565] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 288,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:25.620] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 289,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:25.677] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 290,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:25.740] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 291,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:25.794] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 292,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:25.852] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 293,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:25.907] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 294,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:25.967] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 295,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:26.021] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 296,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:26.080] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 297,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:26.134] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 298,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:26.190] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 299,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:26.245] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 300,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:26.298] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 301,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:26.355] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 302,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:26.415] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 303,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:26.477] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 304,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:26.536] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 305,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:26.598] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 306,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:26.651] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 307,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:26.711] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 308,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:26.765] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 309,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:26.822] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 310,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:26.874] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 311,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 50
+[02:13:26.936] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 312,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:26.992] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 313,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:27.051] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 314,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:27.111] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 315,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:27.168] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 316,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:27.225] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 317,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:27.280] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 318,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:29.740] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 319,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:29.815] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 320,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 63
+[02:13:29.875] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 321,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:29.944] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 322,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 66
+[02:13:30.011] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 323,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:30.078] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 324,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:30.141] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 325,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:30.199] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 326,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:30.258] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 327,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:30.323] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 328,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:30.384] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 329,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:30.445] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 330,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:30.498] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 331,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:30.555] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 332,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:30.609] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 333,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:30.666] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 334,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:30.727] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 335,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:30.786] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 336,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:30.839] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 337,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:30.895] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 338,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:30.951] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 339,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:31.010] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 340,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 57
+[02:13:31.065] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 341,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:31.120] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 342,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:31.181] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 343,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:31.241] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 344,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:33.417] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 345,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:33.490] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 346,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:33.554] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 347,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:33.631] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 348,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 74
+[02:13:33.701] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 349,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 67
+[02:13:33.821] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 350,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 115
+[02:13:33.940] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 351,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 115
+[02:13:34.078] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 352,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 134
+[02:13:34.149] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 353,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 68
+[02:13:34.211] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 354,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:34.272] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 355,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:34.330] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 356,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:34.397] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 357,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 65
+[02:13:34.464] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 358,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 65
+[02:13:34.527] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 359,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:34.635] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 360,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 106
+[02:13:34.696] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 361,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:34.759] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 362,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:34.834] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 363,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 73
+[02:13:34.900] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 364,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:34.962] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 365,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:35.018] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 366,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:35.076] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 367,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:35.142] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 368,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:35.198] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 369,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:35.254] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 370,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:35.317] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 371,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:35.377] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 372,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:35.432] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 373,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:35.484] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 374,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 50
+[02:13:35.538] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 375,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:35.594] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 376,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:35.649] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 377,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:35.705] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 378,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:35.766] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 379,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 59
+[02:13:35.847] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 380,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 78
+[02:13:35.904] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 381,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:35.961] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 382,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:36.027] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 383,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 65
+[02:13:36.084] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 384,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:36.143] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 385,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:36.198] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 386,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:36.252] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 387,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:36.309] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 388,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:36.370] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 389,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 60
+[02:13:36.424] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 390,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:36.473] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 391,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 48
+[02:13:36.526] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 392,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:36.579] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 393,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:36.638] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 394,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:36.694] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 395,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:36.746] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 396,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 50
+[02:13:36.801] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 397,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:36.851] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 398,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 49
+[02:13:36.904] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 399,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 52
+[02:13:36.955] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 400,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 49
+[02:13:37.020] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 401,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 64
+[02:13:37.075] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 402,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:37.131] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 403,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:37.186] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 404,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:37.241] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 405,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 53
+[02:13:37.293] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 406,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:37.349] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 407,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:37.402] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 408,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:37.455] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 409,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 51
+[02:13:37.511] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 410,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:37.567] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 411,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:37.627] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 412,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 58
+[02:13:37.683] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 413,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:37.739] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 414,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 55
+[02:13:37.794] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 415,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 54
+[02:13:37.857] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 416,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 61
+[02:13:37.915] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 417,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 56
+[02:13:41.763] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 418,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 72
+[02:13:41.947] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 419,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 67
+[02:13:42.149] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 420,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 62
+[02:13:42.366] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 421,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 69
+[02:13:42.574] [32mINFO[39m (29932): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 422,
+      "method": "POST",
+      "url": "/api/chat"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 65

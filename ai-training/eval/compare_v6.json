@@ -1,0 +1,533 @@
+{
+  "shared_test_size": 198,
+  "results": [
+    {
+      "model": "Defense day (2026-10-17 checkpoint, 10 intents)",
+      "path": "models_previous_2026-10-30",
+      "accuracy": 0.7929,
+      "macro_precision": 0.7914,
+      "macro_recall": 0.8029,
+      "macro_f1": 0.7734,
+      "regressions": {
+        "Where is the dog?": "navigation (0.98)",
+        "Magkano ang tickets?": "tickets (0.97)",
+        "Saan makikita ang aso?": "facilities (0.78)",
+        "Nasaan yung dog?": "emergency (0.51)",
+        "Magkano ang ticket?": "tickets (0.97)"
+      }
+    },
+    {
+      "model": "Before (v5, 2026-11-13, 12 intents)",
+      "path": "models",
+      "accuracy": 0.8333,
+      "macro_precision": 0.8378,
+      "macro_recall": 0.8303,
+      "macro_f1": 0.8193,
+      "regressions": {
+        "Where is the dog?": "animal_location (0.98)",
+        "Magkano ang tickets?": "tickets (0.98)",
+        "Saan makikita ang aso?": "animal_location (0.99)",
+        "Nasaan yung dog?": "animal_location (0.98)",
+        "Magkano ang ticket?": "tickets (0.98)"
+      }
+    },
+    {
+      "model": "After (v6, 20 intents)",
+      "path": "models_v6",
+      "accuracy": 0.8939,
+      "macro_precision": 0.8974,
+      "macro_recall": 0.8789,
+      "macro_f1": 0.8837,
+      "regressions": {
+        "Where is the dog?": "ANIMAL_LOCATION (0.99)",
+        "Magkano ang tickets?": "TICKET_PRICE (0.99)",
+        "Saan makikita ang aso?": "ANIMAL_LOCATION (0.99)",
+        "Nasaan yung dog?": "ANIMAL_LOCATION (0.99)",
+        "Magkano ang ticket?": "TICKET_PRICE (0.99)"
+      }
+    }
+  ],
+  "errors": {
+    "Defense day (2026-10-17 checkpoint, 10 intents)": [
+      {
+        "text": "Saan makikita ang aso?",
+        "expected": "animal_location",
+        "predicted": "facilities"
+      },
+      {
+        "text": "Nasaan yung dog?",
+        "expected": "animal_location",
+        "predicted": "emergency"
+      },
+      {
+        "text": "Do you guys have a giraffe?",
+        "expected": "animal_location",
+        "predicted": "animal_info"
+      },
+      {
+        "text": "Meron ba kayong elepante?",
+        "expected": "animal_location",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "Is there a panda in this zoo?",
+        "expected": "animal_location",
+        "predicted": "facilities"
+      },
+      {
+        "text": "Hanapin ko yung pusa saan?",
+        "expected": "animal_location",
+        "predicted": "greeting"
+      },
+      {
+        "text": "Ano ang kinakain ng aso?",
+        "expected": "animal_info",
+        "predicted": "general"
+      },
+      {
+        "text": "What's on the menu for the crocodiles?",
+        "expected": "animal_info",
+        "predicted": "events"
+      },
+      {
+        "text": "At what time do the tigers get their food?",
+        "expected": "animal_info",
+        "predicted": "events"
+      },
+      {
+        "text": "Pinapakain ba ng karne ang sawa?",
+        "expected": "animal_info",
+        "predicted": "general"
+      },
+      {
+        "text": "feeding time ng zebra kailan",
+        "expected": "animal_info",
+        "predicted": "events"
+      },
+      {
+        "text": "In the wild where do zebras roam?",
+        "expected": "animal_info",
+        "predicted": "navigation"
+      },
+      {
+        "text": "Saan sa mundo nakatira ang capybara?",
+        "expected": "animal_info",
+        "predicted": "navigation"
+      },
+      {
+        "text": "Do eagles live in mountains?",
+        "expected": "animal_info",
+        "predicted": "navigation"
+      },
+      {
+        "text": "Anong klaseng lugar ang tirahan ng buwaya?",
+        "expected": "animal_info",
+        "predicted": "facilities"
+      },
+      {
+        "text": "Which continent are ostriches from?",
+        "expected": "animal_info",
+        "predicted": "navigation"
+      },
+      {
+        "text": "Gaano kahaba ang sawa?",
+        "expected": "animal_info",
+        "predicted": "general"
+      },
+      {
+        "text": "How heavy is a dog?",
+        "expected": "animal_info",
+        "predicted": "general"
+      },
+      {
+        "text": "Are there free days?",
+        "expected": "tickets",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "nasaan ang first aid",
+        "expected": "facilities",
+        "predicted": "emergency"
+      },
+      {
+        "text": "Where do I get out of the zoo?",
+        "expected": "facilities",
+        "predicted": "navigation"
+      },
+      {
+        "text": "Saan may upuan para makapagpahinga?",
+        "expected": "facilities",
+        "predicted": "tickets"
+      },
+      {
+        "text": "Paano pumunta sa CR galing dito?",
+        "expected": "navigation",
+        "predicted": "facilities"
+      },
+      {
+        "text": "Ituro mo nga ang daan sa Primates",
+        "expected": "navigation",
+        "predicted": "animal_info"
+      },
+      {
+        "text": "Ilang minutong lakad papunta sa zebra?",
+        "expected": "navigation",
+        "predicted": "animal_info"
+      },
+      {
+        "text": "can i bring my puppy inside",
+        "expected": "general",
+        "predicted": "emergency"
+      },
+      {
+        "text": "thank you so much",
+        "expected": "greeting",
+        "predicted": "general"
+      },
+      {
+        "text": "Ok salamat sa tulong",
+        "expected": "greeting",
+        "predicted": "emergency"
+      },
+      {
+        "text": "good eve",
+        "expected": "greeting",
+        "predicted": "general"
+      },
+      {
+        "text": "bye bye",
+        "expected": "greeting",
+        "predicted": "general"
+      },
+      {
+        "text": "What are you?",
+        "expected": "greeting",
+        "predicted": "general"
+      },
+      {
+        "text": "When did Manila Zoo first open?",
+        "expected": "general",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "How many animals live here?",
+        "expected": "general",
+        "predicted": "animal_info"
+      },
+      {
+        "text": "How many hours do we need to see everything?",
+        "expected": "general",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "Kailan ang best time pumunta?",
+        "expected": "general",
+        "predicted": "events"
+      },
+      {
+        "text": "What's 12 times 8?",
+        "expected": "out_of_scope",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "Where is the nearest LRT station?",
+        "expected": "out_of_scope",
+        "predicted": "parking"
+      },
+      {
+        "text": "Sino ang nanalo sa eleksyon?",
+        "expected": "out_of_scope",
+        "predicted": "animal_info"
+      },
+      {
+        "text": "Saan may Jollibee malapit?",
+        "expected": "out_of_scope",
+        "predicted": "navigation"
+      },
+      {
+        "text": "Anong bus papuntang Cubao?",
+        "expected": "out_of_scope",
+        "predicted": "parking"
+      },
+      {
+        "text": "write a story about dragons",
+        "expected": "out_of_scope",
+        "predicted": "animal_info"
+      }
+    ],
+    "Before (v5, 2026-11-13, 12 intents)": [
+      {
+        "text": "I'm looking for the tigers",
+        "expected": "animal_location",
+        "predicted": "emergency"
+      },
+      {
+        "text": "Is the Philippine eagle somewhere here?",
+        "expected": "animal_location",
+        "predicted": "animal_info"
+      },
+      {
+        "text": "Do you guys have a giraffe?",
+        "expected": "animal_location",
+        "predicted": "animal_info"
+      },
+      {
+        "text": "Meron ba kayong elepante?",
+        "expected": "animal_location",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "Is there a panda in this zoo?",
+        "expected": "animal_location",
+        "predicted": "facilities"
+      },
+      {
+        "text": "Ano ba talaga ang kalangay?",
+        "expected": "animal_info",
+        "predicted": "general"
+      },
+      {
+        "text": "What's on the menu for the crocodiles?",
+        "expected": "animal_info",
+        "predicted": "general"
+      },
+      {
+        "text": "Saan sa mundo nakatira ang capybara?",
+        "expected": "animal_info",
+        "predicted": "animal_location"
+      },
+      {
+        "text": "Taga saan ba talaga ang tigre?",
+        "expected": "animal_info",
+        "predicted": "animal_location"
+      },
+      {
+        "text": "Does the owl stay awake at night?",
+        "expected": "animal_info",
+        "predicted": "general"
+      },
+      {
+        "text": "How expensive is it to visit?",
+        "expected": "tickets",
+        "predicted": "out_of_scope"
+      },
+      {
+        "text": "Can my grandfather get in free with his OSCA ID?",
+        "expected": "tickets",
+        "predicted": "out_of_scope"
+      },
+      {
+        "text": "Are there free days?",
+        "expected": "tickets",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "When is the latest I can enter?",
+        "expected": "zoo_hours",
+        "predicted": "events"
+      },
+      {
+        "text": "I'm hungry where can I buy something",
+        "expected": "facilities",
+        "predicted": "emergency"
+      },
+      {
+        "text": "nasaan ang first aid",
+        "expected": "facilities",
+        "predicted": "emergency"
+      },
+      {
+        "text": "Where do I get out of the zoo?",
+        "expected": "facilities",
+        "predicted": "navigation"
+      },
+      {
+        "text": "Where can my kids play?",
+        "expected": "facilities",
+        "predicted": "events"
+      },
+      {
+        "text": "Saan may upuan para makapagpahinga?",
+        "expected": "facilities",
+        "predicted": "tickets"
+      },
+      {
+        "text": "thank you so much",
+        "expected": "greeting",
+        "predicted": "general"
+      },
+      {
+        "text": "Ok salamat sa tulong",
+        "expected": "greeting",
+        "predicted": "general"
+      },
+      {
+        "text": "good eve",
+        "expected": "greeting",
+        "predicted": "general"
+      },
+      {
+        "text": "bye bye",
+        "expected": "greeting",
+        "predicted": "general"
+      },
+      {
+        "text": "What are you?",
+        "expected": "greeting",
+        "predicted": "general"
+      },
+      {
+        "text": "When did Manila Zoo first open?",
+        "expected": "general",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "How large is Manila Zoo in hectares?",
+        "expected": "general",
+        "predicted": "out_of_scope"
+      },
+      {
+        "text": "How many animals live here?",
+        "expected": "general",
+        "predicted": "animal_info"
+      },
+      {
+        "text": "How many hours do we need to see everything?",
+        "expected": "general",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "Is it worth going to Manila Zoo?",
+        "expected": "general",
+        "predicted": "out_of_scope"
+      },
+      {
+        "text": "Kailan ang best time pumunta?",
+        "expected": "general",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "Is it going to be sunny tomorrow?",
+        "expected": "out_of_scope",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "Sino ang nanalo sa eleksyon?",
+        "expected": "out_of_scope",
+        "predicted": "tickets"
+      },
+      {
+        "text": "jjjjjj",
+        "expected": "out_of_scope",
+        "predicted": "general"
+      }
+    ],
+    "After (v6, 20 intents)": [
+      {
+        "text": "I'm looking for the tigers",
+        "expected": "animal_location",
+        "predicted": "navigation"
+      },
+      {
+        "text": "Hanapin ko yung pusa saan?",
+        "expected": "animal_location",
+        "predicted": "emergency"
+      },
+      {
+        "text": "How expensive is it to visit?",
+        "expected": "tickets",
+        "predicted": "general"
+      },
+      {
+        "text": "Hanggang kailan pwede pumasok mamayang hapon?",
+        "expected": "zoo_hours",
+        "predicted": "navigation"
+      },
+      {
+        "text": "When is the latest I can enter?",
+        "expected": "zoo_hours",
+        "predicted": "out_of_scope"
+      },
+      {
+        "text": "I'm hungry where can I buy something",
+        "expected": "facilities",
+        "predicted": "out_of_scope"
+      },
+      {
+        "text": "Is there a souvenir store?",
+        "expected": "facilities",
+        "predicted": "VISITOR_SERVICES"
+      },
+      {
+        "text": "Where do I get out of the zoo?",
+        "expected": "facilities",
+        "predicted": "navigation"
+      },
+      {
+        "text": "Ituro mo nga ang daan sa Primates",
+        "expected": "navigation",
+        "predicted": "EXHIBIT_INFORMATION"
+      },
+      {
+        "text": "Is there a wheelchair route to the aviary?",
+        "expected": "navigation",
+        "predicted": "VISITOR_SERVICES"
+      },
+      {
+        "text": "Is it okay to throw food to the ducks?",
+        "expected": "general",
+        "predicted": "animal_info"
+      },
+      {
+        "text": "Pwede ba ang drone dito?",
+        "expected": "general",
+        "predicted": "parking"
+      },
+      {
+        "text": "good eve",
+        "expected": "greeting",
+        "predicted": "events"
+      },
+      {
+        "text": "When did Manila Zoo first open?",
+        "expected": "general",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "How many animals live here?",
+        "expected": "general",
+        "predicted": "EXHIBIT_INFORMATION"
+      },
+      {
+        "text": "How many hours do we need to see everything?",
+        "expected": "general",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "Is it going to be sunny tomorrow?",
+        "expected": "out_of_scope",
+        "predicted": "zoo_hours"
+      },
+      {
+        "text": "Sino ang nanalo sa eleksyon?",
+        "expected": "out_of_scope",
+        "predicted": "EXHIBIT_INFORMATION"
+      },
+      {
+        "text": "Tell me about Singapore Zoo",
+        "expected": "out_of_scope",
+        "predicted": "general"
+      },
+      {
+        "text": "jjjjjj",
+        "expected": "out_of_scope",
+        "predicted": "greeting"
+      },
+      {
+        "text": "write a story about dragons",
+        "expected": "out_of_scope",
+        "predicted": "animal_info"
+      }
+    ]
+  }
+}

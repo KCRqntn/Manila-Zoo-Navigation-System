@@ -581,6 +581,11 @@ ALTER TABLE map_paths ADD CONSTRAINT map_paths_kind_check CHECK (kind IN ('walkw
 UPDATE map_paths SET kind = 'bridge' WHERE name = 'Lagoon footbridge';
 ALTER TABLE facilities ADD COLUMN IF NOT EXISTS is_active boolean NOT NULL DEFAULT true;`,
   },
+  {
+    // Announcements can carry a banner or photo (optional), shown on the visitor home page
+    id: "2026-11-21-01-announcement-images",
+    sql: `ALTER TABLE announcements ADD COLUMN IF NOT EXISTS image_url text;`,
+  },
 ];
 
 export async function runMigrations(): Promise<string[]> {

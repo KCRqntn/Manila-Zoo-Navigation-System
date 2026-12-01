@@ -1,0 +1,342 @@
+{
+  "api": "http://127.0.0.1:5000/api",
+  "ran_at": "2026-11-25T05:46:38.519Z",
+  "passed": 20,
+  "total": 26,
+  "rows": [
+    {
+      "conversation": "Screenshot: lion then dog (no question mark)",
+      "question": "Where is the lion?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The African Lion is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "Screenshot: lion then dog (no question mark)",
+      "question": "Where is the dog",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The African Lion is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": false,
+      "problems": [
+        "reply lacks /no .*dog.* in the Manila Zoo database|walang .*aso.* sa database ng Manila Zoo|couldn't find \"(dog|aso)\"|wala akong nakitang \"(dog|aso)\"/i",
+        "reply repeats/has unrelated /Lion|Tiger|Crocodile|Apex Predators|Outdoor Reptile/",
+        "Show on map points to Apex Predators"
+      ]
+    },
+    {
+      "conversation": "TEST 1",
+      "question": "Where is the lion?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The African Lion is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 1",
+      "question": "Where is the dog?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The African Lion is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": false,
+      "problems": [
+        "reply lacks /no .*dog.* in the Manila Zoo database|walang .*aso.* sa database ng Manila Zoo|couldn't find \"(dog|aso)\"|wala akong nakitang \"(dog|aso)\"/i",
+        "reply repeats/has unrelated /Lion|Tiger|Crocodile|Apex Predators|Outdoor Reptile/",
+        "Show on map points to Apex Predators"
+      ]
+    },
+    {
+      "conversation": "TEST 1",
+      "question": "Where is the tiger?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The White Bengal Tiger is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 1",
+      "question": "Where is the crocodile?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Outdoor Reptiles",
+      "reply": "The Saltwater Crocodile is in the Outdoor Reptiles exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 2",
+      "question": "Where is the dog?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": null,
+      "reply": "Sorry, I couldn't find \"dog\" in the Manila Zoo database. See the Animals page for the full list.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 2",
+      "question": "How much is the ticket?",
+      "expected_intent": "TICKET_PRICE",
+      "predicted_intent": "tickets",
+      "bert": null,
+      "entities": null,
+      "show_on_map": null,
+      "reply": "Manila Zoo admission rates:\n• Adults and children 3 years old and above: ₱150 (Manila residents) / ₱300 (non-Manila residents)\n• Students: ₱100 (Manila residents) / ₱200 (non-Manila residents) — Valid ID required\n• Senior citizens and PWDs (20% discount): ₱120 (Manila residents) / ₱240 (non-Manila residents) — Valid ID required\n• Children 2 years old and below: Free — Registration not required\n• Manila LGU employees and teachers under the Manila Division of City Schools: ₱100 — Valid ID required\n• Senior citizens of Manila with a valid OSCA ID (Wednesdays): Free (Manila residents) — Free every Wednesday\nDiscounted visitors must show a valid ID at the entrance. (Last verified: 2026-10-19)",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 2",
+      "question": "What time does the zoo open?",
+      "expected_intent": "OPERATING_HOURS",
+      "predicted_intent": "zoo_hours",
+      "bert": null,
+      "entities": null,
+      "show_on_map": null,
+      "reply": "Manila Zoo is open every day.\n• Tuesdays to Sundays: 9:00 AM – 8:00 PM\n• Holidays: 9:00 AM – 8:00 PM\n• Mondays (including Monday holidays): 11:00 AM – 8:00 PM\nLast entry of visitors is at 6:00 PM.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 2",
+      "question": "Where is the lion?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The African Lion is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 3",
+      "question": "Nasaan ang leon?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "Ang African Lion ay nasa Apex Predators exhibit. Itanong ang \"Paano pumunta doon?\" para sa direksyon.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 3",
+      "question": "Saan makikita ang aso?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "Ang African Lion ay nasa Apex Predators exhibit. Itanong ang \"Paano pumunta doon?\" para sa direksyon.",
+      "pass": false,
+      "problems": [
+        "reply lacks /no .*dog.* in the Manila Zoo database|walang .*aso.* sa database ng Manila Zoo|couldn't find \"(dog|aso)\"|wala akong nakitang \"(dog|aso)\"/i",
+        "reply repeats/has unrelated /Lion|Apex Predators/",
+        "Show on map points to Apex Predators"
+      ]
+    },
+    {
+      "conversation": "TEST 3",
+      "question": "Magkano ang tickets?",
+      "expected_intent": "TICKET_PRICE",
+      "predicted_intent": "tickets",
+      "bert": null,
+      "entities": null,
+      "show_on_map": null,
+      "reply": "Presyo ng pagpasok sa Manila Zoo:\n• Adults and children 3 years old and above: ₱150 (residente ng Maynila) / ₱300 (hindi residente ng Maynila)\n• Students: ₱100 (residente ng Maynila) / ₱200 (hindi residente ng Maynila) — Valid ID required\n• Senior citizens and PWDs (20% discount): ₱120 (residente ng Maynila) / ₱240 (hindi residente ng Maynila) — Valid ID required\n• Children 2 years old and below: Libre — Registration not required\n• Manila LGU employees and teachers under the Manila Division of City Schools: ₱100 — Valid ID required\n• Senior citizens of Manila with a valid OSCA ID (Wednesdays): Libre (residente ng Maynila) — Free every Wednesday\nMagpakita ng valid ID sa pasukan kung may diskwento. (Huling beripikasyon: 2026-10-19)",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 3",
+      "question": "Anong oras nagbubukas ang zoo?",
+      "expected_intent": "OPERATING_HOURS",
+      "predicted_intent": "zoo_hours",
+      "bert": null,
+      "entities": null,
+      "show_on_map": null,
+      "reply": "Bukas ang Manila Zoo araw-araw.\n• Martes hanggang Linggo: 9:00 AM – 8:00 PM\n• Mga holiday: 9:00 AM – 8:00 PM\n• Lunes (kasama ang holiday na tumapat sa Lunes): 11:00 AM – 8:00 PM\nAng huling pagpasok ng mga bisita ay 6:00 PM.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 4",
+      "question": "Where is the lion?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The African Lion is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 4",
+      "question": "Where is the dog?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The African Lion is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": false,
+      "problems": [
+        "reply lacks /no .*dog.* in the Manila Zoo database|walang .*aso.* sa database ng Manila Zoo|couldn't find \"(dog|aso)\"|wala akong nakitang \"(dog|aso)\"/i",
+        "reply repeats/has unrelated /Lion|Tiger|Crocodile|Apex Predators|Outdoor Reptile/",
+        "Show on map points to Apex Predators"
+      ]
+    },
+    {
+      "conversation": "TEST 4",
+      "question": "Where is the lion again?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The African Lion is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "TEST 4",
+      "question": "Where is the dog again?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": null,
+      "reply": "Sorry, I couldn't find \"dog again\" in the Manila Zoo database. See the Animals page for the full list.",
+      "pass": false,
+      "problems": [
+        "reply lacks /no .*dog.* in the Manila Zoo database|walang .*aso.* sa database ng Manila Zoo|couldn't find \"(dog|aso)\"|wala akong nakitang \"(dog|aso)\"/i"
+      ]
+    },
+    {
+      "conversation": "Extra: hours then tickets (the defense ticket question after a schedule question)",
+      "question": "What time does the zoo open?",
+      "expected_intent": "OPERATING_HOURS",
+      "predicted_intent": "zoo_hours",
+      "bert": null,
+      "entities": null,
+      "show_on_map": null,
+      "reply": "Manila Zoo is open every day.\n• Tuesdays to Sundays: 9:00 AM – 8:00 PM\n• Holidays: 9:00 AM – 8:00 PM\n• Mondays (including Monday holidays): 11:00 AM – 8:00 PM\nLast entry of visitors is at 6:00 PM.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "Extra: hours then tickets (the defense ticket question after a schedule question)",
+      "question": "Magkano ang tickets?",
+      "expected_intent": "TICKET_PRICE",
+      "predicted_intent": "tickets",
+      "bert": null,
+      "entities": null,
+      "show_on_map": null,
+      "reply": "Presyo ng pagpasok sa Manila Zoo:\n• Adults and children 3 years old and above: ₱150 (residente ng Maynila) / ₱300 (hindi residente ng Maynila)\n• Students: ₱100 (residente ng Maynila) / ₱200 (hindi residente ng Maynila) — Valid ID required\n• Senior citizens and PWDs (20% discount): ₱120 (residente ng Maynila) / ₱240 (hindi residente ng Maynila) — Valid ID required\n• Children 2 years old and below: Libre — Registration not required\n• Manila LGU employees and teachers under the Manila Division of City Schools: ₱100 — Valid ID required\n• Senior citizens of Manila with a valid OSCA ID (Wednesdays): Libre (residente ng Maynila) — Free every Wednesday\nMagpakita ng valid ID sa pasukan kung may diskwento. (Huling beripikasyon: 2026-10-19)",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "Extra: hours then tickets (the defense ticket question after a schedule question)",
+      "question": "Magkano ang tickets bukas?",
+      "expected_intent": "TICKET_PRICE",
+      "predicted_intent": "tickets",
+      "bert": null,
+      "entities": null,
+      "show_on_map": null,
+      "reply": "Presyo ng pagpasok sa Manila Zoo:\n• Adults and children 3 years old and above: ₱150 (residente ng Maynila) / ₱300 (hindi residente ng Maynila)\n• Students: ₱100 (residente ng Maynila) / ₱200 (hindi residente ng Maynila) — Valid ID required\n• Senior citizens and PWDs (20% discount): ₱120 (residente ng Maynila) / ₱240 (hindi residente ng Maynila) — Valid ID required\n• Children 2 years old and below: Libre — Registration not required\n• Manila LGU employees and teachers under the Manila Division of City Schools: ₱100 — Valid ID required\n• Senior citizens of Manila with a valid OSCA ID (Wednesdays): Libre (residente ng Maynila) — Free every Wednesday\nMagpakita ng valid ID sa pasukan kung may diskwento. (Huling beripikasyon: 2026-10-19)",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "Extra: follow-ups that SHOULD use the previous animal still work",
+      "question": "Where is the lion?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The African Lion is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "Extra: follow-ups that SHOULD use the previous animal still work",
+      "question": "What does it eat?",
+      "expected_intent": "ANIMAL_DIET",
+      "predicted_intent": "animal_info",
+      "bert": null,
+      "entities": null,
+      "show_on_map": null,
+      "reply": "The African Lion eats hunts for almost any large herbivorous animals except adult elephants, Hippopotamus and Rhinoceroses.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "Extra: follow-ups that SHOULD use the previous animal still work",
+      "question": "How do I get there?",
+      "expected_intent": "NAVIGATION",
+      "predicted_intent": "navigation",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "Here's how to get to Apex Predators from Welcome Gate (about 207 m, 3-minute walk):\n1. Start at Welcome Gate and head south-west on the Main gate walk.\n2. Walk 35 m, then continue straight onto the Entrance plaza (west).\n3. Walk 25 m, then turn left to stay on the Entrance plaza (west).\n4. Walk 20 m, then turn right onto the Ticket gate to Aviary.\n5. Walk 10 m, then turn left onto the Aviary loop.\n6. Walk 70 m, then turn right onto the Apex Predators walk.\n7. Walk 30 m. Apex Predators will be straight ahead.\n(These start at the Main Entrance because I don't know where you are. Tap \"My location\" on the Map or scan a QR code for directions from where you're standing.)",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "conversation": "Extra: follow-ups that SHOULD use the previous animal still work",
+      "question": "Where is the dog?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Apex Predators",
+      "reply": "The African Lion is in the Apex Predators exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": false,
+      "problems": [
+        "reply lacks /no .*dog.* in the Manila Zoo database|walang .*aso.* sa database ng Manila Zoo|couldn't find \"(dog|aso)\"|wala akong nakitang \"(dog|aso)\"/i",
+        "reply repeats/has unrelated /Lion|Tiger|Crocodile|Apex Predators|Outdoor Reptile/",
+        "Show on map points to Apex Predators"
+      ]
+    },
+    {
+      "conversation": "Extra: follow-ups that SHOULD use the previous animal still work",
+      "question": "What about the zebra?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "animal_location",
+      "bert": null,
+      "entities": null,
+      "show_on_map": "Zebra",
+      "reply": "The Zebra is in the Zebra exhibit. Ask \"How do I get there?\" for walking directions.",
+      "pass": true,
+      "problems": []
+    }
+  ]
+}

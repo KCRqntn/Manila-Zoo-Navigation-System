@@ -1,0 +1,264 @@
+text,intent
+Where is the dog?,ANIMAL_LOCATION
+Saan makikita ang aso?,ANIMAL_LOCATION
+Nasaan yung dog?,ANIMAL_LOCATION
+I'm looking for the tigers,ANIMAL_LOCATION
+Nasaan yung crocodile?,ANIMAL_LOCATION
+my son wants to see the capybara where is it,ANIMAL_LOCATION
+Which part of the zoo has the ostriches?,ANIMAL_LOCATION
+Is the Philippine eagle somewhere here?,ANIMAL_LOCATION
+saan po banda yung mga unggoy,ANIMAL_LOCATION
+wer can we spot the zebras,ANIMAL_LOCATION
+Do you guys have a giraffe?,ANIMAL_LOCATION
+Meron ba kayong elepante?,ANIMAL_LOCATION
+Is there a panda in this zoo?,ANIMAL_LOCATION
+Where are the cobras kept?,ANIMAL_LOCATION
+Saang kulungan yung buwaya?,ANIMAL_LOCATION
+Hanapin ko yung pusa saan?,ANIMAL_LOCATION
+Can you tell me something interesting about lemurs?,ANIMAL_INFORMATION
+What is a cassowary?,ANIMAL_INFORMATION
+Is the tamaraw endangered?,ANIMAL_INFORMATION
+Ano ang scientific name ng agila?,ANIMAL_INFORMATION
+Gaano katagal nabubuhay ang pagong?,ANIMAL_INFORMATION
+Give me trivia about the hornbill,ANIMAL_INFORMATION
+explain the gibbon to me,ANIMAL_INFORMATION
+What's the conservation status of the Philippine deer?,ANIMAL_INFORMATION
+Kwentuhan mo ako tungkol sa capybara,ANIMAL_INFORMATION
+Tell me more about the white tiger,ANIMAL_INFORMATION
+Is the zebra related to horses?,ANIMAL_INFORMATION
+How long do tortoises live?,ANIMAL_INFORMATION
+Ano ba talaga ang kalangay?,ANIMAL_INFORMATION
+What kind of creature is a sailfin lizard?,ANIMAL_INFORMATION
+What does a capybara usually eat?,ANIMAL_DIET
+Do lions eat vegetables?,ANIMAL_DIET
+Ano ang kinakain ng aso?,ANIMAL_DIET
+anong pagkain ng mga ibon dito,ANIMAL_DIET
+What's on the menu for the crocodiles?,ANIMAL_DIET
+At what time do the tigers get their food?,ANIMAL_DIET
+Pinapakain ba ng karne ang sawa?,ANIMAL_DIET
+Is the ostrich vegetarian?,ANIMAL_DIET
+What do you give the monkeys to eat?,ANIMAL_DIET
+feeding time ng zebra kailan,ANIMAL_DIET
+Do cassowaries eat fruit?,ANIMAL_DIET
+What do pythons eat and how often?,ANIMAL_DIET
+In the wild where do zebras roam?,ANIMAL_HABITAT
+What is the native home of the lemur?,ANIMAL_HABITAT
+Saan sa mundo nakatira ang capybara?,ANIMAL_HABITAT
+Where are cobras usually found in nature?,ANIMAL_HABITAT
+Do eagles live in mountains?,ANIMAL_HABITAT
+Anong klaseng lugar ang tirahan ng buwaya?,ANIMAL_HABITAT
+Which continent are ostriches from?,ANIMAL_HABITAT
+Where do dogs originally come from?,ANIMAL_HABITAT
+Taga saan ba talaga ang tigre?,ANIMAL_HABITAT
+habitat ng hornbill?,ANIMAL_HABITAT
+Do macaques live in rainforests?,ANIMAL_HABITAT
+How many kilos is an adult lion?,ANIMAL_CHARACTERISTICS
+Can the cassowary hurt people?,ANIMAL_CHARACTERISTICS
+Gaano kahaba ang sawa?,ANIMAL_CHARACTERISTICS
+Is the cobra deadly?,ANIMAL_CHARACTERISTICS
+What color are the feathers of the peafowl?,ANIMAL_CHARACTERISTICS
+Mabilis ba tumakbo ang ostrich?,ANIMAL_CHARACTERISTICS
+How tall can a zebra grow?,ANIMAL_CHARACTERISTICS
+Are monitor lizards harmful?,ANIMAL_CHARACTERISTICS
+Does the owl stay awake at night?,ANIMAL_CHARACTERISTICS
+Ano ang hitsura ng capybara?,ANIMAL_CHARACTERISTICS
+How heavy is a dog?,ANIMAL_CHARACTERISTICS
+Is the white tiger bigger than the lion?,ANIMAL_CHARACTERISTICS
+Magkano ang tickets?,TICKET_PRICE
+How much is the ticket?,TICKET_PRICE
+How much is the entrance fee?,TICKET_PRICE
+Magkano ang ticket?,TICKET_PRICE
+Magkano entrance?,TICKET_PRICE
+Magkano ang bayad sa pagpasok?,TICKET_PRICE
+How much for students?,TICKET_PRICE
+How much do we need to pay?,TICKET_PRICE
+whats the cost of a ticket for 2 adults,TICKET_PRICE
+Magkano po pag non-Manila resident?,TICKET_PRICE
+How expensive is it to visit?,TICKET_PRICE
+Magkano ang ticket bukas ng umaga?,TICKET_PRICE
+ticket prices for this sunday?,TICKET_PRICE
+How much does a kid's ticket cost?,TICKET_PRICE
+Magkano kapag tatlo kami?,TICKET_PRICE
+entrance fee ng zoo for adults?,TICKET_PRICE
+May discount ba for senior citizens?,TICKET_DISCOUNT
+Do PWDs pay less?,TICKET_DISCOUNT
+Libre ba ang baby ko na 1 year old?,TICKET_DISCOUNT
+Can my grandfather get in free with his OSCA ID?,TICKET_DISCOUNT
+Do teachers have a special rate?,TICKET_DISCOUNT
+May bawas ba pag estudyante?,TICKET_DISCOUNT
+Are there free days?,TICKET_DISCOUNT
+What do I need to show to get the resident rate?,TICKET_DISCOUNT
+Is a student ID required for the discount?,TICKET_DISCOUNT
+discount for kids?,TICKET_DISCOUNT
+May libreng pasok ba para sa senior tuwing Wednesday?,TICKET_DISCOUNT
+What time does the zoo open?,OPERATING_HOURS
+What time does it close?,OPERATING_HOURS
+Anong oras nagbubukas?,OPERATING_HOURS
+Anong oras nagsasara?,OPERATING_HOURS
+What are the operating hours?,OPERATING_HOURS
+Are you open on Mondays?,OPERATING_HOURS
+Hanggang kailan pwede pumasok mamayang hapon?,OPERATING_HOURS
+can we still go in at 7pm,OPERATING_HOURS
+is the zoo closed on new year's day,OPERATING_HOURS
+Bukas ba kayo sa Linggo?,OPERATING_HOURS
+When is the latest I can enter?,OPERATING_HOURS
+open ba ngayong holiday?,OPERATING_HOURS
+What hours are you open on Saturdays?,OPERATING_HOURS
+Anong oras ang bukas ng zoo bukas?,OPERATING_HOURS
+What's the exact address of the zoo?,ZOO_LOCATION
+Saan ba ang Manila Zoo?,ZOO_LOCATION
+Where in Manila is the zoo?,ZOO_LOCATION
+Saang street ang zoo?,ZOO_LOCATION
+can you share the map location of manila zoo,ZOO_LOCATION
+Where is the zoo?,ZOO_LOCATION
+Is the zoo near Malate church area? what's the address,ZOO_LOCATION
+Nasaan po ang Manila Zoological and Botanical Garden?,ZOO_LOCATION
+address pls,ZOO_LOCATION
+In which barangay or district is Manila Zoo?,ZOO_LOCATION
+Where's the nearest comfort room?,FACILITY_LOCATION
+Saan pwede umihi?,FACILITY_LOCATION
+I'm hungry where can I buy something,FACILITY_LOCATION
+Is there a souvenir store?,FACILITY_LOCATION
+nasaan ang first aid,FACILITY_LOCATION
+Where do I get out of the zoo?,FACILITY_LOCATION
+Is there a restroom near the zebra?,FACILITY_LOCATION
+Saan may tindahan ng tubig?,FACILITY_LOCATION
+where's the info desk,FACILITY_LOCATION
+Where can my kids play?,FACILITY_LOCATION
+Saan may upuan para makapagpahinga?,FACILITY_LOCATION
+Where is the restaurant?,FACILITY_LOCATION
+How do I get to the bird exhibit?,NAVIGATION
+How do I walk from the entrance to the Savannah?,NAVIGATION
+Paano pumunta sa CR galing dito?,NAVIGATION
+Can you guide me to the Apex Predators?,NAVIGATION
+which path goes to the reptiles,NAVIGATION
+how far is the food court from the aviary,NAVIGATION
+Ituro mo nga ang daan sa Primates,NAVIGATION
+Paano ako makakarating sa leon?,NAVIGATION
+Take me to the nearest exit please,NAVIGATION
+How do I get back to the Welcome Gate?,NAVIGATION
+Shortest way to the capybara?,NAVIGATION
+Ilang minutong lakad papunta sa zebra?,NAVIGATION
+Is there a wheelchair route to the aviary?,NAVIGATION
+What animals are in the aviary?,EXHIBIT_INFORMATION
+What will I see at Apex Predators?,EXHIBIT_INFORMATION
+Anong mga hayop ang makikita sa Primates?,EXHIBIT_INFORMATION
+Which animals live in the Savannah area?,EXHIBIT_INFORMATION
+List the exhibits of the zoo,EXHIBIT_INFORMATION
+What exhibits should we not miss?,EXHIBIT_INFORMATION
+Ano ang laman ng Indoor Reptiles?,EXHIBIT_INFORMATION
+What species are in Outdoor Reptiles?,EXHIBIT_INFORMATION
+Anong mga hayop ang meron kayo?,EXHIBIT_INFORMATION
+Which animals here are endangered?,EXHIBIT_INFORMATION
+what birds can i see,EXHIBIT_INFORMATION
+Is bringing a pet allowed?,VISITOR_GUIDELINES
+Can we eat our own sandwiches inside?,VISITOR_GUIDELINES
+Bawal ba ang yosi sa loob?,VISITOR_GUIDELINES
+Is it okay to throw food to the ducks?,VISITOR_GUIDELINES
+Pwede ba magdala ng sariling tubig?,VISITOR_GUIDELINES
+What things are banned inside the zoo?,VISITOR_GUIDELINES
+Are selfie sticks allowed?,VISITOR_GUIDELINES
+Pwede ba ang drone dito?,VISITOR_GUIDELINES
+Can my children run around without supervision?,VISITOR_GUIDELINES
+Is it ok to bring a bluetooth speaker?,VISITOR_GUIDELINES
+can i bring my puppy inside,VISITOR_GUIDELINES
+Can I borrow a wheelchair for my father?,VISITOR_SERVICES
+Is wi-fi free here?,VISITOR_SERVICES
+Do you have someone who can tour us around?,VISITOR_SERVICES
+How can I book for a school trip?,VISITOR_SERVICES
+Can I pay through Maya or GCash?,VISITOR_SERVICES
+Paano kumontak sa Manila Zoo?,VISITOR_SERVICES
+Is there a place to leave our bags?,VISITOR_SERVICES
+Pwede bang ipa-refund ang reservation?,VISITOR_SERVICES
+Do you have strollers for rent?,VISITOR_SERVICES
+What's your Facebook page?,VISITOR_SERVICES
+Hi!,GREETINGS
+hello there zoobot,GREETINGS
+Magandang tanghali po,GREETINGS
+thank you so much,GREETINGS
+Ok salamat sa tulong,GREETINGS
+good eve,GREETINGS
+Kumusta ka ZooBot?,GREETINGS
+bye bye,GREETINGS
+What are you?,GREETINGS
+Hey what's up,GREETINGS
+When did Manila Zoo first open?,GENERAL_ZOO_INQUIRY
+How large is Manila Zoo in hectares?,GENERAL_ZOO_INQUIRY
+How many animals live here?,ANIMAL_COUNT
+Who runs the zoo?,GENERAL_ZOO_INQUIRY
+Is the zoo fun for toddlers?,GENERAL_ZOO_INQUIRY
+How many hours do we need to see everything?,GENERAL_ZOO_INQUIRY
+Ano ang kasaysayan ng zoo?,GENERAL_ZOO_INQUIRY
+Ano ang espesyal sa Manila Zoo?,GENERAL_ZOO_INQUIRY
+Is it worth going to Manila Zoo?,GENERAL_ZOO_INQUIRY
+Kailan ang best time pumunta?,GENERAL_ZOO_INQUIRY
+What is Manila Zoo?,GENERAL_ZOO_INQUIRY
+Is it going to be sunny tomorrow?,UNKNOWN_OR_UNSUPPORTED
+What's 12 times 8?,UNKNOWN_OR_UNSUPPORTED
+Where is the nearest LRT station?,UNKNOWN_OR_UNSUPPORTED
+Sino ang nanalo sa eleksyon?,UNKNOWN_OR_UNSUPPORTED
+recommend a restaurant outside the zoo,UNKNOWN_OR_UNSUPPORTED
+Tell me about Singapore Zoo,UNKNOWN_OR_UNSUPPORTED
+Can you help me with my math homework?,UNKNOWN_OR_UNSUPPORTED
+Saan may Jollibee malapit?,UNKNOWN_OR_UNSUPPORTED
+jjjjjj,UNKNOWN_OR_UNSUPPORTED
+Who is the best basketball player?,UNKNOWN_OR_UNSUPPORTED
+Anong bus papuntang Cubao?,UNKNOWN_OR_UNSUPPORTED
+write a story about dragons,UNKNOWN_OR_UNSUPPORTED
+My little brother is missing!,EMERGENCY
+Someone got hurt near the reptiles,EMERGENCY
+Kailangan namin ng tulong may nahimatay,EMERGENCY
+A monkey bit my hand,EMERGENCY
+Nawawala ang cellphone ko,EMERGENCY
+I think my wife is having a seizure,EMERGENCY
+May dumudugo dito tulong,EMERGENCY
+There's smoke coming from the building,EMERGENCY
+My kid is lost near the food court,EMERGENCY
+Is there any show this afternoon?,EVENTS
+Any happenings this Saturday?,EVENTS
+May activities ba para sa mga bata ngayong weekend?,EVENTS
+What programs are coming up next month?,EVENTS
+May event ba sa Halloween?,EVENTS
+Are there talks by the zookeepers?,EVENTS
+Ano ang schedule ng mga palabas?,EVENTS
+Do you have a parking area for cars?,PARKING
+Where do tour buses drop off and park?,PARKING
+Saan pwede iparada ang motor?,PARKING
+How much is the parking fee per hour?,PARKING
+May parking ba kayo para sa van?,PARKING
+Is parking inside the zoo allowed?,PARKING
+Saan ang parking area?,PARKING
+How many tigers are in the zoo?,ANIMAL_COUNT
+Ilan ang tiger sa Manila Zoo?,ANIMAL_COUNT
+How many animals are in the zoo?,ANIMAL_COUNT
+Ilan ang animals sa zoo?,ANIMAL_COUNT
+How many tigers are there?,ANIMAL_COUNT
+can u tell me how many lions u have,ANIMAL_COUNT
+What's the total count of animals here?,ANIMAL_COUNT
+Ilan po lahat ng hayop na nandito?,ANIMAL_COUNT
+how many zebras r there,ANIMAL_COUNT
+Ilang buwaya ang meron sa zoo?,ANIMAL_COUNT
+How many kinds of birds live in the zoo?,ANIMAL_COUNT
+Do you have more than one capybara?,ANIMAL_COUNT
+How many dogs are in Manila Zoo?,ANIMAL_COUNT
+Ilan ang unggoy sa Primates?,ANIMAL_COUNT
+How many snakes do you keep?,ANIMAL_COUNT
+How many species can we see today?,ANIMAL_COUNT
+Ilang elepante ang meron kayo?,ANIMAL_COUNT
+How many facilities are there?,FACILITY_COUNT
+Ilan ang facilities?,FACILITY_COUNT
+What facilities are available?,FACILITY_COUNT
+Anong mga facilities ang available?,FACILITY_COUNT
+Ilan ang facilities sa Manila Zoo?,FACILITY_COUNT
+how many comfort rooms does the zoo have,FACILITY_COUNT
+Ilang CR meron sa loob?,FACILITY_COUNT
+What kind of amenities does Manila Zoo offer?,FACILITY_COUNT
+How many places can we eat at?,FACILITY_COUNT
+Ilan ang kainan dito sa zoo?,FACILITY_COUNT
+Can you list the zoo's facilities?,FACILITY_COUNT
+How many toilets are inside?,FACILITY_COUNT
+Ano-ano ang facilities ng Manila Zoo?,FACILITY_COUNT
+Is there a first aid station?,FACILITY_LOCATION
+Saan ang kainan?,FACILITY_LOCATION
+Describe the Philippine crocodile,ANIMAL_INFORMATION
+Saan makikita ang mga giraffe?,ANIMAL_LOCATION

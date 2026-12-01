@@ -52,7 +52,7 @@ export default function Help({ initialTab }: { initialTab?: "rules" | "faq" | "c
       </Tabs>
 
       <div className="mt-10 flex flex-col sm:flex-row items-center gap-4 rounded-2xl border bg-card p-5 shadow-sm">
-        <Zookeeper className="h-14 w-14 shrink-0" />
+        <Zookeeper badge className="h-14 w-14 shrink-0" />
         <p className="flex-1 text-center sm:text-left">
           {fil ? "Hindi mo nakita ang sagot? Itanong sa aming AI Guide!" : "Can't find your answer? Ask our AI Guide!"}
         </p>

@@ -2,35 +2,42 @@ import React from "react";
 import { AnimalImage, photoZoom } from "@/components/AnimalImage";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { useGetFeaturedAnimals, useListAnnouncements } from "@workspace/api-client-react";
+import { useListAnnouncements } from "@workspace/api-client-react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowRight, Leaf, Map as MapIcon, ScanLine, MessageCircle, Megaphone, Newspaper, TriangleAlert } from "lucide-react";
+import { ArrowRight, Heart, Leaf, Map as MapIcon, MapPin, ScanLine, MessageCircle, Megaphone, Newspaper, TriangleAlert } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { customFetch } from "@workspace/api-client-react";
 import { Stickers } from "@/components/fun/Stickers";
 import { useAppCtx } from "@/contexts/AppContext";
+import { photoUrl } from "@/lib/photoUrl";
+
+/** An animal on the home page's Most Liked list (GET /api/animals/most-liked) */
+type LikedAnimal = { id: number; name: string; scientific_name: string | null; image_url: string | null; habitat: string | null; location_id: number; location_name: string; likes: number };
 
 export default function Home() {
   const { language } = useAppCtx();
   const fil = language === "fil";
-  const { data: featuredAnimalsData, isLoading: animalsLoading } = useGetFeaturedAnimals();
+  // Most liked first (likes = visitors' favorites, the same count as the heart on each animal page)
+  const { data: likedData, isLoading: animalsLoading } = useQuery({
+    queryKey: ["/api/animals/most-liked"],
+    queryFn: () => customFetch<LikedAnimal[]>("/api/animals/most-liked?limit=8"),
+    staleTime: 30_000,
+  });
   const { data: announcementsData, isLoading: announcementsLoading } = useListAnnouncements();
 
   const announcements = Array.isArray(announcementsData)
     ? announcementsData
     : [];
 
-  const featuredAnimals = Array.isArray(featuredAnimalsData)
-    ? featuredAnimalsData
-    : [];
+  const likedAnimals = Array.isArray(likedData) ? likedData : [];
   // Official updates from the Zoo Updates dataset (published only)
   const { data: updatesData } = useQuery({
     queryKey: ["/api/zoo-updates"],
     queryFn: () => customFetch<{ id: number; title: string; description: string; category: string; published_at: string | null }[]>("/api/zoo-updates"),
   });
   const updates = Array.isArray(updatesData) ? updatesData.slice(0, 6) : [];
-  type Ann = (typeof announcements)[number] & { priority?: string; type?: string | null };
+  type Ann = (typeof announcements)[number] & { priority?: string; type?: string | null; image_url?: string | null; publish_at?: string | null };
   const urgent = (announcements as Ann[]).filter(a => a.priority === "urgent");
 
   return (
@@ -47,8 +54,8 @@ export default function Home() {
         <div className="absolute inset-0 bg-primary/20 backdrop-blur-sm z-10" />
         <div 
           className="absolute inset-0 bg-cover bg-center z-0" 
-          // Shown under a blur, so a phone-sized copy is plenty on phones (was 2000 px for every screen)
-          style={{ backgroundImage: `url("https://images.unsplash.com/photo-1541414779316-956a5084c0d4?auto=format&fit=crop&q=70&w=${window.innerWidth >= 1024 ? 1600 : 900}")` }}
+          // The real Manila Zoo entrance (bundled with the site), not a stock photo of an animal the zoo may not have
+          style={{ backgroundImage: `url("${import.meta.env.BASE_URL}images/manila-zoo-entrance.jpg")` }}
         />
         
         <div className="absolute inset-0 z-20"><Stickers set="home" /></div>
@@ -117,80 +124,125 @@ export default function Home() {
           </Card>
         </section>
 
-        {/* Featured Animals */}
-        <section>
-          <div className="flex justify-between items-end mb-8">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground">{fil ? "Mga Tampok na Hayop" : "Featured Residents"}</h2>
+        {/* Most liked animals, highest first */}
+        <section aria-labelledby="most-liked-title">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <h2 id="most-liked-title" className="flex items-center gap-2 text-3xl font-bold tracking-tight text-foreground">
+                <Heart className="h-7 w-7 shrink-0 fill-rose-500 text-rose-500" aria-hidden="true" />
+                {fil ? "Mga Pinakagustong Hayop" : "Most Liked Animals"}
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {fil ? "Ayon sa dami ng like ng mga bisita" : "Ranked by visitors' likes"}
+              </p>
+            </div>
             <Button variant="link" asChild>
               <Link href="/animals">{fil ? "Tingnan lahat" : "View all"}</Link>
             </Button>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {animalsLoading ? (
               Array.from({ length: 4 }).map((_, i) => (
-                <Card key={i} className="overflow-hidden">
-                  <Skeleton className="h-48 w-full" />
-                  <CardHeader>
-                    <Skeleton className="h-6 w-2/3" />
-                    <Skeleton className="h-4 w-1/2" />
-                  </CardHeader>
-                </Card>
+                <li key={i}>
+                  <Card className="overflow-hidden">
+                    <Skeleton className="aspect-[4/3] w-full" />
+                    <CardHeader>
+                      <Skeleton className="h-6 w-2/3" />
+                      <Skeleton className="h-4 w-1/2" />
+                    </CardHeader>
+                  </Card>
+                </li>
               ))
-            ) : featuredAnimals.map((animal) => (
-              <Link key={animal.id} href={`/animals/${animal.id}`}>
-                <Card className="overflow-hidden h-full hover:shadow-md transition-all border-border/50 bg-card/60 backdrop-blur cursor-pointer group">
-                  <div className="aspect-[4/3] overflow-hidden bg-muted">
-                    {animal.image_url ? (
-                      <AnimalImage
-                        src={animal.image_url}
-                        alt={animal.name}
-                        fit="whole" zoom={photoZoom(animal.name)}
-                        className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Leaf className="w-12 h-12 text-muted-foreground/30" />
-                      </div>
-                    )}
-                  </div>
-                  <CardHeader className="p-4">
-                    <CardTitle className="text-lg">{animal.name}</CardTitle>
-                    <CardDescription className="italic">{animal.scientific_name}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
+            ) : likedAnimals.map((animal, rank) => (
+              <li key={animal.id}>
+                <Link href={`/animals/${animal.id}`} className="group block h-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <Card className="flex h-full flex-col overflow-hidden border-border/50 bg-card/60 backdrop-blur transition-all group-hover:-translate-y-0.5 group-hover:shadow-md">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                      {animal.image_url ? (
+                        <AnimalImage
+                          src={animal.image_url}
+                          alt={animal.name}
+                          fit="whole" zoom={photoZoom(animal.name)}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center">
+                          <Leaf className="h-12 w-12 text-muted-foreground/30" />
+                        </div>
+                      )}
+                      <span className="absolute left-2 top-2 flex h-7 min-w-7 items-center justify-center rounded-full bg-black/60 px-2 text-xs font-bold text-white">
+                        <span className="sr-only">{fil ? "Ranggo " : "Rank "}</span>#{rank + 1}
+                      </span>
+                    </div>
+                    <CardHeader className="flex-1 space-y-1 p-4">
+                      <CardTitle className="text-lg leading-snug">{animal.name}</CardTitle>
+                      <CardDescription className="flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span className="truncate">{animal.location_name}</span>
+                      </CardDescription>
+                    </CardHeader>
+                    <CardFooter className="px-4 pb-4 pt-0">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-sm font-semibold text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
+                        <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
+                        <span className="tabular-nums">{animal.likes}</span>
+                        <span className="sr-only">{fil ? " na like" : animal.likes === 1 ? " like" : " likes"}</span>
+                      </span>
+                    </CardFooter>
+                  </Card>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ol>
+          {!animalsLoading && likedAnimals.length === 0 && (
+            <p className="py-6 text-center text-sm text-muted-foreground">{fil ? "Wala pang hayop na maipapakita." : "No animals to show yet."}</p>
+          )}
         </section>
 
         {/* Announcements (active ones, most urgent first) */}
         {announcements && announcements.length > 0 && (
           <section className="bg-primary/5 rounded-3xl p-5 sm:p-8 border border-primary/10">
             <h2 className="text-2xl font-bold tracking-tight mb-6 text-foreground flex items-center gap-2"><Megaphone className="h-6 w-6 text-primary" /> {fil ? "Mga Anunsyo" : "Announcements"}</h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              {(announcements as Ann[]).map((announcement) => (
-                <Card key={announcement.id} className={`bg-card ${announcement.priority === "urgent" ? "border-destructive" : announcement.priority === "high" ? "border-orange-400" : ""}`}>
-                  <CardHeader>
-                    <div className="flex justify-between items-start gap-2">
-                      <CardTitle className="text-xl">
+            <div className="grid gap-5 md:grid-cols-2">
+              {(announcements as Ann[]).map((announcement) => {
+                const shownOn = announcement.publish_at ?? announcement.created_at;
+                return (
+                  <Card key={announcement.id} className={`flex flex-col overflow-hidden bg-card ${announcement.priority === "urgent" ? "border-destructive" : announcement.priority === "high" ? "border-orange-400" : ""}`}>
+                    {announcement.image_url && (
+                      <div className="aspect-[16/9] overflow-hidden bg-muted">
+                        <img
+                          src={photoUrl(announcement.image_url, 960)}
+                          alt=""
+                          loading="lazy" decoding="async"
+                          className="h-full w-full object-cover"
+                          onError={e => {
+                            // The resized copy failed: try the original once, then drop the image (the text stays)
+                            const original = announcement.image_url!;
+                            if (e.currentTarget.src !== original) e.currentTarget.src = original;
+                            else e.currentTarget.parentElement!.style.display = "none";
+                          }}
+                        />
+                      </div>
+                    )}
+                    <CardHeader className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
                         {(announcement.priority === "urgent" || announcement.priority === "high") && (
-                          <span className={`mr-2 rounded-full px-2 py-0.5 align-middle text-xs font-semibold uppercase ${announcement.priority === "urgent" ? "bg-destructive text-destructive-foreground" : "bg-orange-100 text-orange-800"}`}>
+                          <span className={`rounded-full px-2 py-0.5 font-semibold uppercase ${announcement.priority === "urgent" ? "bg-destructive text-destructive-foreground" : "bg-orange-100 text-orange-800"}`}>
                             {announcement.priority === "urgent" ? (fil ? "Mahalaga" : "Urgent") : (fil ? "Paalala" : "Important")}
                           </span>
                         )}
-                        {announcement.title}
-                      </CardTitle>
-                      <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
-                        {new Date(announcement.created_at).toLocaleDateString(fil ? "fil-PH" : "en-PH")}
-                      </span>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">{announcement.message}</p>
-                  </CardContent>
-                </Card>
-              ))}
+                        <time dateTime={shownOn} className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground">
+                          {new Date(shownOn).toLocaleDateString(fil ? "fil-PH" : "en-PH", { dateStyle: "medium" })}
+                        </time>
+                      </div>
+                      <CardTitle className="text-xl leading-snug">{announcement.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-1">
+                      <p className="whitespace-pre-line text-muted-foreground">{announcement.message}</p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
             </div>
           </section>
         )}

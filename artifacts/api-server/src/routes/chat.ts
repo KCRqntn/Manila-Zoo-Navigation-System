@@ -1,6 +1,6 @@
 import { response, Router } from "express";
 import { randomUUID } from "crypto";
-import { eq, ilike, or, and, inArray } from "drizzle-orm";
+import { eq, ilike, or, and, inArray, desc } from "drizzle-orm";
 import { db, pool, chatHistoryTable, analyticsTable, faqTable, mapPinsTable, mapPathsTable, animalsTable, eventsTable, categoriesTable, type MapPin } from "@workspace/db";
 import { SendChatMessageBody, SubmitChatFeedbackBody } from "@workspace/api-zod";
 import { planRoute, routeRank, toPlace, type RoutePlace, type WalkingRoute } from "../lib/routing";
@@ -11,10 +11,14 @@ import { HOURS_ANSWER } from "../lib/visitInfo";
 import { currentTicketPrices } from "./datasets";
 import { answerAboutAnimal, asksForDetail, detectAspects, rememberAnimal, recalledAnimalId, rememberPlace, recalledPlaceId, awaitChoice, takeChoice, chooseFrom, rememberAspects, recalledAspects, MISSING, type Aspect } from "../lib/animalAnswers";
 import { correctSpelling, zooVocabulary } from "../lib/spelling";
+import { conversationLanguage, replyLanguage } from "../lib/chatLanguage";
+import { handlerFor, aspectHint, reportedIntent, SUGGESTIONS, isCountQuestion, NOT_A_COUNT, type Handler } from "../lib/intents";
+import { commonAnimalIn, animalLabel, visitorGroups, CATEGORY, type Entities } from "../lib/entities";
 
 const router = Router();
 
-// Below this, BERT's guess is less reliable than the keyword rules (see ai-training/models/eval_report.md)
+// Used when the AI service doesn't send its own threshold (train.py chooses one on the validation
+// split and predict_api.py returns it with every prediction). Below it, BERT's guess is not trusted.
 const BERT_MIN_CONFIDENCE = 0.5;
 
 // ZooBot covers Manila Zoo only. Questions about transport (LRT, MRT, jeep, bus routes, taxis), places
@@ -25,8 +29,9 @@ const OUTSIDE_ZOO = new RegExp([
   String.raw`\b(lrt|mrt|lrt-?[12]|train stations?|istasyon|bus (?:stops?|stations?|terminals?)|terminals?|sakayan|jeepneys?|jeep|grab ?car|taxis?|uber|tricycles?|trike|angkas|joyride|commute|mag-?commute|p2p|airport|naia|ferry|pier|rizal park|luneta|ocean park|intramuros|quiapo|divisoria|cubao|makati|pasay|quezon city|sm manila|sm city|robinsons|malls?|manila bay|baywalk|hotels?|inns?|hostels?|airbnb|resorts?)\b`,
   // Riding a bus somewhere ("what bus should I take", "sumakay ng bus"), not bus parking at the zoo
   String.raw`\b(?:what|which|anong|aling)\s+bus\b|\b(?:take|ride|sumakay|sakay)\b.*\bbus\b|\bbus\s+(?:to|papunta|papuntang|route)\b`,
-  // Travelling TO the zoo ("how do I get to Manila Zoo", "paano pumunta sa Manila Zoo")
-  String.raw`\b(?:get|go|going|travel)\s+to\s+(?:the\s+)?(?:manila\s+)?zoo\b|\b(?:pumunta|papunta|papuntang|makarating)\s+(?:sa\s+)?(?:manila\s+)?zoo\b`,
+  // Travelling to the zoo FROM somewhere ("how do I get to Manila Zoo from Cubao"): commuting directions.
+  // Just "How do I get to Manila Zoo?" is answered with the zoo's address (ZOO_LOCATION, see TO_THE_ZOO).
+  String.raw`\b(?:get|go|going|travel|pumunta|papunta|makarating)\b.{0,30}\bzoo\b.{0,10}\b(?:from|galing|mula)\b`,
   // Eating outside the zoo: restaurant chains, or restaurants near/outside the zoo (the zoo's own
   // Food Court and Plaza Restaurant are "in the zoo", which stays in scope)
   String.raw`\b(jollibee|mcdo|mcdonald'?s|kfc|chowking|mang inasal|greenwich|starbucks|7-?eleven)\b`,
@@ -179,25 +184,54 @@ const DIRECTIONS = /\bhow\s+(do|can|should)\s+(i|we)\s+(get|go|walk|reach)\b|\bd
 // A follow-up about the place just talked about ("How do I get there?", "Paano pumunta doon?")
 const THERE = /\b(there|it|that|them|doon|dun|diyan|dyan|jan|siya|sila)\b/i;
 
-function detectIntent(message: string): string {
-  if (DIRECTIONS.test(message)) return "navigation";
-  if (/where|location|find|locate|saan|nasa saan/i.test(message)) return "animal_location";
-  if (/lion|tiger|elephant|giraffe|monkey|snake|bird|crocodile|bear|eagle|python|tortoise/i.test(message)) return "animal_info";
-  if (/time|open|close|hours|oras|bukas|sarado/i.test(message)) return "zoo_hours";
-  if (/ticket|price|fee|bayad|presyo|magkano/i.test(message)) return "tickets";
-  if (/food|eat|restaurant|canteen|pagkain|merienda/i.test(message)) return "facilities";
-  if (/emergency|help|lost|first aid|ambulance/i.test(message)) return "emergency";
-  // Whole words for the short ones: "cr" is inside "crocodile", "hi" inside "Philippines"
-  if (/restroom|\bc\.?r\b|comfort room|toilet|banyo/i.test(message)) return "facilities";
-  if (/parking|park/i.test(message)) return "parking";
-  if (/event|show|feeding|program|show/i.test(message)) return "events";
-  if (/\b(hello|hi|hey|kumusta|magandang|good morning|good afternoon|good evening)\b/i.test(message)) return "greeting";
-  return "general";
+// "How do I get to Manila Zoo?", "Saan ang Manila Zoo?", "address of the zoo": the zoo's own location
+// Only wording where the zoo itself is the place asked about; "Where is the CR in Manila Zoo?" is not one.
+const TO_THE_ZOO = /\baddress\b(?!.*\b(email|e-mail)\b)|\b(manila\s+)?zoo'?s?\s+(location|address)\b|\blocation\s+(of|ng)\s+(the\s+)?(manila\s+)?zoo\b|^\W*(where|saan|nasaan|nasan)(\s+(is|ang|po|ba|ba\s+ang|po\s+ang|po\s+ba\s+ang|exactly\s+is))?\s+(the\s+)?(manila\s+)?zoo(logical\s+and\s+botanical\s+garden)?(\s+(located|po|ba))?\W*$|\b(how\s+(do|can)\s+(i|we)\s+)?(get|go|pumunta|papunta|makarating)\s+(to|sa)\s+(the\s+)?(manila\s+)?zoo\W*$|\bsaan\s+(matatagpuan|located|banda)\s+(ang\s+)?(manila\s+)?zoo\b/i;
+
+/**
+ * Keyword rules, used only when the BERT service is unreachable or not confident. Price words come
+ * before time words: "bukas" is both "open" and "tomorrow", so "Magkano ang ticket bukas?" is a
+ * ticket question. Whole words only ("open" is not inside "opening fee", "cr" not inside "crocodile").
+ */
+// What a counting question is about: facilities, or animals (any animal word, a kind, or "animals"/"hayop")
+// (typo-tolerant: "faciltiies", "animls", "anmals")
+const FACILITY_SUBJECT = /\b(facil\w*|fasilit\w*|pasilidad\w*|amenit\w*|restrooms?|comfort\s?rooms?|c\.?r\.?s?|toilets?|banyo|palikuran|kainan|food\s+stalls?|restaurants?|places?\s+to\s+eat|first\s+aid|clinics?|guard\s*houses?|fountains?|buildings?|gusali)\b/i;
+const ANIMAL_SUBJECT = /\b(animals?|animls?|anmals?|aminals?|hayop|hayup|species|uri|birds?|ibon|mammals?|reptiles?|reptilya|endangered|nanganganib|big\s+cats?)\b/i;
+// "What facilities are available?", "Anong mga pasilidad ang meron?", "list the facilities": a listing, answered with the counts too
+const FACILITY_LIST = /\b(what|which|anong|ano-ano|anu-ano|ano\s+ang\s+mga|list|ilista|show)\b.{0,25}\b(facil\w*|fasilit\w*|pasilidad\w*|amenit\w*)\b/i;
+// Shorthand for "how many" ("hw many", "how mny")
+const COUNT_TYPO = /\b(hw|haw|hwo)\s+many\b|\bhow\s+(mny|mnay|mani)\b/i;
+// A price question is never a count ("How much are the facilities?" asks about money)
+const NOT_COUNT_PRICE = /\bhow\s+much\b|\bmagkano\b|\bprices?\b|\bpresyo\b|\bfees?\b|\bbayad\b/i;
+
+/** The count handler a counting question belongs to, or null when it isn't one ("how many years…") */
+function countHandler(message: string): "animal_count" | "facility_count" | null {
+  if (FACILITY_LIST.test(message) && !NOT_COUNT_PRICE.test(message)) return "facility_count";
+  if (!isCountQuestion(message) && !(COUNT_TYPO.test(message) && !NOT_A_COUNT.test(message))) return null;
+  if (FACILITY_SUBJECT.test(message)) return "facility_count";
+  if (ANIMAL_SUBJECT.test(message) || commonAnimalIn(message) || /\b(capybaras?|cassowar(y|ies)|hornbills?|lemurs?|gibbons?|macaques?|peafowl|storks?|pigeons?|cockatoos?|ostrich(es)?)\b/i.test(message)) return "animal_count";
+  return null;
 }
 
-function detectLanguage(message: string): string {
-  // Whole words only, so "zoo", "food" or "open" don't read as Filipino "oo"/"po"
-  return /\b(saan|nasaan|ano|anong|sino|paano|bakit|kailan|kumusta|salamat|po|opo|hindi|oo|maganda|hayop|mahal|bukas|sarado|meron|walang|kung|magkano|ang|mga|ba)\b/i.test(message) ? "fil" : "en";
+function detectIntent(message: string): string {
+  const count = countHandler(message);
+  if (count) return count;
+  if (TO_THE_ZOO.test(message)) return "zoo_location";
+  if (DIRECTIONS.test(message)) return "navigation";
+  if (/\b(tickets?|tiket|prices?|presyo|fees?|bayad|magkano|admission|entrance\s+fee|how\s+much|discounts?|diskwento)\b/i.test(message)) return "tickets";
+  if (/\b(where|wer|wher|whre|were\s+is|location|find|locate|saan|san|sn|nasaan|nasan|nsaan|nasa\s+saan)\b/i.test(message)) return "animal_location";
+  // An animal named (English or Filipino, in the zoo or not), unless it's about bringing a pet
+  if ((commonAnimalIn(message) || /\b(capybaras?|cassowar(y|ies)|hornbills?|lemurs?|gibbons?|macaques?|peafowl|storks?|pigeons?|kites?|cockatoos?|herons?|ostrich(es)?|kalangay)\b/i.test(message))
+      && !/\b(bring|brought|allowed|magdala|dalhin|isama|pets?)\b/i.test(message)) return "animal_info";
+  if (/\b(what\s+time|open(s|ing)?|close[sd]?|closing|hours?|oras|bukas|sarado|schedule|last\s+entry)\b/i.test(message)) return "zoo_hours";
+  if (/\b(food|eat|restaurant|canteen|pagkain|merienda)\b/i.test(message)) return "facilities";
+  if (/\b(emergency|help|lost|first\s+aid|ambulance)\b/i.test(message)) return "emergency";
+  // Whole words for the short ones: "cr" is inside "crocodile", "hi" inside "Philippines"
+  if (/\b(restrooms?|c\.?r|comfort\s+rooms?|toilets?|banyo)\b/i.test(message)) return "facilities";
+  if (/\b(parking|park|paradahan)\b/i.test(message)) return "parking";
+  if (/\b(events?|shows?|programs?|palabas)\b/i.test(message)) return "events";
+  if (/\b(hello|hi|hey|kumusta|magandang|good morning|good afternoon|good evening)\b/i.test(message)) return "greeting";
+  return "general";
 }
 
 // Thanks and goodbyes aren't a trained intent; the model tends to guess "emergency" for them
@@ -212,6 +246,7 @@ const ANIMAL_ALIASES: Record<string, string | string[]> = {
   // Filipino names
   tigre: "tiger", leon: "lion", buwaya: "crocodile", agila: "eagle", kuwago: "owl", sawa: "python",
   pagong: "tortoise", usa: "deer", bayawak: "monitor", kalaw: "hornbill", kalapati: "pigeon", kobra: "cobra",
+  peacock: "peafowl", peacocks: "peafowl", pato: "duck", lemurs: "lemur",
 };
 const aliasesOf = (w: string): string[] => { const a = ANIMAL_ALIASES[w]; return a == null ? [] : Array.isArray(a) ? a : [a]; };
 /** The head word of an animal's name, which says what kind of animal it is ("Philippine Eagle Owl" is an owl) */
@@ -229,6 +264,8 @@ const STOP_WORDS = new Set([
   "tell", "about", "find", "see", "eat", "eats", "live", "zoo", "manila", "animal", "animals", "please", "there",
   "ang", "mga", "ng", "sa", "saan", "nasaan", "ano", "anong", "paano", "bakit", "kailan", "yung", "iyong", "dito",
   "makikita", "hayop", "kinakain", "pagkain", "tungkol", "naman", "ba", "po", "ka",
+  // Filipino words one letter from an animal's name ("meron" / heron) or common in counting questions
+  "meron", "mayroon", "ilan", "ilang", "kayo", "ninyo", "nyo", "lahat", "dito", "doon", "yung", "ung",
   "scientific", "name", "siyentipikong", "siyentipiko", "pangalan",
 ]);
 
@@ -237,6 +274,7 @@ const NOT_TYPOS = new Set([
   "store", "stores", "write", "while", "whale", "greet", "great", "failed", "pointed", "pointy", "cared",
   "scared", "heard", "tight", "eager", "lemon", "lemons", "there", "where", "three", "these", "those", "other",
   "rings", "brows", "doubt", "fruity", "tiles", "nation", "pigeons", "tigers", "zebras", "cobras", "hyenas",
+  "meron", "heron", "mayroon", "lahat", "kayo", "naman",
 ]);
 
 /** Whether two words differ by at most one typo (two for words of 8+ letters); a swap of neighbours counts as one. */
@@ -262,7 +300,7 @@ function withinTypos(a: string, b: string): boolean {
  * plurals. Each animal is scored by how many of its name's words the message mentions, so
  * "Philippine eagle" picks the Philippine Eagle, not the first "Philippine" animal.
  */
-async function findAnimals(message: string) {
+async function findAnimals(message: string, limit = 6) {
   const words = message.toLowerCase().replace(/[^\p{L}\s-]/gu, " ").split(/\s+/)
     // Question words ("how long", "what time") never name an animal, even when one's name has them ("Long-tailed")
     .filter(w => w.length >= 3 && !STOP_WORDS.has(w) && !DETAIL_WORDS.has(w));
@@ -301,7 +339,7 @@ async function findAnimals(message: string) {
   // Most name words matched first; on a tie the shorter name ("Philippine Eagle" before "Philippine Eagle Owl")
   scored.sort((x, y) => y.score - x.score || x.size - y.size || x.a.name.localeCompare(y.a.name));
   const best = scored[0]!.score;
-  return scored.filter(s => s.score === best).slice(0, 6).map(s => s.a);
+  return scored.filter(s => s.score === best).slice(0, limit).map(s => s.a);
 }
 
 type Animal = typeof animalsTable.$inferSelect;
@@ -348,6 +386,11 @@ async function animalReply(message: string, hits: Animal[], isFil: boolean, sess
   rememberAnimal(sessionId, a.id);
   rememberAspects(sessionId, asked);
   if (pin) rememberPlace(sessionId, pin.id);
+  // A specific question the record has no field for ("Why is the lion still sleeping?"): answer only
+  // from record sentences about it, never the general description in its place
+  if (!aspectsOverride && asked.every(x => x === "overview") && specificWords(message, a).length > 0) {
+    return { reply: describedAs(message, a, isFil) + characteristicReply(message, a, isFil, true), relatedAnimals: [a], relatedPins: [] };
+  }
   const reply = answerAboutAnimal(message, a, isFil, pin?.name ?? null, aspectsOverride);
   // Where the animal is: name the exhibit and offer directions, but don't give them unasked
   const asksLocation = asked.includes("location");
@@ -392,8 +435,15 @@ async function animalsFor(message: string, sessionId: string, allowRecall: boole
   const named = await findAnimals(message);
   if (named.length > 0) return named;
   if (!allowRecall || !asksForDetail(message)) return [];
+  // A NEW subject is never answered with the previous animal: "Where is the dog?" after "Where is the
+  // lion?" names the dog (not in the database), so it must not get the lion's answer and map place.
+  // That was the final-defense failure: a 4-word question counted as a follow-up whatever it named.
+  // Only a pronoun ("Where is it?", "Saan siya?") or a bare detail ("Habitat?") refers back.
+  const pronoun = FOLLOW_UP.test(message);
+  if (commonAnimalIn(message) && !pronoun) return [];
+  if (!pronoun && unknownAnimalWords(message)) return [];
   const short = message.trim().split(/\s+/).length <= 4;
-  if (!short && !FOLLOW_UP.test(message)) return [];
+  if (!short && !pronoun) return [];
   const id = recalledAnimalId(sessionId);
   if (!id) return [];
   const [a] = await db.select().from(animalsTable).where(eq(animalsTable.id, id));
@@ -408,7 +458,8 @@ const DETAIL_WORDS = new Set(("habitat diet food eat eats feeding feed fed sched
 
 // Words that ask to see or go somewhere, never part of an animal's name ("I want to see snakes")
 const FILLER_WORDS = new Set(("want wanna like would could should see look visit show go going one ones near nearby close around " +
-  "here inside first next also please just really some any gusto gustong makita tingnan puntahan malapit dito").split(" "));
+  "here inside first next also please just really some any gusto gustong makita tingnan puntahan malapit dito " +
+  "again ulit uli now ngayon located").split(" "));
 
 /** The words naming an animal that isn't in the database ("unicorn"), or null if the message names none */
 function unknownAnimalWords(message: string): string | null {
@@ -650,7 +701,7 @@ async function kindLocations(message: string, isFil: boolean): Promise<Reply | n
 const PLACE_TYPES: [RegExp, string][] = [
   [/restroom|comfort ?ro{1,2}m|\bc\.?r\.?(?=\s|$|\?)|toilet|banyo|palikuran|kubeta|\bpee\b|\bihi\b|\bwashroom\b|\blavatory\b/i, "restroom"],
   [/first aid|clinic|medical|doctor|nurse|infirmary|klinika/i, "emergency"],
-  [/\bfood\b|\beat\b|kain|snack|canteen|merienda|\bdrinks?\b|inumin|restaurant|\bwater\b|\btubig\b/i, "food_stall"],
+  [/\bfood\b|\beat\b|kain|kumain|makakain|kakain|snack|canteen|merienda|\bdrinks?\b|inumin|restaurant|\bwater\b|\btubig\b|\blunch\b|\bhungry\b|\bgutom\b/i, "food_stall"],
   [/\bexit\b|labasan|palabas|\bget out\b|lumabas/i, "exit"],
   [/entrance|pasukan|main gate/i, "entrance"],
 ];
@@ -702,7 +753,19 @@ async function findDestination(message: string, pins: MapPin[], start: Start): P
     const pin = pins.find(p => p.id === animal.locationId) ?? pins.find(p => p.animalId === animal.id);
     if (pin) return pin;
   }
-  return namedPin(message, pins);
+  const byName = namedPin(message, pins);
+  if (byName) return byName;
+  // "The bird exhibit", "the reptiles": the exhibit holding the most animals of that kind
+  const kind = LIST_FILTERS.find(f => f.noun && f.re.test(message));
+  if (kind) {
+    const rows = await db.select({ locationId: animalsTable.locationId, category: categoriesTable.name }).from(animalsTable)
+      .leftJoin(categoriesTable, eq(animalsTable.categoryId, categoriesTable.id));
+    const tally = new Map<number, number>();
+    for (const r of rows) if (r.locationId != null && kind.keep({ conservationStatus: null, category: r.category })) tally.set(r.locationId, (tally.get(r.locationId) ?? 0) + 1);
+    const best = [...tally].sort((a, b) => b[1] - a[1]).map(([id]) => pins.find(p => p.id === id)).find(Boolean);
+    if (best) return best;
+  }
+  return undefined;
 }
 
 const NEAREST = /\b(nearest|closest|near me|pinakamalapit)\b/i;
@@ -821,8 +884,28 @@ function formatRoute(route: WalkingRoute, lang: string): string {
  * Ticket prices from the Ticket Prices dataset: only published, verified prices in effect today.
  * Without any, the chatbot says prices need verification instead of guessing.
  */
-async function ticketsAnswer(isFil: boolean): Promise<string> {
-  const prices = await currentTicketPrices();
+// Which Ticket Prices categories each visitor group's discount question is about
+const GROUP_CATEGORY: Record<string, RegExp> = {
+  "senior citizen": /senior/i, PWD: /pwd/i, student: /student/i, "teacher / LGU employee": /teacher|lgu/i,
+  "child 2 years old and below": /2 years old and below/i, child: /child/i, "Manila resident": /./, adult: /adult/i,
+};
+
+async function ticketsAnswer(isFil: boolean, focus: "all" | "discount" = "all", groups: string[] = []): Promise<string> {
+  let prices = await currentTicketPrices();
+  if (focus === "discount" && prices.length > 0) {
+    // Discounts and free entry only: every category except the regular adult rate, narrowed to the
+    // groups the visitor named when the dataset has a category for them
+    const discounted = prices.filter(p => !/^adults?\b/i.test(p.category) || p.is_free);
+    const wanted = groups.map(g => GROUP_CATEGORY[g]).filter((re): re is RegExp => !!re);
+    const narrowed = wanted.length ? discounted.filter(p => wanted.some(re => re.test(p.category))) : [];
+    const chosen = narrowed.length ? narrowed : discounted;
+    if (chosen.length === 0) {
+      return isFil
+        ? "Walang nakatalang diskwento sa beripikadong Ticket Prices ng Manila Zoo sa ngayon. Kumpirmahin sa Info Desk o sa manilazoo@manila.gov.ph."
+        : "There are no discounts recorded in Manila Zoo's verified ticket prices right now. Please confirm at the Info Desk or manilazoo@manila.gov.ph.";
+    }
+    prices = chosen;
+  }
   if (prices.length === 0) {
     return isFil
       ? "Wala pang beripikadong presyo ng tiket sa system sa ngayon. Kumpirmahin ang presyo sa Manila Zoo (manilazoo@manila.gov.ph o sa Info Desk)."
@@ -839,7 +922,10 @@ async function ticketsAnswer(isFil: boolean): Promise<string> {
     return `• ${cat}: ${amounts}${ps[0]!.notes ? ` — ${ps[0]!.notes}` : ""}`;
   });
   const verified = prices.map(p => String(p.verified_at)).sort().at(-1);
-  return (isFil ? "Presyo ng pagpasok sa Manila Zoo:\n" : "Manila Zoo admission rates:\n") + lines.join("\n") +
+  const title = focus === "discount"
+    ? (isFil ? "Mga diskwento at libreng pasok sa Manila Zoo:\n" : "Manila Zoo discounts and free admission:\n")
+    : (isFil ? "Presyo ng pagpasok sa Manila Zoo:\n" : "Manila Zoo admission rates:\n");
+  return title + lines.join("\n") +
     (isFil ? `\nMagpakita ng valid ID sa pasukan kung may diskwento. (Huling beripikasyon: ${verified})`
            : `\nDiscounted visitors must show a valid ID at the entrance. (Last verified: ${verified})`);
 }
@@ -859,6 +945,17 @@ function directionsReply(planned: { route: WalkingRoute; fromEntrance: boolean }
  * directions; the visitor can ask "How do I get there?" next. A follow-up ("Where can I find it?")
  * is about the animal or place the chat was just about.
  */
+/** The reply for an animal that isn't in the Manila Zoo database (never another animal instead). */
+function notInZoo(animal: { said: string; english: string }, isFil: boolean): Reply {
+  const label = animalLabel(animal);
+  return {
+    reply: isFil
+      ? `Paumanhin, walang "${label}" sa database ng Manila Zoo, kaya hindi ko maipapakita kung nasaan ito. Tingnan ang Animals page para sa mga hayop na makikita sa zoo.`
+      : `Sorry, there is no ${label} in the Manila Zoo database, so I can't show where it is. See the Animals page for the animals you can visit.`,
+    relatedAnimals: [], relatedPins: [],
+  };
+}
+
 async function locationReply(message: string, isFil: boolean, sessionId: string, ctx: ChatContext): Promise<Reply> {
   const hits = await animalsFor(message, sessionId, true);
   if (hits.length > 0) return animalReply(message, hits, isFil, sessionId, ["location"]);
@@ -877,6 +974,14 @@ async function locationReply(message: string, isFil: boolean, sessionId: string,
   // "What's in the aviary?", "aviary animals": the exhibit and the animals recorded there
   const contents = await exhibitContents(message, isFil, sessionId);
   if (contents) return contents;
+  // An animal the database doesn't have ("Where is the dog?", "Nasaan ang aso?"): say so. This comes
+  // before the looser place-name matching, so an unrelated exhibit is never shown instead.
+  const common = commonAnimalIn(message);
+  if (common && !namesPinInFull) {
+    // "What about the zebra?" next asks the same thing (where it is) about the zebra
+    rememberAspects(sessionId, ["location"]);
+    return notInZoo(common, isFil);
+  }
   let place = namedPin(message, pins);
   // "The nearest exhibit": closest by walking distance from the visitor, who must be located
   if (!place && NEAREST.test(message)) {
@@ -898,6 +1003,7 @@ async function locationReply(message: string, isFil: boolean, sessionId: string,
   // An animal the zoo doesn't have ("Where is the giraffe?")
   const unknown = unknownAnimalWords(message);
   if (unknown) {
+    rememberAspects(sessionId, ["location"]);
     return {
       reply: isFil
         ? `Paumanhin, wala akong nakitang "${unknown}" sa database ng Manila Zoo. Tingnan ang Animals page para sa kumpletong listahan.`
@@ -908,8 +1014,254 @@ async function locationReply(message: string, isFil: boolean, sessionId: string,
   return { reply: isFil ? "Aling hayop o lugar ang hinahanap mo? Halimbawa: \"Saan ang leon?\"" : "Which animal or place are you looking for? For example: \"Where is the lion?\"", relatedAnimals: [], relatedPins: [] };
 }
 
-async function generateReply(message: string, intent: string, language: string, sessionId: string, ctx: ChatContext): Promise<Reply> {
+// ─── Counting (ANIMAL_COUNT, FACILITY_COUNT) ─────────────────────────────────
+// Every number is counted from the database at the moment of the question; nothing is stored or guessed.
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+// The animals table has one row per animal profile (mostly one per species) and no head-count
+// column, so a count is the number of records, and the reply says so instead of implying a head count
+const RECORDS_NOTE = {
+  en: "The database lists animal profiles, not the number of individual animals in each exhibit.",
+  fil: "Mga profile ng hayop ang nakatala sa database, hindi ang bilang ng bawat indibidwal na hayop sa exhibit.",
+};
+
+/**
+ * "How many animals / tigers / birds / animals in the Aviary?": the number of matching animal records,
+ * with their names and exhibits. An animal the database doesn't have counts as zero, said by name.
+ */
+async function animalCountReply(message: string, isFil: boolean): Promise<Reply> {
+  const rows = await db.select({ a: animalsTable, category: categoriesTable.name, exhibit: mapPinsTable.name }).from(animalsTable)
+    .leftJoin(categoriesTable, eq(animalsTable.categoryId, categoriesTable.id))
+    .leftJoin(mapPinsTable, eq(animalsTable.locationId, mapPinsTable.id))
+    .orderBy(animalsTable.name);
+  if (rows.length === 0) return { reply: isFil ? MISSING.fil : MISSING.en, relatedAnimals: [], relatedPins: [] };
+  const line = (r: (typeof rows)[number]) => `• ${r.a.name}${r.exhibit ? ` (${r.exhibit})` : ""}`;
+  const note = isFil ? RECORDS_NOTE.fil : RECORDS_NOTE.en;
+  const listOf = (chosen: typeof rows) => chosen.length <= 12 ? `\n${chosen.map(line).join("\n")}` : "";
+
+  // A named animal or kind of animal ("tigers", "snakes", "unggoy"): its records only
+  const named = await findAnimals(message, 100);
+  if (named.length > 0) {
+    // Every record of the same kind of animal: "lions" is the African Lion and the Lioness (common name
+    // "Lion"), but "eagles" is not the Philippine Eagle Owl (an owl)
+    const kinds = new Set(named.flatMap(a => [headWord(a.name), a.commonName ? headWord(a.commonName) : ""]).filter(Boolean));
+    const ids = new Set([...named.map(a => a.id), ...rows.filter(r => kinds.has(headWord(r.a.name)) || (r.a.commonName && kinds.has(headWord(r.a.commonName)))).map(r => r.a.id)]);
+    const chosen = rows.filter(r => ids.has(r.a.id));
+    const said = commonAnimalIn(message)?.english ?? named[0]!.commonName?.toLowerCase() ?? named[0]!.name;
+    return {
+      reply: (isFil
+        ? `May ${plural(chosen.length, "record", "record")} ng ${said} sa database ng Manila Zoo:`
+        : `The Manila Zoo database has ${plural(chosen.length, `${said} record`, `${said} records`)}:`) + listOf(chosen) + `\n${note}`,
+      relatedAnimals: chosen.map(r => r.a), relatedPins: [],
+    };
+  }
+  // An animal the database doesn't have ("How many dogs?")
+  const common = commonAnimalIn(message);
+  if (common && !LIST_FILTERS.some(f => f.re.test(message))) {
+    return {
+      reply: isFil
+        ? `Walang "${animalLabel(common)}" sa database ng Manila Zoo (0 record).`
+        : `There are no ${common.english} records in the Manila Zoo database (0).`,
+      relatedAnimals: [], relatedPins: [],
+    };
+  }
+  // A kind (birds, mammals, reptiles, endangered) or an exhibit ("How many animals are in the Aviary?")
+  const filter = LIST_FILTERS.find(f => f.re.test(message));
+  const exhibits = await findExhibits(message);
+  let chosen = rows;
+  let what = isFil ? "hayop" : "animal";
+  if (filter) {
+    chosen = chosen.filter(r => filter.keep({ conservationStatus: r.a.conservationStatus, category: r.category }));
+    what = isFil ? (filter.noun ? filter.label[1] : `${filter.label[1]} na hayop`) : (filter.noun ? filter.label[0].replace(/s$/, "") : `${filter.label[0]} animal`);
+  }
+  if (exhibits.length === 1) {
+    chosen = chosen.filter(r => r.a.locationId === exhibits[0]!.id);
+    const place = exhibits[0]!.name;
+    return {
+      reply: (isFil ? `May ${chosen.length} ${what} record sa ${place} ayon sa database ng Manila Zoo:` : `The Manila Zoo database has ${plural(chosen.length, `${what} record`, `${what} records`)} in ${place}:`)
+        + listOf(chosen) + `\n${note}`,
+      relatedAnimals: chosen.map(r => r.a), relatedPins: [exhibits[0]!], location: exhibits[0]!,
+    };
+  }
+  if (filter) {
+    return {
+      reply: (isFil ? `May ${chosen.length} ${what} record sa database ng Manila Zoo:` : `The Manila Zoo database has ${plural(chosen.length, `${what} record`, `${what} records`)}:`) + listOf(chosen) + `\n${note}`,
+      relatedAnimals: chosen.map(r => r.a), relatedPins: [],
+    };
+  }
+  // Everything: the total, by category and by exhibit
+  const byCategory = new Map<string, number>();
+  for (const r of rows) byCategory.set(r.category ?? (isFil ? "walang kategorya" : "uncategorised"), (byCategory.get(r.category ?? (isFil ? "walang kategorya" : "uncategorised")) ?? 0) + 1);
+  const exhibitsUsed = new Set(rows.map(r => r.exhibit).filter(Boolean));
+  const cats = [...byCategory].sort((x, y) => y[1] - x[1]).map(([c, n]) => `${n} ${c}`).join(", ");
+  return {
+    reply: isFil
+      ? `May ${rows.length} animal record sa database ng Manila Zoo (${cats}), sa ${exhibitsUsed.size} exhibit. Itanong ang "Anong mga hayop ang meron?" para sa buong listahan.\n${note}`
+      : `The Manila Zoo database has ${rows.length} animal records (${cats}) across ${exhibitsUsed.size} exhibits. Ask "What animals are there?" for the full list.\n${note}`,
+    relatedAnimals: [], relatedPins: [],
+  };
+}
+
+// Kinds of facility a question can name, matched against map pin types and the Facilities list's types
+const FACILITY_KINDS: { re: RegExp; pinTypes: string[]; facilityTypes: string[]; label: [string, string] }[] = [
+  { re: /restroom|comfort ?rooms?|\bc\.?r\.?s?\b|toilets?|banyo|palikuran|kubeta|washrooms?|bathrooms?/i, pinTypes: ["restroom"], facilityTypes: ["restroom"], label: ["restrooms", "CR"] },
+  { re: /\bfood\b|\beat\b|kain|kumain|restaurants?|canteens?|cafes?|food\s+stalls?|snack/i, pinTypes: ["food_stall"], facilityTypes: [], label: ["places to eat", "kainan"] },
+  { re: /first\s+aid|clinic|medical|klinika|vet(erinary)?/i, pinTypes: ["emergency"], facilityTypes: ["medical"], label: ["first aid and medical facilities", "first aid at medical na pasilidad"] },
+  { re: /parking|paradahan/i, pinTypes: [], facilityTypes: ["parking"], label: ["parking areas", "paradahan"] },
+  { re: /guard|security|bantay/i, pinTypes: [], facilityTypes: ["security"], label: ["guard houses", "guard house"] },
+  { re: /fountains?|ponds?|lagoon|water\s+features?|tank/i, pinTypes: [], facilityTypes: ["water_feature"], label: ["water features", "water feature"] },
+  { re: /entrances?|exits?|gates?|pasukan|labasan/i, pinTypes: ["entrance"], facilityTypes: [], label: ["entrances", "pasukan"] },
+];
+const FACILITY_TYPE_LABEL: Record<string, [string, string]> = {
+  enclosure: ["enclosure", "enclosure"], building: ["building", "gusali"], water_feature: ["water feature", "water feature"],
+  landscape: ["landscape", "landscape"], parking: ["parking", "paradahan"], security: ["security", "security"],
+  restroom: ["restroom", "CR"], medical: ["medical", "medikal"], utility: ["utility", "utility"], other: ["other", "iba pa"],
+};
+const PIN_TYPE_LABEL: Record<string, [string, string]> = {
+  restroom: ["restrooms", "CR"], food_stall: ["places to eat", "kainan"], emergency: ["first aid", "first aid"],
+  entrance: ["entrance", "pasukan"], building: ["visitor buildings", "gusali para sa bisita"],
+};
+
+type FacilityRow = { id: number; name: string; type: string; status: string };
+
+// Words in facility names that don't identify one on their own ("Public Restroom (East)" is not named by "public")
+// Restrooms and parking are answered from the visitor map, so those words don't pick a registered facility either
+const FACILITY_GENERIC = new Set(["public", "main", "east", "west", "north", "south", "house", "building", "facility", "plant", "area",
+  "restroom", "restrooms", "parking"]);
+
+/** A facility from the registered Facilities list that the message names ("Veterinary Hospital", "Lagoon") */
+async function registeredFacilityNamed(message: string): Promise<FacilityRow | undefined> {
+  let registered: FacilityRow[] = [];
+  try { registered = (await pool.query<FacilityRow>("SELECT id, name, type, status FROM facilities WHERE is_active")).rows; } catch { return undefined; }
+  const words = message.toLowerCase().replace(/[^\p{L}\d\s]/gu, " ").split(/\s+/).filter(w => w.length >= 4 && !STOP_WORDS.has(w));
+  return registered
+    .map(f => ({ f, score: f.name.toLowerCase().split(/[^\p{L}\d]+/u).filter(t => t.length >= 4 && !FACILITY_GENERIC.has(t) && words.some(w => w === t || w.replace(/s$/, "") === t)).length }))
+    .filter(x => x.score > 0).sort((a, b) => b.score - a.score)[0]?.f;
+}
+
+/**
+ * "How many facilities?", "What facilities are available?", "Ilan ang CR?": counted from the two
+ * places the zoo records them: the registered Facilities list (admin Facilities page) and the visitor
+ * places on the map (restrooms, food, first aid...). The two lists are reported separately because
+ * they overlap under different names; they are never added up into an invented total.
+ */
+async function facilityCountReply(message: string, isFil: boolean): Promise<Reply> {
+  const pins = insideZoo(await db.select().from(mapPinsTable).where(eq(mapPinsTable.isActive, true))).filter(p => p.pinType !== "animal");
+  let facilities: FacilityRow[] = [];
+  try {
+    facilities = (await pool.query<FacilityRow>("SELECT id, name, type, status FROM facilities WHERE is_active ORDER BY name")).rows;
+  } catch { /* table not created on this database */ }
+  const L = (pair: [string, string]) => (isFil ? pair[1] : pair[0]);
+  const status = (f: FacilityRow) => (f.status && f.status !== "open" ? ` (${isFil ? ({ maintenance: "inaayos", closed: "sarado" } as Record<string, string>)[f.status] ?? f.status : f.status})` : "");
+
+  const kind = FACILITY_KINDS.find(k => k.re.test(message));
+  if (kind) {
+    const onMap = pins.filter(p => kind.pinTypes.includes(p.pinType) || (kind.facilityTypes.includes("parking") && /parking/i.test(p.name)));
+    const listed = facilities.filter(f => kind.facilityTypes.includes(f.type));
+    if (onMap.length === 0 && listed.length === 0) {
+      return { reply: isFil ? `Walang nakatalang ${L(kind.label)} sa database ng Manila Zoo.` : `There are no ${L(kind.label)} recorded in the Manila Zoo database.`, relatedAnimals: [], relatedPins: [] };
+    }
+    const parts: string[] = [];
+    if (onMap.length) parts.push(isFil ? `Sa mapa ng zoo: ${onMap.length} — ${onMap.map(p => p.name).join(", ")}.` : `On the zoo map: ${onMap.length} — ${onMap.map(p => p.name).join(", ")}.`);
+    if (listed.length) parts.push(isFil ? `Sa listahan ng mga pasilidad: ${listed.length} — ${listed.map(f => f.name + status(f)).join(", ")}.` : `In the Facilities list: ${listed.length} — ${listed.map(f => f.name + status(f)).join(", ")}.`);
+    return {
+      reply: (isFil ? `Mga ${L(kind.label)} sa Manila Zoo:\n` : `Manila Zoo ${L(kind.label)}:\n`) + parts.join("\n") +
+        (isFil ? `\nItanong ang "Saan ang pinakamalapit na ${kind.pinTypes[0] === "restroom" ? "CR" : L(kind.label)}?" para malaman ang pinakamalapit.` : `\nAsk "Where is the nearest ${kind.pinTypes[0] === "restroom" ? "restroom" : "one"}?" to find the closest.`),
+      relatedAnimals: [], relatedPins: onMap,
+    };
+  }
+  if (pins.length === 0 && facilities.length === 0) return { reply: isFil ? MISSING.fil : MISSING.en, relatedAnimals: [], relatedPins: [] };
+
+  // Everything: the Facilities list by type, then the visitor places on the map by type
+  const group = <T,>(items: T[], key: (t: T) => string) => { const m = new Map<string, T[]>(); for (const i of items) m.set(key(i), [...(m.get(key(i)) ?? []), i]); return [...m].sort((a, b) => b[1].length - a[1].length); };
+  const lines: string[] = [];
+  if (facilities.length) {
+    const notOpen = facilities.filter(f => f.status && f.status !== "open").length;
+    lines.push(isFil
+      ? `May ${facilities.length} rehistradong pasilidad sa listahan ng Manila Zoo${notOpen ? ` (${notOpen} ang inaayos o sarado)` : ""}:`
+      : `Manila Zoo's Facilities list has ${plural(facilities.length, "registered facility", "registered facilities")}${notOpen ? ` (${notOpen} under maintenance or closed)` : ""}:`);
+    for (const [type, fs] of group(facilities, f => f.type)) lines.push(`• ${fs.length} ${L(FACILITY_TYPE_LABEL[type] ?? [type, type])}: ${fs.map(f => f.name + status(f)).join(", ")}`);
+  }
+  if (pins.length) {
+    lines.push(isFil ? `Mga lugar para sa bisita sa mapa (${pins.length}):` : `Visitor places on the zoo map (${pins.length}):`);
+    for (const [type, ps] of group(pins, p => p.pinType)) lines.push(`• ${ps.length} ${L(PIN_TYPE_LABEL[type] ?? [type, type])}: ${ps.map(p => p.name).join(", ")}`);
+  }
+  return { reply: lines.join("\n"), relatedAnimals: [], relatedPins: pins };
+}
+
+// The zoo's address and map link, from the FAQ (the zoo's published contact information)
+async function zooAddress(isFil: boolean): Promise<string | null> {
+  const faqs = await db.select().from(faqTable).where(and(eq(faqTable.isActive, true), ilike(faqTable.answer, "%Address:%")));
+  const faq = faqs.find(f => f.language === (isFil ? "fil" : "en")) ?? faqs[0];
+  if (!faq) return null;
+  const line = (re: RegExp) => faq.answer.split(/\r?\n/).find(l => re.test(l))?.replace(re, "").trim();
+  const address = line(/^\s*Address:\s*/i);
+  const map = line(/^\s*Mapa?:\s*/i);
+  if (!address) return null;
+  return isFil
+    ? `Ang Manila Zoo ay nasa ${address}.${map ? `\nMapa: ${map}` : ""}\nHindi ako makapagbibigay ng direksyon sa pagko-commute papunta sa zoo, pero kapag nasa loob ka na, matutulungan kita sa mapa ng zoo.`
+    : `Manila Zoo is at ${address}.${map ? `\nMap: ${map}` : ""}\nI can't give commuting directions to the zoo, but once you're inside I can guide you around the zoo map.`;
+}
+
+/** "What exhibits are there?": every animal exhibit on the map with how many animal profiles it has */
+async function exhibitList(isFil: boolean): Promise<Reply | null> {
+  const pins = insideZoo(await db.select().from(mapPinsTable).where(and(eq(mapPinsTable.pinType, "animal"), eq(mapPinsTable.isActive, true))));
+  if (pins.length === 0) return null;
+  const animals = await db.select().from(animalsTable);
+  const lines = pins.sort((a, b) => a.name.localeCompare(b.name)).map(p => {
+    const here = animals.filter(a => a.locationId === p.id).map(a => a.name);
+    return `• ${p.name}${here.length ? `: ${here.join(", ")}` : ""}`;
+  });
+  return {
+    reply: (isFil ? `Mga exhibit sa Manila Zoo (${pins.length}):\n` : `Manila Zoo's exhibits (${pins.length}):\n`) + lines.join("\n"),
+    relatedAnimals: [], relatedPins: pins,
+  };
+}
+
+const EXHIBIT_LIST = /\b(exhibits|sections|areas|attractions)\b|\bmga\s+exhibit\b|\banong\s+(mga\s+)?exhibit\b/i;
+// Words of an animal question that never name a characteristic ("is the", "ba ang")
+const TRAIT_STOP = new Set([...("the and are can does how what which this that its it is was very really much many ba ang mga ng po " +
+  "kaya talaga lang naman yung ung animal hayop zoo manila").split(" ")]);
+
+/**
+ * A characteristic the database has no field for ("Is the ostrich fast?", "Can the capybara swim?"):
+ * the sentences of the animal's own description and facts that mention it, else "not available".
+ */
+// Words that ask for the general profile ("tell me about", "what is", "kwento"), not a specific thing
+const GENERAL_ASK = new Set(("tell about know info information describe explain something anything more details detail kind sort type " +
+  "creature animal animals what whats who give learn talk sabihin kwento kuwento kwentuhan impormasyon klaseng tungkol alam ikwento " +
+  "pakikuwento pakikwento ilarawan mo sa akin ako please paki naman talaga ba po").split(" "));
+
+/** The words of a question that name something specific about an animal ("still", "sleeping"), beyond its name and general words */
+function specificWords(message: string, a: Animal): string[] {
+  const nameWords = new Set(`${a.name} ${a.commonName ?? ""}`.toLowerCase().split(/[^\p{L}]+/u));
+  // The visitor's own word for the animal ("leon", "lion", "monkeys") is its name too
+  const aliasOf = (w: string) => aliasesOf(w).concat(aliasesOf(w.replace(/s$/, "")));
+  return message.toLowerCase().replace(/[^\p{L}\s]/gu, " ").split(/\s+/)
+    .filter(w => w.length >= 4 && !TRAIT_STOP.has(w) && !STOP_WORDS.has(w) && !GENERAL_ASK.has(w) && !FILLER_WORDS.has(w) && !DESCRIPTORS.has(w)
+      && !nameWords.has(w) && !nameWords.has(w.replace(/(es|s)$/, "")) && !aliasOf(w).some(x => nameWords.has(x)));
+}
+
+/**
+ * A question the database has no field for ("Is the ostrich fast?", "Why is the lion still
+ * sleeping?"): the sentences of the animal's own description and facts that mention what was asked,
+ * else "not available" with what CAN be asked. Never the general description instead.
+ */
+function characteristicReply(message: string, a: Animal, isFil: boolean, offerOthers = false): string {
+  const asked = specificWords(message, a).map(w => w.replace(/(ing|ed|es|s)$/, "")).filter(w => w.length >= 3);
+  const sentences = [a.description ?? "", ...(a.interestingFacts ?? [])].flatMap(t => t.split(/(?<=[.!?])\s+/)).filter(Boolean);
+  const said = sentences.filter(s => asked.some(w => new RegExp(`\\b${w}`, "i").test(s))).slice(0, 2);
+  if (said.length > 0) return isFil ? `Ayon sa tala ng ${a.name}: "${said.join(" ")}"` : `The ${a.name}'s record says: "${said.join(" ")}"`;
+  if (!offerOthers) return isFil ? MISSING.fil : MISSING.en;
+  return isFil
+    ? `${MISSING.fil} Maaari mong itanong ang tungkol sa kinakain, tirahan, oras ng pagpapakain o kung nasaan ang ${a.name}.`
+    : `${MISSING.en} You can ask about the ${a.name}'s diet, habitat, feeding time or where to find it.`;
+}
+
+async function generateReply(message: string, intent: string, language: string, sessionId: string, ctx: ChatContext,
+                             modelIntent: string | null = null): Promise<Reply> {
   const isFil = language === "fil";
+  const none = { relatedAnimals: [] as unknown[], relatedPins: [] as unknown[] };
 
   switch (intent) {
     case "out_of_scope":
@@ -918,15 +1270,76 @@ async function generateReply(message: string, intent: string, language: string, 
     case "animal_location":
       return locationReply(message, isFil, sessionId, ctx);
     case "greeting":
-      return { reply: isFil ? "Magandang araw! Ako si ZooBot, ang inyong gabay sa Manila Zoo. Paano ko kayo matutulungan ngayon?" : "Welcome to Manila Zoo! I'm ZooBot, your virtual guide. How can I help you today?", relatedAnimals: [], relatedPins: [] };
+      if (/\b(thanks?|thank\s+(you|u)|salamat|bye|goodbye|paalam|see\s+you)\b/i.test(message)) {
+        return { reply: isFil ? "Walang anuman! Masiyahan sa pagbisita sa Manila Zoo." : "You're welcome! Enjoy your visit to Manila Zoo.", ...none };
+      }
+      return { reply: isFil ? "Magandang araw! Ako si ZooBot, ang inyong gabay sa Manila Zoo. Maaari mo akong tanungin tungkol sa mga hayop at kung nasaan sila, presyo ng tiket, oras, pasilidad, direksyon at mga patakaran ng zoo." : "Welcome to Manila Zoo! I'm ZooBot, your virtual guide. You can ask me about the animals and where to find them, ticket prices, opening hours, facilities, directions and zoo rules.", relatedAnimals: [], relatedPins: [] };
 
     case "zoo_hours":
       return { reply: isFil ? HOURS_ANSWER.fil : HOURS_ANSWER.en, relatedAnimals: [], relatedPins: [] };
 
-    case "tickets":
-      return { reply: await ticketsAnswer(isFil), relatedAnimals: [], relatedPins: [] };
+    case "tickets": {
+      // TICKET_DISCOUNT answers with the discounted and free categories; TICKET_PRICE with every rate
+      const discount = modelIntent === "TICKET_DISCOUNT" || (modelIntent == null && reportedIntent("tickets", null, [], message) === "TICKET_DISCOUNT");
+      return { reply: await ticketsAnswer(isFil, discount ? "discount" : "all", visitorGroups(message)), relatedAnimals: [], relatedPins: [] };
+    }
+
+    case "zoo_location":
+      return { reply: (await zooAddress(isFil)) ?? (isFil ? MISSING.fil : MISSING.en), ...none };
+
+    case "animal_count":
+      return animalCountReply(message, isFil);
+
+    case "facility_count":
+      return facilityCountReply(message, isFil);
+
+    case "exhibit_info": {
+      const contents = await exhibitContents(message, isFil, sessionId);
+      if (contents) return contents;
+      const exhibits = await findExhibits(message);
+      if (exhibits.length > 0) return exhibitReply(exhibits, isFil, sessionId);
+      if (EXHIBIT_LIST.test(message) && (await findAnimals(message)).length === 0) {
+        const list = await exhibitList(isFil);
+        if (list) return list;
+      }
+      const collection = await listAnimals(message, isFil);
+      if (collection) return collection;
+      // Named an animal rather than an exhibit ("What exhibit has the lion?"): where that animal is
+      if ((await findAnimals(message)).length > 0 || commonAnimalIn(message)) return locationReply(message, isFil, sessionId, ctx);
+      return (await exhibitList(isFil)) ?? { reply: isFil ? MISSING.fil : MISSING.en, ...none };
+    }
+
+    case "guidelines": {
+      // The zoo's official rules (lib/zooRules.ts), then the FAQ; never a guessed rule
+      const rule = answerRuleQuestion(message, language);
+      if (rule) return { reply: rule, ...none };
+      const faq = await findFaq(message, language);
+      if (faq) return { reply: faq, ...none };
+      return {
+        reply: isFil
+          ? "Wala akong nakitang patakaran tungkol diyan sa database ng Manila Zoo. Tingnan ang lahat ng patakaran sa Help page (Rules tab), o magtanong sa Info Desk."
+          : "I couldn't find a zoo rule about that in the Manila Zoo database. See all zoo rules on the Help page (Rules tab), or ask at the Info Desk.",
+        ...none,
+      };
+    }
+
+    case "services": {
+      // Services the zoo has published (FAQ: wheelchairs, contact, refunds...); anything else is "not available"
+      const faq = await findFaq(message, language);
+      if (faq) return { reply: faq, ...none };
+      const info = answerRuleQuestion(message, language);
+      if (info) return { reply: info, ...none };
+      return { reply: isFil ? MISSING.fil : MISSING.en, ...none };
+    }
 
     case "navigation": {
+      // "How do I get to the dog?": an animal the zoo doesn't have gets "not in the database", never a
+      // route to some other place
+      const pinsForCheck = insideZoo(await db.select().from(mapPinsTable).where(eq(mapPinsTable.isActive, true)));
+      const common = commonAnimalIn(message);
+      if (common && (await findAnimals(message)).length === 0 && !namedPin(message.replace(new RegExp(`\\b${common.said}\\b`, "gi"), " "), pinsForCheck)) {
+        return notInZoo(common, isFil);
+      }
       // Walking directions over the mapped walkways, from where the visitor is when that's known
       const planned = await planChatRoute(message, language, ctx, sessionId);
       if (!planned) {
@@ -946,7 +1359,28 @@ async function generateReply(message: string, intent: string, language: string, 
       // "Which exhibit is the lion in?" asks only where it is
       if (detectAspects(message).every(a => a === "location")) return locationReply(message, isFil, sessionId, ctx);
       const hits = await animalsFor(message, sessionId, true);
-      if (hits.length > 0) return animalReply(message, hits, isFil, sessionId);
+      if (hits.length > 0) {
+        // The wording names no detail the rules know ("Saan galing ang capybara?"): the model's intent
+        // says which field to answer from (diet, habitat, characteristics)
+        const wordingSaysNothing = detectAspects(message).every(a => a === "overview");
+        const hint = wordingSaysNothing ? aspectHint(modelIntent ?? "") : null;
+        if (hint && modelIntent === "ANIMAL_CHARACTERISTICS" && hits.length === 1) {
+          const a = hits[0]!;
+          rememberAnimal(sessionId, a.id);
+          return { reply: characteristicReply(message, a, isFil), relatedAnimals: [a], relatedPins: [] };
+        }
+        return animalReply(message, hits, isFil, sessionId, hint && hint[0] !== "location" ? hint : undefined);
+      }
+      // An animal the database doesn't have ("What does the dog eat?"): say so, by its name
+      const common = commonAnimalIn(message);
+      if (common) {
+        return {
+          reply: isFil
+            ? `Paumanhin, walang "${animalLabel(common)}" sa database ng Manila Zoo, kaya wala akong impormasyon tungkol dito. Tingnan ang Animals page para sa mga hayop sa zoo.`
+            : `Sorry, there is no ${animalLabel(common)} in the Manila Zoo database, so I don't have information about it. See the Animals page for the zoo's animals.`,
+          relatedAnimals: [], relatedPins: [],
+        };
+      }
       // No particular animal named: "What animals are there?" gets the whole collection
       const collection = await listAnimals(message, isFil);
       if (collection) return collection;
@@ -1005,10 +1439,40 @@ async function generateReply(message: string, intent: string, language: string, 
       // A specific facility question the FAQ answers ("Do you have wheelchairs?")
       const faq = await findFaq(message, language);
       if (faq) return { reply: faq, relatedAnimals: [], relatedPins: [] };
+      // A facility from the registered Facilities list, by name, with its type and current status
+      const registeredReply = (hit: FacilityRow): Reply => {
+        const st = hit.status === "open" ? (isFil ? "bukas" : "open") : hit.status === "maintenance" ? (isFil ? "inaayos" : "under maintenance") : hit.status === "closed" ? (isFil ? "sarado" : "closed") : hit.status;
+        const type = FACILITY_TYPE_LABEL[hit.type] ?? [hit.type, hit.type];
+        return {
+          reply: isFil
+            ? `Ang ${hit.name} (${type[1]}) ay nasa listahan ng mga pasilidad ng Manila Zoo at kasalukuyang ${st}. Makikita ito sa Facilities layer ng Mapa.`
+            : `${hit.name} (${type[0]}) is in Manila Zoo's Facilities list and is currently ${st}. You can see it on the Map's Facilities layer.`,
+          relatedAnimals: [], relatedPins: [],
+        };
+      };
       // The places of the kind asked about (restrooms, food…) that are on the map; when no kind is
       // named, ask which one rather than assume restrooms
       const kind = PLACE_TYPES.find(([re]) => re.test(message))?.[1];
+      // "Veterinary Medical Facility" says "medical" but names a registered facility, not the first-aid point
+      const registeredHit = kind === "emergency" ? await registeredFacilityNamed(message) : undefined;
+      if (registeredHit) return registeredReply(registeredHit);
       if (!kind) {
+        // An exhibit named ("Where is the Savannah?") is the exhibit, not "Restroom (Savannah)"
+        if ((await findExhibits(message)).length > 0) return locationReply(message, isFil, sessionId, ctx);
+        // A facility named on the map that has no kind of its own (Souvenir Shop, Information Desk...);
+        // the place in brackets ("Restroom (Savannah)") only says where it is, so it doesn't count
+        const facilityPins = insideZoo(await db.select().from(mapPinsTable).where(eq(mapPinsTable.isActive, true)))
+          .filter(p => p.pinType !== "animal").map(p => ({ ...p, name: p.name.replace(/\s*\(.*?\)/g, "") }));
+        const bare = namedPin(message.replace(/\b(info)\b/gi, "information").replace(/\bgift\s+shop\b/gi, "souvenir shop"), facilityPins);
+        const named = bare ? insideZoo(await db.select().from(mapPinsTable).where(eq(mapPinsTable.id, bare.id)))[0] : undefined;
+        if (named) {
+          rememberPlace(sessionId, named.id);
+          const hint = isFil ? ` Itanong ang "Paano pumunta doon?" para sa direksyon.` : ` Ask "How do I get there?" for walking directions.`;
+          return { reply: (isFil ? `Ang ${named.name} ay nakamarka sa mapa ng Manila Zoo.` : `${named.name} is marked on the Manila Zoo map.`) + hint, relatedAnimals: [], relatedPins: [named], location: named };
+        }
+        // A facility in the registered Facilities list (Veterinary Hospital, Guard House 1, Lagoon...)
+        const hit = await registeredFacilityNamed(message);
+        if (hit) return registeredReply(hit);
         return {
           reply: isFil
             ? "Anong pasilidad ang hinahanap mo? Halimbawa: CR, kainan, first aid o ang labasan."
@@ -1169,6 +1633,37 @@ const UNCLEAR = {
   fil: "Paumanhin, hindi ko iyon naintindihan. Maaari mong itanong ang \"Saan ang leon?\", \"Nasaan ang pinakamalapit na CR?\", \"Anong mga hayop ang nanganganib?\", \"Magkano ang ticket?\" o \"Anong oras bukas ang zoo?\"",
 };
 
+/** "I'm not sure what you mean", with example questions for the topics BERT thought likeliest. */
+function clarificationReply(bert: { intent?: string; alternatives?: { intent: string }[] } | null, isFil: boolean): string {
+  const guesses = [bert?.intent, ...(bert?.alternatives ?? []).map(a => a.intent)]
+    .map(i => (i ? handlerFor(i) : null)).filter((h): h is Handler => !!h && h !== "out_of_scope");
+  const handlers = [...new Set<Handler>([...guesses, "animal_location", "tickets", "zoo_hours"])].slice(0, 3);
+  const examples = handlers.map(h => `• "${isFil ? SUGGESTIONS[h].fil : SUGGESTIONS[h].en}"`).join("\n");
+  return isFil
+    ? `Paumanhin, hindi ako sigurado kung ano ang ibig mong sabihin. Pakisulat ulit ang tanong, halimbawa:\n${examples}`
+    : `Sorry, I'm not sure what you mean. Could you rephrase your question? For example:\n${examples}`;
+}
+
+/**
+ * What a question is about, found from its words alone (not from the intent): animals in the
+ * database, an animal the database doesn't have, a map place, a facility type, visitor groups.
+ */
+async function extractEntities(message: string, facilityType: string | null, reported: string): Promise<Entities> {
+  const animals = await findAnimals(message);
+  const pins = insideZoo(await db.select().from(mapPinsTable).where(eq(mapPinsTable.isActive, true)));
+  const exhibits = await findExhibits(message);
+  const common = animals.length === 0 ? commonAnimalIn(message) : null;
+  const place = exhibits.length === 1 ? exhibits[0]!.name : (animals.length === 0 && !common ? namedPin(message, pins)?.name ?? null : null);
+  return {
+    animals: animals.map(a => a.name),
+    unknown_animal: common ? animalLabel(common) : null,
+    place,
+    facility_type: facilityType,
+    visitor_groups: /^TICKET_/.test(reported) ? visitorGroups(message) : [],
+    category: CATEGORY[reported] ?? "unsupported",
+  };
+}
+
 // "What about the ostrich?", "And the deer?", "Paano naman ang leon?", "Yung zebra naman?": the same
 // question as before, about another animal
 const SWITCH_SUBJECT = /^\s*(what|how)\s+about\b|^\s*and\s+(the\s+|a\s+|an\s+)?\w|^\s*(eh?|at)\s+(ang\s+|yung\s+|sa\s+)?\w|^\s*(paano|ano)\s+naman\b|\bnaman\s*\??\s*$/i;
@@ -1188,9 +1683,16 @@ router.post("/chat", async (req, res): Promise<void> => {
   // the rules and the database lookups all read what the visitor meant. The history keeps what they typed.
   const { text: message, corrections } = correctSpelling(typed, await zooVocabulary(Object.keys(ANIMAL_ALIASES)));
 
-  let intent = detectIntent(message);
-  let confidence = 0.5;
+  // `intent` is the HANDLER that answers (see lib/intents.ts); `modelIntent` is BERT's own label
+  let intent: string = detectIntent(message);
+  let confidence = 0;
   let intentSource = "keywords";
+  let modelIntent: string | null = null;
+  type Prediction = { intent?: string; confidence?: number; alternatives?: { intent: string; confidence: number }[]; threshold?: number };
+  let bert: Prediction | null = null;
+  // BERT answered but wasn't sure: the keyword rules may still recognise the question; if they don't
+  // either, ZooBot asks the visitor to rephrase instead of guessing (see "clarify" below)
+  let lowConfidence = false;
 
   try {
     const response = await fetch(`${AI_SERVICE_URL}/predict`, {
@@ -1200,19 +1702,45 @@ router.post("/chat", async (req, res): Promise<void> => {
       signal: AbortSignal.timeout(3000),
     });
     if (!response.ok) throw new Error(`AI service returned ${response.status}`);
-    const result = (await response.json()) as { intent?: string; confidence?: number };
-    // Trust BERT only when it is confident; otherwise keep the keyword match
-    if (result.intent && typeof result.confidence === "number" && result.confidence >= BERT_MIN_CONFIDENCE) {
-      intent = result.intent;
-      confidence = result.confidence;
+    bert = (await response.json()) as Prediction;
+    const threshold = typeof bert.threshold === "number" ? bert.threshold : BERT_MIN_CONFIDENCE;
+    const handler = bert.intent ? handlerFor(bert.intent) : null;
+    if (handler && typeof bert.confidence === "number" && bert.confidence >= threshold) {
+      intent = handler;
+      modelIntent = bert.intent!;
+      confidence = bert.confidence;
       intentSource = "bert";
+    } else if (handler) {
+      lowConfidence = true;
+      confidence = bert.confidence ?? 0;
+      intentSource = "keywords+bert-unsure";
     }
   } catch (error) {
     req.log.warn({ err: error }, "BERT intent service unavailable; using keyword matching");
   }
-  // A question written in Filipino gets a Filipino answer even when the app is set to English;
-  // otherwise the app's language setting decides
-  const detectedLanguage = detectLanguage(message) === "fil" ? "fil" : language || "en";
+  // "How do I get to Manila Zoo?" read as walking directions inside the zoo: it asks where the zoo is
+  if (TO_THE_ZOO.test(message) && ["navigation", "animal_location", "facilities", "general", "greeting", "out_of_scope"].includes(intent)) {
+    intent = "zoo_location";
+    intentSource += "+zoo-address-rule";
+  }
+  // A counting question that landed on a neighbouring topic ("How many tigers?" read as animal_info,
+  // "How many facilities?" as out_of_scope): the count handler answers it with database counts
+  const count = countHandler(message);
+  if (count && intent !== count && (["animal_info", "animal_location", "exhibit_info", "general", "facilities", "out_of_scope", "greeting", "services", "parking", "navigation", "animal_count", "facility_count"].includes(intent)
+      || (intent === "tickets" && !NOT_COUNT_PRICE.test(message)))) {
+    intent = count;
+    intentSource += "+count-rule";
+  }
+  // Answered in the language the visitor writes in (Filipino or English; Taglish in the language most
+  // of its words are in), whatever the app is set to. A message that doesn't tell ("lion?", "ok")
+  // keeps the conversation's language; the app's setting decides only for the first such message.
+  const earlier = session_id
+    ? await db.select({ message: chatHistoryTable.message }).from(chatHistoryTable)
+        .where(and(eq(chatHistoryTable.sessionId, sessionId), eq(chatHistoryTable.role, "user")))
+        .orderBy(desc(chatHistoryTable.createdAt)).limit(10)
+    : [];
+  const conversation = earlier.length ? conversationLanguage(earlier.reverse().map(r => r.message), language) : null;
+  const detectedLanguage = replyLanguage(message, conversation, language);
   const isFil = detectedLanguage === "fil";
 
   // 0. Safety (self-harm, harming or taking the animals, entering enclosures, weapons…): its answer
@@ -1238,6 +1766,10 @@ router.post("/chat", async (req, res): Promise<void> => {
     } else if ((await findAnimals(message)).length > 0 || namedPin(message, pins) || PLACE_TYPES.some(([re]) => re.test(message))) {
       const fallback = detectIntent(message);
       if (fallback !== "general") { intent = fallback; intentSource += "+zoo-words"; }
+    } else if (await registeredFacilityNamed(message)) {
+      // "Where is the Veterinary Hospital?": a facility in the zoo's own Facilities list is in scope
+      intent = isCountQuestion(message) ? "facility_count" : "facilities";
+      intentSource += "+registered-facility";
     }
   }
   const inScope = intent !== "out_of_scope" && intent !== "not_recorded";
@@ -1272,7 +1804,7 @@ router.post("/chat", async (req, res): Promise<void> => {
     const before = intent;
     const aboutAnimal = async () => (await animalsFor(message, sessionId, true)).length > 0;
     if (habitatWhere && (intent === "animal_location" || intent === "navigation")) intent = "animal_info";
-    else if (wantsDirections && ["animal_location", "facilities", "animal_info", "general", "greeting", "parking"].includes(intent) && !(intent === "parking" && ZOO_ARRIVAL.test(message))) intent = "navigation";
+    else if (wantsDirections && ["animal_location", "facilities", "animal_info", "general", "greeting", "parking", "exhibit_info"].includes(intent) && !(intent === "parking" && ZOO_ARRIVAL.test(message))) intent = "navigation";
     // "leon habitat" read as a place question: it asks for a detail, not where the animal is
     else if ((intent === "animal_location" || (intent === "navigation" && !wantsDirections)) && asksInfoDetail && !aspects.includes("location")) intent = "animal_info";
     // "Nearest comfort room" read as parking: it names a facility, not a parking question
@@ -1286,13 +1818,35 @@ router.post("/chat", async (req, res): Promise<void> => {
     } else if (intent === "animal_location" && placeType && (await findAnimals(message)).length === 0) intent = "facilities";
     // "Saan siya makikita?" after talking about the tiger is about the tiger, not a restroom
     else if (intent === "facilities" && !placeType && aspects.includes("location") && await aboutAnimal()) intent = "animal_location";
+    // "Where is the Savannah?" read as a facility: an exhibit is named, so it's the exhibit's location
+    else if (intent === "facilities" && !placeType && (await findExhibits(message)).length > 0) intent = "animal_location";
     if (intent !== before) intentSource += `+${intent === "navigation" ? "directions" : intent === "animal_info" ? "detail" : intent === "facilities" ? "facility" : "location"}-rule`;
+  }
+
+  // 3b. The question names an animal (one the database doesn't have, e.g. "pusa", "elephant") but the
+  // topic picked is not about animals ("Nasaan ang pusa?" read as a facility): the entity decides,
+  // so the visitor hears that the animal isn't in the zoo instead of "Which facility…?"
+  if (inScope && ["facilities", "events", "general", "greeting", "parking", "tickets", "zoo_hours"].includes(intent)) {
+    const common = commonAnimalIn(message);
+    if (common && !placeType && (await findAnimals(message)).length === 0 && !answerRuleQuestion(message, detectedLanguage)
+        && (aspects.includes("location") || asksInfoDetail || WHERE_QUESTION.test(message))) {
+      intent = aspects.includes("location") || WHERE_QUESTION.test(message) ? "animal_location" : "animal_info";
+      intentSource += "+animal-entity-rule";
+    }
+  }
+
+  // 3c. "Where is the Veterinary Hospital?" read as an animal or general question: it names a
+  // facility from the registered Facilities list (and no animal), so the facility answers it
+  if (inScope && ["animal_location", "general", "greeting"].includes(intent) && !placeType && (await findAnimals(message)).length === 0
+      && (await findExhibits(message)).length === 0 && await registeredFacilityNamed(message)) {
+    intent = "facilities";
+    intentSource += "+registered-facility";
   }
 
   // 4. A detail about a named animal ("habitat of the tortoise", "when is the ostrich fed?") is
   // answered from that animal's record, whatever topic the model picked
   const nearSomething = intent === "facilities" && /\bnear|malapit/i.test(message);
-  if (inScope && !["animal_info", "animal_location", "navigation"].includes(intent) && !nearSomething && asksInfoDetail
+  if (inScope && !["animal_info", "animal_location", "navigation", "guidelines", "services", "zoo_location", "exhibit_info", "animal_count", "facility_count"].includes(intent) && !nearSomething && asksInfoDetail
       && (await animalsFor(message, sessionId, true)).length > 0) {
     intent = "animal_info";
     intentSource += "+detail-rule";
@@ -1300,6 +1854,8 @@ router.post("/chat", async (req, res): Promise<void> => {
 
   // 5. The answer to ZooBot's "Which one do you mean?" ("the Japanese one") answers the original question
   let chosen: Reply | null = null;
+  // Counting questions are answered by the count handlers, not by the exhibit/trait/follow-up steps below
+  const counting = intent === "animal_count" || intent === "facility_count";
   const waiting = takeChoice(sessionId);
   if (waiting && !EMERGENCY.test(message) && message.trim().split(/\s+/).length <= 6) {
     const candidates = await db.select().from(animalsTable).where(inArray(animalsTable.id, waiting.ids));
@@ -1311,20 +1867,20 @@ router.post("/chat", async (req, res): Promise<void> => {
     }
   }
   // 5b. "Animals near the food court": the closest exhibits to that place, whatever topic the model picked
-  if (!chosen && inScope && intent !== "emergency" && !wantsDirections) {
+  if (!chosen && inScope && intent !== "emergency" && !counting && !wantsDirections) {
     const pins = insideZoo(await db.select().from(mapPinsTable).where(eq(mapPinsTable.isActive, true)));
     const nearby = await exhibitsNear(message, pins, isFil, sessionId);
     if (nearby) { chosen = nearby; intent = "animal_location"; intentSource += "+near-rule"; }
   }
   // 5b2. "What's in the aviary?", "aviary animals", "who lives in the reptile house": the exhibit's
   // animals, whatever topic the model picked (it reads these as animal_info, general or facilities)
-  if (!chosen && inScope && intent !== "emergency" && !wantsDirections) {
+  if (!chosen && inScope && intent !== "emergency" && !counting && !wantsDirections) {
     const contents = await exhibitContents(message, isFil, sessionId);
-    if (contents) { chosen = contents; intent = "animal_location"; intentSource += "+exhibit-contents"; }
+    if (contents) { chosen = contents; intent = "exhibit_info"; intentSource += "+exhibit-contents"; }
   }
   // 5c. A trait ("Is the cobra venomous?", "Is it dangerous?"): quoted from the animal's own record when
   // its description or facts mention it, otherwise "not recorded". Never guessed.
-  if (!chosen && inScope && intent !== "emergency" && ATTRIBUTE.test(message) && !wantsDirections) {
+  if (!chosen && inScope && intent !== "emergency" && !counting && ATTRIBUTE.test(message) && !wantsDirections) {
     let named = await findAnimals(message);
     if (named.length === 0 && FOLLOW_UP.test(message)) {
       const id = recalledAnimalId(sessionId);
@@ -1361,7 +1917,7 @@ router.post("/chat", async (req, res): Promise<void> => {
     intentSource += "+clarify";
   }
   // 5e. "What about the ostrich?" after "Where is the zebra?": ask the earlier question about the new animal
-  if (!chosen && inScope && SWITCH_SUBJECT.test(message) && !asksForDetail(message)) {
+  if (!chosen && inScope && !counting && SWITCH_SUBJECT.test(message) && !asksForDetail(message)) {
     const previous = recalledAspects(sessionId);
     const named = previous ? await findAnimals(message) : [];
     if (previous && named.length > 0) {
@@ -1381,38 +1937,58 @@ router.post("/chat", async (req, res): Promise<void> => {
     intentSource += "+thanks";
   }
   const none = { relatedAnimals: [] as unknown[], relatedPins: [] as unknown[] };
+  // 5g. BERT wasn't confident and the keyword rules found no topic either: ask the visitor to
+  // rephrase, suggesting questions for the topics BERT thought likeliest. Never a guessed answer.
+  let needsClarification = lowConfidence && !chosen && inScope && intent === "general" && !THANKS.test(message);
   let { reply, relatedAnimals, relatedPins, route = null, location = null } = chosen ?? (THANKS.test(message)
     ? { reply: isFil ? "Walang anuman! Masiyahan sa pagbisita sa Manila Zoo." : "You're welcome! Enjoy your visit to Manila Zoo.", ...none }
     : intent === "not_recorded"
       ? { reply: isFil ? MISSING.fil : MISSING.en, ...none }
-      : await generateReply(message, intent, detectedLanguage, sessionId, ctx));
+      : needsClarification
+        ? { reply: clarificationReply(bert, isFil), ...none }
+        : await generateReply(message, intent, detectedLanguage, sessionId, ctx, modelIntent));
   // A dropped "emergency" guess that matched nothing else: the model didn't understand, so say so
   if (droppedEmergency && !chosen && (reply === MISSING.en || reply === MISSING.fil)) reply = isFil ? UNCLEAR.fil : UNCLEAR.en;
 
   // 6. Questions about zoo rules ("can I bring my dog?", "bawal ba manigarilyo?") get the official
   // rule, whatever intent the model picked; the rules aren't one of its trained intents
-  const ruleReply = !inScope || chosen ? null : answerRuleQuestion(message, detectedLanguage);
+  const ruleReply = !inScope || chosen || intent === "guidelines" || intent === "services" ? null : answerRuleQuestion(message, detectedLanguage);
   if (ruleReply) {
     reply = ruleReply;
     relatedAnimals = [];
     relatedPins = [];
     route = null;
     location = null;
+    needsClarification = false;
     intentSource += "+rules";
   }
+
+  // The intent reported for this answer (v6 labels), and what the question was about
+  const finalAspects = detectAspects(message.replace(PLACE_NAME_WORDS, " "));
+  // A rule answer is reported by what it answers: zoo history is general information, contact and
+  // reservations are visitor services, everything else is a visitor guideline
+  const ruleHandler: string = modelIntent && ["guidelines", "services", "general"].includes(handlerFor(modelIntent) ?? "") ? handlerFor(modelIntent)!
+    : /\bhistory\b|kasaysayan|founded|established|first\s+open|opened\s+in|\b(itinayo|binuksan|naitatag|itinatag)\b|\bwho\s+(built|founded|started)\b/i.test(message) ? "general"
+    : /\bcontact\b|e-?mail|facebook|refund|cancel|reserv|makipag-?ugnayan|kontak/i.test(message) ? "services" : "guidelines";
+  const reported = needsClarification ? "UNKNOWN_OR_UNSUPPORTED" : reportedIntent(ruleReply ? ruleHandler : intent, modelIntent, finalAspects, message);
+  const entities = await extractEntities(message, placeType ?? null, reported);
 
   // A reply that names several animals (a list, an exhibit's residents) is what "the first one" refers to next
   const shown = (relatedAnimals as { id?: unknown }[]).map(a => a.id).filter((id): id is number => typeof id === "number");
   if (shown.length > 1) rememberList(sessionId, shown);
 
   // The history keeps what the visitor typed; the analytics note any spelling corrections
-  await db.insert(chatHistoryTable).values({ sessionId, role: "user", message: typed, intent, confidence: String(confidence) });
-  await db.insert(chatHistoryTable).values({ sessionId, role: "assistant", message: reply, intent, confidence: String(confidence) });
-  db.insert(analyticsTable).values({ eventType: "chat_message", sessionId, metadata: { intent, intentSource, confidence, language: detectedLanguage, ...(corrections.length ? { corrections } : {}) } }).catch(() => {});
+  await db.insert(chatHistoryTable).values({ sessionId, role: "user", message: typed, intent: reported, confidence: String(confidence) });
+  await db.insert(chatHistoryTable).values({ sessionId, role: "assistant", message: reply, intent: reported, confidence: String(confidence) });
+  db.insert(analyticsTable).values({ eventType: "chat_message", sessionId, metadata: { intent: reported, handler: intent, modelIntent: bert?.intent ?? null, intentSource, confidence, language: detectedLanguage, ...(needsClarification ? { clarification: true } : {}), ...(corrections.length ? { corrections } : {}) } }).catch(() => {});
 
   res.json({
-    reply, session_id: sessionId, intent, confidence, related_animals: relatedAnimals, related_locations: relatedPins,
+    reply, session_id: sessionId, intent: reported, confidence, related_animals: relatedAnimals, related_locations: relatedPins,
     language_detected: detectedLanguage, ...(route ? { route } : {}),
+    // How the answer was reached: BERT's prediction (with its runner-up intents), the handler that
+    // answered, the rules applied, and the entities the question was about
+    handler: intent, intent_source: intentSource, entities, needs_clarification: needsClarification,
+    bert: bert ? { intent: bert.intent ?? null, confidence: bert.confidence ?? null, alternatives: bert.alternatives ?? [], threshold: bert.threshold ?? BERT_MIN_CONFIDENCE } : null,
     // The one place the answer is about (for a "Show on map" button), and the corrected wording
     ...(location ? { location: { id: location.id, name: location.name } } : {}),
     ...(corrections.length ? { corrected_message: message } : {}),

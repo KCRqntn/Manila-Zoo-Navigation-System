@@ -3,10 +3,10 @@
 <circle cx="90" cy="71.1" r="45" fill="#FFFFFF"/>
 <polygon points="51.3,93.6 128.7,93.6 90,154.4" fill="#FFFFFF"/>
 <g fill="#E8A03C">
-<circle cx="72.9" cy="57.6" r="10.8"/>
-<circle cx="105.3" cy="65.7" r="9"/>
-<circle cx="85.5" cy="87.3" r="9.9"/>
-<circle cx="108" cy="93.6" r="5.4"/>
-<circle cx="66.6" cy="84.6" r="5"/>
+<ellipse cx="90" cy="86" rx="16.5" ry="13.5"/>
+<circle cx="68" cy="66" r="6.8"/>
+<circle cx="80.5" cy="53" r="7.2"/>
+<circle cx="99.5" cy="53" r="7.2"/>
+<circle cx="112" cy="66" r="6.8"/>
 </g>
 </svg>

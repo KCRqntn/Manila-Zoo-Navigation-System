@@ -259,8 +259,15 @@ export default function AdminQrCodes() {
                     qrcodes?.map((qr) => (
                       <TableRow key={qr.id}>
                         <TableCell>
-                          <div className="w-12 h-12 bg-white p-1 rounded border">
-                            <QrThumb link={linkFor(qr.code)} />
+                          {/* Download sits beside the preview, so it's visible even when the table is cut off on the right */}
+                          <div className="flex items-center gap-2">
+                            <div className="w-12 h-12 shrink-0 bg-white p-1 rounded border">
+                              <QrThumb link={linkFor(qr.code)} />
+                            </div>
+                            <Button variant="outline" size="icon" className="h-8 w-8 shrink-0" onClick={() => downloadQr(qr as QrRow)}
+                              aria-label={`Download QR code for ${qrTitle(qr as QrRow)}`} title="Download QR code (PNG)">
+                              <Download className="h-4 w-4" />
+                            </Button>
                           </div>
                         </TableCell>
                         <TableCell className="font-mono text-xs">{qr.code}</TableCell>
@@ -277,10 +284,7 @@ export default function AdminQrCodes() {
                           </span>
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button variant="ghost" size="icon" className="h-8 w-8 mr-2" onClick={() => downloadQr(qr as QrRow)} aria-label="Download QR code">
-                            <Download className="h-4 w-4" />
-                          </Button>
-                          <Button 
+                          <Button
                             variant="ghost" 
                             size="icon" 
                             className="h-8 w-8 text-destructive"

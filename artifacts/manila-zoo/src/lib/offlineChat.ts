@@ -19,6 +19,7 @@ import {
   getSearchFaqsUrl,
 } from "@workspace/api-client-react";
 import { planRoute, routeRank, toPlace, type MapPath, type RoutePlace, type WalkingRoute } from "../../../api-server/src/lib/routing";
+import { replyLanguage } from "../../../api-server/src/lib/chatLanguage";
 import { HOURS, LAST_ENTRY, RATES, RATES_UPDATED, SENIOR_WEDNESDAY } from "./visitInfo";
 import { getRecentScannedAnimal, getVisitorLocation, isInsideZoo } from "./visitorLocation";
 
@@ -93,8 +94,6 @@ async function loadZooData(lang: Lang): Promise<ZooData> {
 
 // ─── Reading the question ────────────────────────────────────────────────────
 
-// Same Filipino word test as the server (whole words, so "zoo" or "open" don't count)
-const FIL_WORDS = /\b(saan|nasaan|ano|anong|sino|paano|bakit|kailan|kumusta|salamat|po|opo|hindi|oo|maganda|hayop|mahal|bukas|sarado|meron|walang|kung|magkano|ang|mga|ba)\b/i;
 
 const normalize = (s: string) => ` ${s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ\s]/g, " ").replace(/\s+/g, " ").trim()} `;
 
@@ -280,9 +279,12 @@ const WHAT_WORKS = {
   fil: "Nasa offline mode ako, kaya ang naka-save na impormasyon lang sa phone na ito ang masasagot ko. Subukan: \"Saan ang leon?\", \"Paano pumunta sa Aviary?\", \"Saan ang pinakamalapit na CR?\", \"Anong oras bukas ang zoo?\" o \"Magkano ang tiket?\". Kumonekta sa internet para sa buong AI Guide.",
 };
 
-/** Answers one question without a connection, in the question's language (else the app's). */
-export async function answerOffline(question: string, appLanguage: string): Promise<OfflineReply> {
-  const lang: Lang = FIL_WORDS.test(question) ? "fil" : appLanguage === "fil" ? "fil" : "en";
+/**
+ * Answers one question without a connection, in the question's language (the same detection as the
+ * server's); a question that doesn't tell keeps the conversation's language (`conversationLang`).
+ */
+export async function answerOffline(question: string, conversationLang: string): Promise<OfflineReply> {
+  const lang: Lang = replyLanguage(question, conversationLang === "fil" ? "fil" : "en");
   const text = normalize(question);
   const data = await loadZooData(lang);
 

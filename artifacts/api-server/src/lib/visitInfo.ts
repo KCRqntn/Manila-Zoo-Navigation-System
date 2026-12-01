@@ -5,15 +5,21 @@
  */
 export const HOURS_ANSWER = {
   en: "Manila Zoo is open every day.\n" +
+    "• Mondays: 11:00 AM – 8:00 PM\n" +
     "• Tuesdays to Sundays: 9:00 AM – 8:00 PM\n" +
-    "• Holidays: 9:00 AM – 8:00 PM\n" +
-    "• Mondays (including Monday holidays): 11:00 AM – 8:00 PM\n" +
+    "• Holidays (Monday): 11:00 AM – 8:00 PM\n" +
     "Last entry of visitors is at 6:00 PM.",
   fil: "Bukas ang Manila Zoo araw-araw.\n" +
+    "• Lunes: 11:00 AM – 8:00 PM\n" +
     "• Martes hanggang Linggo: 9:00 AM – 8:00 PM\n" +
-    "• Mga holiday: 9:00 AM – 8:00 PM\n" +
-    "• Lunes (kasama ang holiday na tumapat sa Lunes): 11:00 AM – 8:00 PM\n" +
+    "• Holiday (Lunes): 11:00 AM – 8:00 PM\n" +
     "Ang huling pagpasok ng mga bisita ay 6:00 PM.",
+};
+
+/** Earlier wordings of HOURS_ANSWER, so saved FAQ answers still in that exact text are updated (seedInfoFix.ts) */
+export const PREVIOUS_HOURS_ANSWERS = {
+  en: ["Manila Zoo is open every day.\n• Tuesdays to Sundays: 9:00 AM – 8:00 PM\n• Holidays: 9:00 AM – 8:00 PM\n• Mondays (including Monday holidays): 11:00 AM – 8:00 PM\nLast entry of visitors is at 6:00 PM."],
+  fil: ["Bukas ang Manila Zoo araw-araw.\n• Martes hanggang Linggo: 9:00 AM – 8:00 PM\n• Mga holiday: 9:00 AM – 8:00 PM\n• Lunes (kasama ang holiday na tumapat sa Lunes): 11:00 AM – 8:00 PM\nAng huling pagpasok ng mga bisita ay 6:00 PM."],
 };
 
 export const TICKETS_ANSWER = {

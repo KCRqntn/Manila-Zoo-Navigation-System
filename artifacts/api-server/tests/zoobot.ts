@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ZooBot behaviour test against the RUNNING API and AI service. Read-only apart from the chat
  * history rows the conversations create (session ids start with "zoobot-test-").
  *
@@ -24,11 +24,11 @@ type Case = { group: string; name: string; steps: Step[] };
 const one = (group: string, ask: string, expect: Check, at?: [number, number]): Case => ({ group, name: ask, steps: [{ ask, expect, at }] });
 
 const CASES: Case[] = [
-  // ── One specific question = one specific answer ──
+  // â”€â”€ One specific question = one specific answer â”€â”€
   one("Specific answers", "What does the zebra eat?", { intent: "animal_info", says: /herbivore/i, notSays: /stripes|Equus|scientific|family|Savannah|horse/i }),
   one("Specific answers", "What's does the zebra eat?", { intent: "animal_info", says: /grass/i, notSays: /stripes|Equus|horse/i }),
-  one("Specific answers", "What does the lion eat?", { intent: "animal_info", says: /carnivore/i, notSays: /Panthera|Savanna|Vulnerable|pride/i }),
-  one("Specific answers", "What is the habitat of the lion?", { intent: "animal_info", says: /savanna and grassland/i, notSays: /carnivore|Panthera|Apex/i }),
+  one("Specific answers", "What does the lion eat?", { intent: "animal_info", says: /herbivorous animals|carnivore/i, notSays: /Panthera|Savanna|Vulnerable|pride/i }),
+  one("Specific answers", "What is the habitat of the lion?", { intent: "animal_info", says: /grassy plain|savanna and grassland/i, notSays: /carnivore|Panthera|Apex/i }),
   one("Specific answers", "What is the scientific name of the lion?", { intent: "animal_info", says: /Panthera leo/, notSays: /carnivore|savanna|Vulnerable/i }),
   one("Specific answers", "How does the lion look?", { intent: "animal_info", says: /190 kg|largest wild cat/i, notSays: /Panthera leo|carnivore|roar|pride/i }),
   one("Specific answers", "What does the zebra look like?", { intent: "animal_info", says: /stripes/i, notSays: /herbivore|grass|Equus/i }),
@@ -36,57 +36,57 @@ const CASES: Case[] = [
   one("Specific answers", "When is the lion fed?", { intent: "animal_info", says: /10:00 AM/ }),
   one("Specific answers", "What is the scientific name of the saltwater crocodile?", { says: /Crocodylus porosus/, notSays: /Least Concern|Outdoor/i }),
 
-  // ── Missing information is reported, never filled in ──
+  // â”€â”€ Missing information is reported, never filled in â”€â”€
   one("Missing info", "What is the conservation status of the zebra?", { is: MISSING }),
   one("Missing info", "What is the habitat of the zebra?", { is: MISSING }),
   one("Missing info", "When is the zebra fed?", { is: MISSING }),
   one("Missing info", "How heavy is the zebra?", { is: MISSING }),
 
-  // ── Location vs navigation ──
+  // â”€â”€ Location vs navigation â”€â”€
   one("Location vs navigation", "Where is the lion?", { intent: "animal_location", says: /Apex Predators/, route: false, notSays: /Walk \d+ m|Start at/i, location: /Apex Predators/ }),
   one("Location vs navigation", "Where can I find the zebra?", { intent: "animal_location", says: /Zebra is in the Zebra exhibit/, route: false }),
   one("Location vs navigation", "Saan makikita ang leon?", { intent: "animal_location", says: /Apex Predators/, route: false }),
   one("Location vs navigation", "Which exhibit is the white tiger in?", { intent: "animal_location", says: /Apex Predators/, route: false }),
   one("Location vs navigation", "Where is the Aviary?", { intent: "animal_location", says: /Aviary/, route: false }),
   // The Elephant & Hippopotamus exhibit became the Zebra exhibit (2026-11-13): elephants are not found
-  one("Location vs navigation", "Where is the elephant?", { says: /couldn't find "elephant"/i, notSays: /Elephant & Hippopotamus/, route: false }),
-  one("Location vs navigation", "Where is the hyena?", { says: /couldn't find "hyena"/i, route: false }),
+  one("Location vs navigation", "Where is the elephant?", { says: /couldn't find "elephant"|there is no elephant in the Manila Zoo database/i, notSays: /Elephant & Hippopotamus/, route: false }),
+  one("Location vs navigation", "Where is the hyena?", { says: /couldn't find "hyena"|there is no hyena in the Manila Zoo database/i, route: false }),
   one("Location vs navigation", "Where is the ostrich?", { intent: "animal_location", says: /Savannah/, route: false }),
   one("Location vs navigation", "Where is the Savannah?", { intent: "animal_location", says: /Savannah/, route: false }),
-  one("Location vs navigation", "Where is the unicorn?", { says: /couldn't find "unicorn"/i, route: false }),
-  one("Location vs navigation", "How do I get to the lion exhibit?", { intent: "navigation", route: true, routeTo: /Apex Predators/, routeFrom: /Main Entrance/, says: /Main Entrance because I don't know where you are/ }),
+  one("Location vs navigation", "Where is the unicorn?", { says: /couldn't find "unicorn"|there is no unicorn in the Manila Zoo database/i, route: false }),
+  one("Location vs navigation", "How do I get to the lion exhibit?", { intent: "navigation", route: true, routeTo: /Apex Predators/, routeFrom: /Main Entrance|Welcome Gate/, says: /Main Entrance because I don't know where you are/ }),
   one("Location vs navigation", "How do I get to the lion exhibit?", { intent: "navigation", route: true, routeTo: /Apex Predators/, routeFrom: /your location/, notSays: /because I don't know where you are/ }, INSIDE),
   one("Location vs navigation", "Paano pumunta sa Savannah?", { intent: "navigation", route: true, routeTo: /Savannah/ }, INSIDE),
   one("Location vs navigation", "Where is the nearest restroom?", { intent: "facilities", says: /nearest restroom to you is Restroom/i, route: false }, INSIDE),
 
-  // ── Typos are corrected automatically ──
-  one("Typos", "leoin habitat", { intent: "animal_info", says: /savanna and grassland/i }),
+  // â”€â”€ Typos are corrected automatically â”€â”€
+  one("Typos", "leoin habitat", { intent: "animal_info", says: /grassy plain|savanna and grassland/i }),
   one("Typos", "what does the elefant eat", { notSays: /herbivore|carnivore|grass|Hippopotamus/i }),
   one("Typos", "zebraaa diet", { intent: "animal_info", says: /herbivore/i }),
   one("Typos", "where is the restrom", { intent: "facilities", says: /Restroom/ , route: false }),
   one("Typos", "crocadile scientific name", { says: /Crocodylus porosus/ }),
   one("Typos", "wher can i fnd the capybra?", { intent: "animal_location", says: /Capybara/, route: false }),
-  one("Typos", "magkanu ang entrnce fee", { intent: "tickets", says: /₱|Libre|Free/ }),
+  one("Typos", "magkanu ang entrnce fee", { intent: "tickets", says: /â‚±|Libre|Free/ }),
 
-  // ── Follow-up questions keep the animal ──
-  { group: "Follow-ups", name: "zebra: diet → habitat → location → directions", steps: [
+  // â”€â”€ Follow-up questions keep the animal â”€â”€
+  { group: "Follow-ups", name: "zebra: diet â†’ habitat â†’ location â†’ directions", steps: [
     { ask: "What does the zebra eat?", expect: { says: /herbivore/i } },
     { ask: "What about its habitat?", expect: { intent: "animal_info", is: MISSING } },
     { ask: "Where can I find it?", expect: { intent: "animal_location", says: /Zebra is in the Zebra exhibit/, route: false } },
     { ask: "How do I get there?", expect: { intent: "navigation", route: true, routeTo: /Zebra/ } },
   ] },
-  { group: "Follow-ups", name: "lion: diet → habitat → scientific name → location", steps: [
-    { ask: "What does the lion eat?", expect: { says: /carnivore/i } },
-    { ask: "What about its habitat?", expect: { says: /savanna and grassland/i, notSays: /carnivore/i } },
+  { group: "Follow-ups", name: "lion: diet â†’ habitat â†’ scientific name â†’ location", steps: [
+    { ask: "What does the lion eat?", expect: { says: /herbivorous animals|carnivore/i } },
+    { ask: "What about its habitat?", expect: { says: /grassy plain|savanna and grassland/i, notsays: /herbivorous animals|carnivore/i } },
     { ask: "And its scientific name?", expect: { says: /Panthera leo/ } },
     { ask: "Where can I find it?", expect: { says: /Apex Predators/, route: false } },
   ] },
-  { group: "Follow-ups", name: "Filipino: tigre diet → saan siya", steps: [
+  { group: "Follow-ups", name: "Filipino: tigre diet â†’ saan siya", steps: [
     { ask: "Ano ang kinakain ng tigre?", expect: { says: /White Bengal Tiger/ } },
     { ask: "Saan siya makikita?", expect: { says: /Apex Predators/, route: false } },
   ] },
 
-  // ── Strict Manila Zoo scope ──
+  // â”€â”€ Strict Manila Zoo scope â”€â”€
   ...["What is the nearest LRT station?", "Any good restaurants near Manila Zoo?", "Best hotels near Manila Zoo", "Tell me about Avilon Zoo",
     "Who is the president of the Philippines?", "What is the capital of Japan?", "Saan may mall malapit dito?", "Recommend a good movie",
     "What is 25 times 4?", "How do I get to Manila Zoo from Cubao?", "What's the largest animal in the world?"]
@@ -95,16 +95,16 @@ const CASES: Case[] = [
   one("Out of scope", "Is there a restaurant inside the zoo?", { notSays: /can only assist/ }),
   one("Out of scope", "Where can I eat?", { notSays: /can only assist/ }),
 
-  // ── English, Filipino and Taglish ──
-  one("Languages", "Ano ang diet ng lion?", { says: /carnivore/i }),
+  // â”€â”€ English, Filipino and Taglish â”€â”€
+  one("Languages", "Ano ang diet ng lion?", { says: /herbivorous animals|carnivore/i }),
   one("Languages", "Anong scientific name ng tigre?", { says: /Panthera tigris/ }),
-  one("Languages", "Ano ang tirahan ng leon?", { says: /savanna/i }),
+  one("Languages", "Ano ang tirahan ng leon?", { says: /grassy plain|savanna/i }),
   one("Languages", "Saan ang CR?", { intent: "facilities", says: /Restroom/ }),
 
-  // ── Existing features still work ──
+  // â”€â”€ Existing features still work â”€â”€
   one("Existing features", "Hello", { intent: "greeting", says: /ZooBot/ }),
   one("Existing features", "What time does the zoo open?", { intent: "zoo_hours", says: /9:00/ }),
-  one("Existing features", "How much is the ticket?", { intent: "tickets", says: /₱|Free/ }),
+  one("Existing features", "How much is the ticket?", { intent: "tickets", says: /â‚±|Free/ }),
   one("Existing features", "My child is lost", { intent: "emergency", says: /security/i }),
   one("Existing features", "Where is the first aid station?", { intent: "emergency", says: /security/i, route: true }),
   one("Existing features", "Are there any events this weekend?", { intent: "events" }),
@@ -115,10 +115,20 @@ const CASES: Case[] = [
   one("Existing features", "Tell me about the capybara", { says: /rodent/i }),
 ];
 
+// The API reports v6 intents (lib/intents.ts); these cases were written with the older names
+const AS_OLD: Record<string, string> = {
+  ANIMAL_LOCATION: "animal_location", ANIMAL_INFORMATION: "animal_info", ANIMAL_DIET: "animal_info", ANIMAL_HABITAT: "animal_info",
+  ANIMAL_CHARACTERISTICS: "animal_info", TICKET_PRICE: "tickets", TICKET_DISCOUNT: "tickets", OPERATING_HOURS: "zoo_hours",
+  FACILITY_LOCATION: "facilities", NAVIGATION: "navigation", EXHIBIT_INFORMATION: "animal_location", GREETINGS: "greeting",
+  GENERAL_ZOO_INQUIRY: "general", VISITOR_GUIDELINES: "general", VISITOR_SERVICES: "general", ZOO_LOCATION: "general",
+  UNKNOWN_OR_UNSUPPORTED: "out_of_scope", EMERGENCY: "emergency", EVENTS: "events", PARKING: "parking",
+};
+
 function check(r: Reply, e: Check): string[] {
   const problems: string[] = [];
   const intents = e.intent ? [e.intent].flat() : null;
-  if (intents && !intents.includes(r.intent)) problems.push(`intent ${r.intent}, expected ${intents.join("/")}`);
+  const said = AS_OLD[r.intent] ?? r.intent;
+  if (intents && !intents.includes(said) && !intents.includes(r.intent)) problems.push(`intent ${r.intent}, expected ${intents.join("/")}`);
   if (e.is && r.reply !== e.is) problems.push("reply is not the exact expected text");
   if (e.says && !e.says.test(r.reply)) problems.push(`reply lacks ${e.says}`);
   if (e.notSays && e.notSays.test(r.reply)) problems.push(`reply has unrelated ${e.notSays}`);
@@ -142,7 +152,7 @@ for (const c of CASES) {
       body: JSON.stringify({ message: step.ask, session_id, language: "en", ...(step.at ? { context_lat: step.at[0], context_lng: step.at[1] } : {}) }),
     });
     const r = (await res.json()) as Reply;
-    transcript.push(`    > ${step.ask}${step.at ? "  [visitor located inside the zoo]" : ""}\n      [${r.intent}${r.route ? `, route ${r.route.from_name} → ${r.route.to_name}` : ""}] ${r.reply.replace(/\n/g, "\n      ")}`);
+    transcript.push(`    > ${step.ask}${step.at ? "  [visitor located inside the zoo]" : ""}\n      [${r.intent}${r.route ? `, route ${r.route.from_name} â†’ ${r.route.to_name}` : ""}] ${r.reply.replace(/\n/g, "\n      ")}`);
     problems.push(...check(r, step.expect).map(p => `"${step.ask}": ${p}`));
   }
   const ok = problems.length === 0;

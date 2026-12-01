@@ -85,7 +85,8 @@ export function ExtrudedFeatures({
   onSelect,
 }: {
   features: MapFeature[];
-  highlightId?: number | null;
+  /** Footprint(s) outlined in yellow: the selected place's yard, house… */
+  highlightId?: number | number[] | null;
   /** Extra popup line for a feature (e.g. linked exhibit description). */
   describe?: (feature: MapFeature) => string | null | undefined;
   /** Map Management: also draw unpublished footprints */
@@ -129,9 +130,11 @@ export function ExtrudedFeatures({
     layerRef.current?.setFeatures(features.filter(f => (f.is_active || includeDrafts) && f.height_m > 0).map(toExtrusion));
   }, [features, includeDrafts]);
 
+  const highlightKey = Array.isArray(highlightId) ? highlightId.join(",") : String(highlightId);
   useEffect(() => {
     layerRef.current?.setHighlight(highlightId);
-  }, [highlightId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [highlightKey]);
 
   return null;
 }
@@ -142,8 +145,10 @@ export function ExtrudedFeatures({
  * without this the 2D map left out the water and gardens the 3D map and the editor show.
  */
 const FLAT_COLORS: Record<string, string> = { water: "#5d93a6", landscape: "#93ab73", enclosure: "#c9b88f" };
-export function FlatFeatures({ features, includeDrafts = false, onSelect, selectedId = null }: {
+export function FlatFeatures({ features, includeDrafts = false, onSelect, selectedId = null, highlightIds }: {
   features: MapFeature[];
+  /** The selected place's flat footprints (a garden, a yard), outlined in yellow */
+  highlightIds?: number[];
   /** Map Management: also draw unpublished footprints (faded) */
   includeDrafts?: boolean;
   onSelect?: (f: MapFeature) => void;
@@ -155,10 +160,11 @@ export function FlatFeatures({ features, includeDrafts = false, onSelect, select
       {flat.map(f => {
         const color = FLAT_COLORS[f.feature_type] ?? f.roof_color ?? "#d8d4cc";
         const rings = f.geometry.coordinates.map(ring => ring.map(([lng, lat]) => [lat!, lng!] as [number, number]));
+        const lit = selectedId === f.id || !!highlightIds?.includes(f.id);
         return (
           <Polygon key={`${f.id}:${f.name}`} positions={rings}
             pathOptions={{
-              color: selectedId === f.id ? "#facc15" : color, weight: selectedId === f.id ? 3 : 1, opacity: 0.9,
+              color: lit ? "#facc15" : color, weight: lit ? 3 : 1, opacity: lit ? 1 : 0.9,
               fillColor: color, fillOpacity: (f.feature_type === "water" ? 0.85 : 0.6) * (f.is_active ? 1 : 0.45),
               dashArray: f.is_active ? undefined : "4 6",
             }}
@@ -172,8 +178,10 @@ export function FlatFeatures({ features, includeDrafts = false, onSelect, select
 }
 
 /** Walkways; closed paths render red and dashed so visitors avoid them. The footbridge is timber, as in 3D. */
-export function Walkways({ paths, onSelect, selectedId = null }: {
+export function Walkways({ paths, onSelect, selectedId = null, faint = false }: {
   paths: MapPath[];
+  /** Over the aerial photo (Realistic map): thin, see-through lines so the real paths show */
+  faint?: boolean;
   /** Map Management: a click selects the walkway for editing */
   onSelect?: (p: MapPath) => void;
   selectedId?: number | null;
@@ -184,7 +192,7 @@ export function Walkways({ paths, onSelect, selectedId = null }: {
   return (
     <>
       {/* Open walkways get a darker edge under a wide cream path, so routes read first on the map */}
-      {paths.filter(p => p.is_open && !draft(p)).map(p => (
+      {!faint && paths.filter(p => p.is_open && !draft(p)).map(p => (
         <Polyline
           key={`edge-${p.id}`}
           positions={p.geometry.coordinates.map(([lng, lat]) => [lat!, lng!] as [number, number])}
@@ -202,7 +210,7 @@ export function Walkways({ paths, onSelect, selectedId = null }: {
               : isBridge(p)
               ? { color: "#c8a878", weight: 8, opacity: 1, lineCap: "butt" as const, lineJoin: "round" as const }
               : p.is_open
-              ? { color: "#fff3d6", weight: 8, opacity: 1, lineCap: "round" as const, lineJoin: "round" as const }
+              ? { color: "#fff3d6", weight: faint ? 3 : 8, opacity: faint ? 0.75 : 1, lineCap: "round" as const, lineJoin: "round" as const }
               : { color: "#dc2626", weight: 5, opacity: 0.9, dashArray: "6 8" }),
             ...(selectedId === p.id ? { color: "#facc15", opacity: 1 } : {}),
           }}

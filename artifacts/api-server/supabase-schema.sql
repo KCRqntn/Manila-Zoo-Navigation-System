@@ -422,7 +422,7 @@ insert into public.map_pins (name, pin_type, lat, lng, description, color, icon)
   ('Main Entrance', 'entrance', 14.56350, 121.01620, 'Zoo main entrance and ticketing area', '#2D6A4F', 'door-open'),
   ('Reptile House', 'building', 14.56300, 121.01680, 'Home to crocodiles, pythons, and lizards', '#52B788', 'building'),
   ('Bird Sanctuary', 'building', 14.56250, 121.01720, 'Various bird species from the Philippines and around the world', '#74C0FC', 'bird'),
-  ('African Savanna', 'building', 14.56200, 121.01650, 'Lions, giraffes, and other African animals', '#F4A261', 'building'),
+  ('African Savanna', 'building', 14.56200, 121.01650, 'Lions and other African animals', '#F4A261', 'building'),
   ('Restroom A', 'restroom', 14.56330, 121.01660, 'Restroom facilities near main entrance', '#ADB5BD', 'restroom'),
   ('Restroom B', 'restroom', 14.56230, 121.01700, 'Restroom facilities near bird sanctuary', '#ADB5BD', 'restroom'),
   ('Food Stall', 'food_stall', 14.56280, 121.01630, 'Food and beverage stalls', '#FF9F1C', 'utensils'),
@@ -545,9 +545,9 @@ update public.map_pins set animal_id = (
 -- FAQ seed data
 insert into public.faq (question, answer, category, language) values
   ('What are the zoo opening hours?', 'Manila Zoo is open every day.
+• Mondays: 11:00 AM – 8:00 PM
 • Tuesdays to Sundays: 9:00 AM – 8:00 PM
-• Holidays: 9:00 AM – 8:00 PM
-• Mondays (including Monday holidays): 11:00 AM – 8:00 PM
+• Holidays (Monday): 11:00 AM – 8:00 PM
 Last entry of visitors is at 6:00 PM.', 'general', 'en'),
   ('How much are the admission tickets?', 'Admission rates (updated September 14, 2023), Manila residents / non-Manila residents:
 • Adults and children 3 years old and above: ₱150 / ₱300
@@ -562,9 +562,9 @@ Discounted visitors must show a valid ID at the entrance (Manila residents: an I
   ('Are strollers allowed inside?', 'Yes, strollers are allowed inside the zoo. The pathways are accessible for strollers and wheelchairs.', 'accessibility', 'en'),
   ('Can I bring outside food?', 'Guests may bring light snacks. However, alcoholic beverages and glass containers are not permitted.', 'general', 'en'),
   ('Anong oras bukas ang Manila Zoo?', 'Bukas ang Manila Zoo araw-araw.
+• Lunes: 11:00 AM – 8:00 PM
 • Martes hanggang Linggo: 9:00 AM – 8:00 PM
-• Mga holiday: 9:00 AM – 8:00 PM
-• Lunes (kasama ang holiday na tumapat sa Lunes): 11:00 AM – 8:00 PM
+• Holiday (Lunes): 11:00 AM – 8:00 PM
 Ang huling pagpasok ng mga bisita ay 6:00 PM.', 'general', 'fil'),
   ('Magkano ang ticket sa Manila Zoo?', 'Presyo ng pagpasok (na-update noong Setyembre 14, 2023), residente ng Maynila / hindi residente ng Maynila:
 • Matatanda at mga batang 3 taong gulang pataas: ₱150 / ₱300
@@ -596,9 +596,9 @@ on conflict do nothing;
 insert into public.training_dataset (input, output, intent, language) values
   ('Where is the lion?', 'The African Lion can be found at the African Savanna exhibit. Check the interactive map for directions.', 'navigation', 'en'),
   ('What time does the zoo open?', 'Manila Zoo is open every day.
+• Mondays: 11:00 AM – 8:00 PM
 • Tuesdays to Sundays: 9:00 AM – 8:00 PM
-• Holidays: 9:00 AM – 8:00 PM
-• Mondays (including Monday holidays): 11:00 AM – 8:00 PM
+• Holidays (Monday): 11:00 AM – 8:00 PM
 Last entry of visitors is at 6:00 PM.', 'zoo_hours', 'en'),
   ('Saan ang banyo?', 'Ang mga comfort room ay matatagpuan malapit sa main entrance, central plaza, at malapit sa bird sanctuary.', 'facilities', 'fil'),
   ('How much is the ticket?', 'Admission rates (updated September 14, 2023), Manila residents / non-Manila residents:
@@ -610,8 +610,8 @@ Last entry of visitors is at 6:00 PM.', 'zoo_hours', 'en'),
 Senior citizens of Manila with a valid OSCA ID visit free every Wednesday.
 Discounted visitors must show a valid ID at the entrance (Manila residents: an ID with a Manila address).', 'tickets', 'en'),
   ('Anong oras bukas?', 'Bukas ang Manila Zoo araw-araw.
+• Lunes: 11:00 AM – 8:00 PM
 • Martes hanggang Linggo: 9:00 AM – 8:00 PM
-• Mga holiday: 9:00 AM – 8:00 PM
-• Lunes (kasama ang holiday na tumapat sa Lunes): 11:00 AM – 8:00 PM
+• Holiday (Lunes): 11:00 AM – 8:00 PM
 Ang huling pagpasok ng mga bisita ay 6:00 PM.', 'zoo_hours', 'fil')
 on conflict do nothing;

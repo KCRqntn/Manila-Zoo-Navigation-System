@@ -50,7 +50,7 @@ function ZoneForm({ initial, zones, onClose }: { initial: ZoneDraft; zones: Park
       if (d.id) await api(`/api/admin/park-areas/${d.id}`, jsonBody("PUT", body));
       else await api("/api/admin/park-areas", jsonBody("POST", body));
       await queryClient.invalidateQueries({ queryKey: PARK_AREAS_KEY });
-      toast({ title: d.id ? "Park area updated" : "Park area added", description: `${name} is updated on the 3D map and its legend.` });
+      toast({ title: d.id ? "Park area updated" : "Park area added", description: `${name} is updated on the map.` });
       onClose();
     } catch (err) {
       toast({ title: "Couldn't save the park area", description: errorMessage(err), variant: "destructive" });
@@ -97,9 +97,9 @@ function ZoneForm({ initial, zones, onClose }: { initial: ZoneDraft; zones: Park
         <Textarea id="zone-desc" rows={2} value={d.description} onChange={e => set("description", e.target.value)} />
       </div>
       <div>
-        <Label htmlFor="zone-species">Species in this zone's legend (one per line, optional)</Label>
+        <Label htmlFor="zone-species">Species in this park area (one per line, optional)</Label>
         <Textarea id="zone-species" rows={5} value={d.species} onChange={e => set("species", e.target.value)} placeholder={"Narra\nMolave"} />
-        <p className="mt-1 text-xs text-muted-foreground">Listed in the map's tree legend and suggested when adding a tree.</p>
+        <p className="mt-1 text-xs text-muted-foreground">Suggested when adding a tree to this area.</p>
       </div>
       <DialogFooter>
         <Button variant="outline" onClick={onClose}>Cancel</Button>
@@ -295,7 +295,7 @@ function DeleteZoneDialog({ zone, zones, onClose }: { zone: ParkZone; zones: Par
       await api(`/api/admin/park-areas/${zone.id}${qs}`, { method: "DELETE" });
       await queryClient.invalidateQueries({ queryKey: PARK_AREAS_KEY });
       const target = others.find(z => String(z.id) === moveTo)?.name;
-      toast({ title: "Park area deleted", description: mode === "move" ? `${n} tree${n === 1 ? "" : "s"} moved to ${target}.` : mode === "delete" ? `${n} tree${n === 1 ? "" : "s"} removed with it.` : `${zone.name} is removed from the map legend.` });
+      toast({ title: "Park area deleted", description: mode === "move" ? `${n} tree${n === 1 ? "" : "s"} moved to ${target}.` : mode === "delete" ? `${n} tree${n === 1 ? "" : "s"} removed with it.` : `${zone.name} is removed from the map.` });
       onClose();
     } catch (err) {
       toast({ title: "Couldn't delete the park area", description: errorMessage(err), variant: "destructive" });
@@ -309,7 +309,7 @@ function DeleteZoneDialog({ zone, zones, onClose }: { zone: ParkZone; zones: Par
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle>Delete {zone.name}?</DialogTitle>
-          <DialogDescription>{n === 0 ? "It has no trees. It's removed from the list and the map legend." : "This park area still has trees."}</DialogDescription>
+          <DialogDescription>{n === 0 ? "It has no trees. It's removed from the list and the map." : "This park area still has trees."}</DialogDescription>
         </DialogHeader>
         {n > 0 && (
           <div className="space-y-4">

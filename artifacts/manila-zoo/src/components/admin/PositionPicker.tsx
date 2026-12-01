@@ -59,7 +59,6 @@ function Pick3D({ lat, lng, onPick, onUnsupported }: {
   const [start] = useState<[number, number] | null>(() => (has ? [lat!, lng!] : null));
   return (
     <Zoo3DView
-      treeLegend
       center={start ?? ZOO_CENTER}
       zoom={start ? 19 : 17.5}
       fitZoo={!start}

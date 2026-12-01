@@ -146,7 +146,9 @@ export default function AdminChatbotConfig() {
                   <div>
                     <div className="text-xs uppercase tracking-wide text-muted-foreground">Test accuracy</div>
                     <div className="text-2xl font-semibold tabular-nums">{((modelStatus.accuracy ?? 0) * 100).toFixed(1)}%</div>
-                    <div className="text-xs text-muted-foreground">Keyword rules: {((modelStatus.keyword_accuracy ?? 0) * 100).toFixed(1)}%</div>
+                    {typeof modelStatus.keyword_accuracy === "number" && (
+                      <div className="text-xs text-muted-foreground">Keyword rules: {(modelStatus.keyword_accuracy * 100).toFixed(1)}%</div>
+                    )}
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-wide text-muted-foreground">Macro F1</div>

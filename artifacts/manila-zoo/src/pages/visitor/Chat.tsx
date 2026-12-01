@@ -4,6 +4,7 @@ import { useLocation } from "wouter";
 import { getRecentScannedAnimal, getVisitorLocation, isInsideZoo } from "@/lib/visitorLocation";
 import { useOnlineStatus } from "@/lib/offline";
 import { answerOffline, warmOfflineChat } from "@/lib/offlineChat";
+import { conversationLanguage } from "../../../../api-server/src/lib/chatLanguage";
 import { useAppCtx } from "../../contexts/AppContext";
 import { BackButton } from "@/components/layout/BackButton";
 import { Card } from "@/components/ui/card";
@@ -72,8 +73,8 @@ const saveOfflineLines = (sessionId: string, lines: ChatLine[]) => {
 
 function BotAvatar() {
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary">
-      <Zookeeper className="h-9 w-9" />
+    <div className="h-10 w-10 shrink-0 rounded-full">
+      <Zookeeper badge className="block h-10 w-10" />
     </div>
   );
 }
@@ -82,7 +83,6 @@ export default function Chat() {
   const [message, setMessage] = useState("");
   const [sessionId, setSessionId] = useState(loadSessionId);
   const { language } = useAppCtx();
-  const fil = language === "fil";
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -136,6 +136,10 @@ export default function Chat() {
     .map(x => x.m);
   const lastAssistantIndex = safeHistory.map(m => m.role).lastIndexOf('assistant');
   const isEmpty = safeHistory.length === 0;
+  // The chat speaks the visitor's language: the one their messages are written in (the same rule as
+  // ZooBot's replies), so the greeting starts in the app's language and switches when they do
+  const chatLang = conversationLanguage(safeHistory.filter(m => m.role === "user").map(m => m.message), language);
+  const fil = chatLang === "fil";
 
   useEffect(() => { setOfflineLines(loadOfflineLines(sessionId)); }, [sessionId]);
   // While online, keep a copy of what offline mode needs (animals, places, walkways, FAQs)
@@ -150,7 +154,7 @@ export default function Chat() {
   const sendOffline = async (text: string) => {
     setAnsweringOffline(true);
     try {
-      const answer = await answerOffline(text, language);
+      const answer = await answerOffline(text, chatLang);
       const now = Date.now();
       const lines: ChatLine[] = [
         ...offlineLines,
@@ -181,7 +185,9 @@ export default function Chat() {
       data: {
         message: text,
         session_id: sessionId,
-        language,
+        // The conversation's language so far (offline answers included); the server answers in the
+        // message's own language and uses this only when the message doesn't tell
+        language: chatLang,
         context_animal_id: getRecentScannedAnimal(),
         // Not in the generated request type; the server reads it from the body
         ...(position as object),
@@ -226,8 +232,8 @@ export default function Chat() {
       <div className="relative mb-6 flex items-center justify-between gap-3">
         <Stickers set="chat" />
         <div className="relative flex items-center gap-3">
-          <div className="hover-wiggle flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-secondary shadow-sm">
-            <Zookeeper className="h-14 w-14" title="ZooBot" />
+          <div className="hover-wiggle h-16 w-16 shrink-0 rounded-full shadow-sm">
+            <Zookeeper badge className="block h-16 w-16" title="ZooBot" />
           </div>
           <div>
             <h1 className="text-3xl font-bold text-primary">AI Guide</h1>

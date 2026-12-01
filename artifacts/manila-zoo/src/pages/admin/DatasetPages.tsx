@@ -82,9 +82,12 @@ export function AnnouncementsAdmin() {
       dataset="announcements"
       intro={<Note>
         Active announcements appear at the top of the visitor home page, most urgent first; <b>urgent</b> ones show as a banner.
-        Leave <i>Publish on</i> empty to show right away. Announcements disappear after <i>Expires on</i> and are archived automatically (see <Link href="/admin/settings" className="underline">System Settings</Link>).
+        An <i>Image</i> (banner or photo) is optional and shows above the text. Leave <i>Publish on</i> empty to show right away. Announcements disappear after <i>Expires on</i> and are archived automatically (see <Link href="/admin/settings" className="underline">System Settings</Link>).
       </Note>}
       columns={[
+        { key: "image_url", label: "Image", render: r => r["image_url"]
+          ? <img src={String(r["image_url"])} alt="" loading="lazy" className="h-10 w-16 rounded object-cover" />
+          : <span className="text-xs text-muted-foreground">None</span> },
         { key: "title", label: "Title", render: r => <span className="font-medium">{String(r["title"])}</span> },
         { key: "priority", label: "Priority", render: r => <span className={`capitalize ${r["priority"] === "urgent" ? "font-semibold text-destructive" : r["priority"] === "high" ? "font-medium text-orange-600" : ""}`}>{String(r["priority"])}</span> },
         { key: "type", label: "Type", render: r => <span className="capitalize">{String(r["type"] ?? "info")}</span> },

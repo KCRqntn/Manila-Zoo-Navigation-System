@@ -218,7 +218,7 @@ export default function VisitorRegistration() {
 
   const header = (title: string, sub: string) => (
     <div className="mb-6 text-center">
-      <span className="text-5xl" aria-hidden="true">🦒</span>
+      <span className="text-5xl" aria-hidden="true">🦁</span>
       <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{title}</h1>
       <p className="mt-1 text-muted-foreground">{sub}</p>
     </div>

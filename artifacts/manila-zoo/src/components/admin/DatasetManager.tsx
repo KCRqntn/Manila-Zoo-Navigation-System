@@ -1,6 +1,8 @@
 import React, { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Archive, Download, Eye, EyeOff, Loader2, Pencil, Plus, Search, Trash2, Upload, Ban, ShieldCheck, ShieldAlert } from "lucide-react";
+import { Archive, Download, Eye, EyeOff, ImagePlus, Loader2, Pencil, Plus, Search, Trash2, Upload, Ban, ShieldCheck, ShieldAlert, X } from "lucide-react";
+import { customFetch } from "@workspace/api-client-react";
+import { resizeImage } from "@/lib/imageResize";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +27,43 @@ type Field = { name: string; label: string; type: string; required?: boolean; op
 type DatasetMeta = { id: string; label: string; fields: Field[]; statuses: string[] };
 type Row = Record<string, unknown> & { id: number; status: string };
 export type Column = { key: string; label: string; render?: (row: Row) => React.ReactNode };
+
+/** Image of a record (announcement banner, event photo): upload one (resized) or paste a link, with a preview */
+function ImageField({ id, value, onChange }: { id: string; value: string; onChange: (url: string) => void }) {
+  const { toast } = useToast();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const upload = async (file: File) => {
+    setUploading(true);
+    try {
+      const photo = await resizeImage(file);
+      const { url } = await customFetch<{ url: string }>("/api/uploads/animal-photo", { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: photo });
+      onChange(url);
+    } catch (err) {
+      toast({ title: "Image upload failed", description: errorMessage(err), variant: "destructive" });
+    } finally {
+      setUploading(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+  return (
+    <div className="flex items-start gap-3">
+      <div className="flex aspect-video w-36 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-muted">
+        {uploading ? <Loader2 className="h-5 w-5 animate-spin text-primary" />
+          : value ? <img src={value} alt="Image preview" className="h-full w-full object-cover" />
+          : <ImagePlus className="h-6 w-6 text-muted-foreground" />}
+      </div>
+      <div className="min-w-0 flex-1 space-y-2">
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" size="sm" variant="outline" onClick={() => fileRef.current?.click()} disabled={uploading}>Upload image</Button>
+          {value && <Button type="button" size="sm" variant="ghost" onClick={() => onChange("")}><X className="mr-1 h-4 w-4" /> Remove</Button>}
+        </div>
+        <Input id={id} type="url" value={value} onChange={e => onChange(e.target.value)} placeholder="…or paste an image link (https://)" />
+      </div>
+      <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) void upload(f); }} />
+    </div>
+  );
+}
 
 const STATUS_STYLE: Record<string, string> = {
   published: "bg-green-600 text-white", draft: "bg-slate-500 text-white", archived: "bg-zinc-300 text-zinc-800",
@@ -263,7 +302,7 @@ function RecordDialog({ def, row, pinOptions, onClose, onSaved }: { def: Dataset
           <div className="grid gap-4 sm:grid-cols-2">
             {def.fields.map(f => {
               const id = `ds-${f.name}`;
-              const wide = f.type === "longtext" || f.name === "title" || f.name === "category" || f.name === "source_reference";
+              const wide = f.type === "longtext" || f.name === "title" || f.name === "category" || f.name === "source_reference" || f.name === "image_url";
               const label = <Label htmlFor={id}>{f.label}{f.required ? " *" : ""}</Label>;
               let input: React.ReactNode;
               if (f.type === "longtext") input = <Textarea id={id} rows={4} value={String(values[f.name] ?? "")} onChange={e => set(f.name, e.target.value)} required={f.required} />;
@@ -274,6 +313,7 @@ function RecordDialog({ def, row, pinOptions, onClose, onSaved }: { def: Dataset
                 </Select>
               );
               else if (f.type === "bool") input = <div className="flex h-10 items-center"><Switch id={id} checked={!!values[f.name]} onCheckedChange={v => set(f.name, v)} /></div>;
+              else if (f.name === "image_url") input = <ImageField id={id} value={String(values[f.name] ?? "")} onChange={v => set(f.name, v)} />;
               else if (f.name === "pin_id" && pinOptions) input = (
                 <Select value={String(values[f.name] || "none")} onValueChange={v => set(f.name, v === "none" ? "" : v)}>
                   <SelectTrigger id={id}><SelectValue /></SelectTrigger>

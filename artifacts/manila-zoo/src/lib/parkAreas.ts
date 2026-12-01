@@ -28,7 +28,7 @@ export type ParkZone = {
 };
 
 export const FACILITY_TYPES: { value: FacilityType; label: string; emoji: string }[] = [
-  { value: "enclosure", label: "Enclosure", emoji: "🦒" },
+  { value: "enclosure", label: "Enclosure", emoji: "🐾" },
   { value: "building", label: "Building", emoji: "🏛️" },
   { value: "water_feature", label: "Water feature", emoji: "⛲" },
   { value: "landscape", label: "Landscape", emoji: "🌴" },

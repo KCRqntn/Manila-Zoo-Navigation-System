@@ -1,6 +1,6 @@
 import React from "react";
 
-/** An icon for a map place: an emoji, or an image for animals that have no emoji (the hyena). */
+/** An icon for a map place: an emoji, or an image for animals that have no emoji (the hyena and the capybara). */
 export type PlaceIcon = { emoji: string } | { src: string; alt: string };
 
 const img = (file: string, alt: string): PlaceIcon => ({ src: `${import.meta.env.BASE_URL}icons/${file}`, alt });
@@ -8,16 +8,17 @@ const img = (file: string, alt: string): PlaceIcon => ({ src: `${import.meta.env
 // Matched against the place name, most specific first
 const BY_NAME: [RegExp, PlaceIcon][] = [
   [/hyena/i, img("hyena.svg", "Hyena")],
-  [/capybara/i, { emoji: "🦫" }],
+  // No capybara emoji exists (🦫 is a beaver, and shows as an empty box on devices without it)
+  [/capybara/i, img("capybara.svg", "Capybara")],
   [/aviary|bird|ibon/i, { emoji: "🦜" }],
   [/outdoor reptile/i, { emoji: "🐊" }],
   [/indoor reptile/i, { emoji: "🐍" }],
   [/reptile/i, { emoji: "🐊" }],
   [/butterfl/i, { emoji: "🦋" }],
-  [/elephant|hippo/i, { emoji: "🐘" }],
   [/primate|monkey|unggoy/i, { emoji: "🐒" }],
   [/zebra/i, { emoji: "🦓" }],
-  [/savan|giraffe/i, { emoji: "🦒" }],
+  // The Savannah holds the Philippine deer, ostriches and cassowaries (no giraffes at Manila Zoo)
+  [/savan/i, { emoji: "🦌" }],
   [/endemic|eagle|agila/i, { emoji: "🦅" }],
   [/predator|lion|tiger|leon/i, { emoji: "🦁" }],
   [/museum/i, { emoji: "🏛️" }],
@@ -55,7 +56,7 @@ export function placeIconHtml(place: { name: string; pin_type: string }, sizePx:
   const icon = placeIcon(place);
   return "emoji" in icon
     ? `<span style="font-size:${sizePx}px;line-height:1">${icon.emoji}</span>`
-    : `<img src="${icon.src}" alt="" style="width:${sizePx + 3}px;height:${sizePx + 3}px" />`;
+    : `<img src="${icon.src}" alt="" style="display:block;width:${sizePx + 3}px;height:${sizePx + 3}px" />`;
 }
 
 /** The icon as an HTML element, for map markers built outside React. */
@@ -70,6 +71,7 @@ export function placeIconElement(place: { name: string; pin_type: string }, size
   const image = document.createElement("img");
   image.src = icon.src;
   image.alt = "";
-  image.style.cssText = `width:${sizePx + 3}px;height:${sizePx + 3}px`;
+  // Block, so it sits centred in the round marker without the inline baseline gap
+  image.style.cssText = `display:block;width:${sizePx + 3}px;height:${sizePx + 3}px`;
   return image;
 }

@@ -14,8 +14,8 @@ import { routeArrows } from "@/components/map/ZooMapLayers";
 import { startFootstepTrail, styleFootprint, footprintElement, maplibreMetresPerPixel } from "@/lib/footsteps";
 import { PLAN_STRUCTURES, planTrees, planEllipse, bridgeParts, BRIDGE_NAME, type PlanTree } from "@/lib/architecturalPlan";
 import { MARKER_COLORS, SHAPES, TREE_MARKERS, shapePath, zoneOfShape, type TreeShape } from "@/lib/treeSurvey";
-import { TreeLegend, STATIC_LEGEND, type LegendZone } from "@/components/map/TreeLegend";
 import { facilityStatus, facilityType, treeStatus, useFacilities, useParkAreas, type Facility, type ParkZone } from "@/lib/parkAreas";
+import { useAppCtx } from "@/contexts/AppContext";
 
 setWorkerUrl(workerUrl);
 
@@ -157,8 +157,8 @@ export type Zoo3DViewProps = {
   fitZoo?: boolean;
   /** Each change moves the camera back to its opening view (the page's own "Reset view") */
   resetSignal?: number;
-  /** Show the Tree legend panel (tree survey zones and species). Staff map tools only; the visitor map has none. */
-  treeLegend?: boolean;
+  /** The page's own Trees switch for the tree survey markers (the visitor map: off until turned on). Unset: the legend's switch decides. */
+  treeMarkers?: boolean;
 };
 
 type LabelMode = "off" | "exhibits" | "all";
@@ -171,16 +171,20 @@ const ZOOM_OUT = 0.5; // start wide enough to see the whole block and its sides
 
 const ACCENT = "#7cc9b5";
 // Legend colors: realistic look first, then the architectural look
-const FEATURE_TYPES: { type: string; label: string; color: string; arch: string }[] = [
-  { type: "enclosure", label: "Habitat", color: "#a8915f", arch: "#c9b88f" },
-  { type: "building", label: "Building", color: "#efe9df", arch: "#eeebe4" },
-  { type: "facility", label: "Facility", color: "#cfd4d6", arch: "#c9cbcc" },
-  { type: "water", label: "Water", color: "#3d7fa6", arch: "#5d93a6" },
-  { type: "landscape", label: "Garden", color: "#6f8f4e", arch: "#93ab73" },
+const FEATURE_TYPES: { type: string; label: string; fil: string; color: string; arch: string }[] = [
+  { type: "enclosure", label: "Habitat", fil: "Tirahan", color: "#a8915f", arch: "#c9b88f" },
+  { type: "building", label: "Building", fil: "Gusali", color: "#efe9df", arch: "#eeebe4" },
+  { type: "facility", label: "Facility", fil: "Pasilidad", color: "#cfd4d6", arch: "#c9cbcc" },
+  { type: "water", label: "Water", fil: "Tubig", color: "#3d7fa6", arch: "#5d93a6" },
+  { type: "landscape", label: "Garden", fil: "Hardin", color: "#6f8f4e", arch: "#93ab73" },
 ];
 const PIN_KIND: Record<string, string> = {
   animal: "Exhibit", building: "Place", food_stall: "Food", restroom: "Restroom",
   emergency: "First aid", entrance: "Entrance", exit: "Exit", facility: "Facility", other: "Place",
+};
+const PIN_KIND_FIL: Record<string, string> = {
+  animal: "Eksibit", building: "Lugar", food_stall: "Pagkain", restroom: "CR",
+  emergency: "First aid", entrance: "Pasukan", exit: "Labasan", facility: "Pasilidad", other: "Lugar",
 };
 
 /**
@@ -518,6 +522,9 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
   const routeMarkersRef = useRef<Marker[]>([]);
   const framedRouteRef = useRef<string | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const { language } = useAppCtx();
+  const fil = language === "fil";
+  const T = (en: string, filText: string) => (fil ? filText : en);
 
   // True heights (1×) by default; the slider can exaggerate them
   const [exaggeration, setExaggeration] = useState(1);
@@ -532,17 +539,13 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
   const [look, setLook] = useState<Look>("architectural");
   const arch = look === "architectural";
   // Tree survey markers from the site plan, and their legend panel
-  const [showTreeMarkers, setShowTreeMarkers] = useState(true);
-  const [treeLegendOpen, setTreeLegendOpen] = useState(false);
+  // Tree survey markers: shown unless the page has its own Trees switch (treeMarkers); there is no Tree legend
+  const showTreeMarkers = true;
   // Facilities and Park Areas from the admin dashboard; polled so changes show up within 30 seconds
   const parkAreas = useParkAreas(30_000);
   const facilitiesQuery = useFacilities(30_000);
   const zones = parkAreas.data;
   const treePoints = useMemo(() => (zones ? treesFromZones(zones) : STATIC_TREES), [zones]);
-  const legendZones = useMemo<LegendZone[]>(() => zones
-    ? zones.map(z => ({ name: z.name, shape: z.marker_shape, color: z.marker_color, species: z.legend_species.map(name => ({ name, color: z.marker_color })) }))
-    : STATIC_LEGEND, [zones]);
-  const treeCounts = useMemo(() => treePoints.reduce<Record<string, number>>((acc, p) => { acc[p.zone] = (acc[p.zone] ?? 0) + 1; return acc; }, {}), [treePoints]);
   const facilityMarkersRef = useRef<Marker[]>([]);
 
   const stats = useMemo(() => {
@@ -784,7 +787,7 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
           if (!species) {
             const p = document.createElement("p");
             p.className = "text-xs text-gray-500 mt-1";
-            p.textContent = "Species not recorded yet. See the tree legend for this zone's species.";
+            p.textContent = "Species not recorded yet.";
             root.append(p);
           }
           new Popup({ offset: 14 }).setLngLat(e.lngLat).setDOMContent(root).addTo(map);
@@ -952,8 +955,8 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
 
   useEffect(() => {
     if (!loaded) return;
-    mapRef.current?.setLayoutProperty("zoo-tree-markers", "visibility", showTreeMarkers ? "visible" : "none");
-  }, [loaded, showTreeMarkers]);
+    mapRef.current?.setLayoutProperty("zoo-tree-markers", "visibility", (props.treeMarkers ?? showTreeMarkers) ? "visible" : "none");
+  }, [loaded, showTreeMarkers, props.treeMarkers]);
 
   // Trees added, edited or removed in Park Areas
   useEffect(() => {
@@ -1140,15 +1143,16 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
     labelsRef.current = shown.map(pin => {
       const h = featuresRef.current.find(f => f.map_pin_id === pin.id)?.height_m ?? 0;
       const n = pin.residents?.length ?? 0;
+      const kind = (fil ? PIN_KIND_FIL : PIN_KIND)[pin.pin_type] ?? (fil ? "Lugar" : "Place");
       const subtitle = n > 0
-        ? `${PIN_KIND[pin.pin_type] ?? "Place"} · ${n} ${n === 1 ? "animal" : "animals"}`
-        : `${PIN_KIND[pin.pin_type] ?? "Place"}${h > 0 ? ` · ${h} m` : ""}`;
+        ? `${kind} · ${n} ${fil ? "hayop" : n === 1 ? "animal" : "animals"}`
+        : `${kind}${h > 0 ? ` · ${h} m` : ""}`;
       return new Marker({ element: labelElement(pin.name, subtitle), anchor: "bottom", offset: [0, -9] })
         .setLngLat([pin.lng, pin.lat])
         .addTo(map);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pinsKey, heightsKey, labelMode]);
+  }, [pinsKey, heightsKey, labelMode, fil]);
 
   // The visitor's blue dot (with a soft pulse)
   useEffect(() => {
@@ -1242,32 +1246,33 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
     <div className="relative h-full w-full">
       <div ref={containerRef} className={`h-full w-full ${arch ? "bg-[#f2f0eb]" : "bg-[#dfe8ec]"}`} />
 
-      {/* Viewing angles: one tap instead of right-dragging (which phones can't do); on phones the
-          walking guide card takes this corner while a route is shown */}
-      <div role="group" aria-label="View angle" className={`absolute bottom-10 right-3 z-10 flex-col gap-1 rounded-xl border bg-card/95 p-1 shadow-lg backdrop-blur ${route ? "hidden md:flex" : "flex"}`}>
+      {/* Viewing angles: one tap instead of right-dragging (which phones can't do). Bottom-left, above
+          the page's My location button, clear of the zoom/compass and attribution (i) on the right and
+          of the place details panel; on phones the walking guide card takes the bottom while a route is shown */}
+      <div role="group" aria-label={T("View angle", "Anggulo ng tanaw")} className={`absolute bottom-[4.75rem] left-3 z-10 flex-col gap-0.5 rounded-xl border bg-card/95 p-1 shadow-lg backdrop-blur ${route ? "hidden md:flex" : "flex"}`}>
         {[
-          { label: "Tilted", pitch: START_PITCH, bearing: START_BEARING },
-          { label: "Top-down", pitch: 0, bearing: 0 },
-          { label: "Low angle", pitch: 75, bearing: START_BEARING },
+          { key: "tilted", label: T("Tilted", "Nakatagilid"), pitch: START_PITCH, bearing: START_BEARING },
+          { key: "top", label: T("Top-down", "Mula sa itaas"), pitch: 0, bearing: 0 },
+          { key: "low", label: T("Low angle", "Mababang anggulo"), pitch: 75, bearing: START_BEARING },
         ].map(v => (
-          <button key={v.label} type="button"
+          <button key={v.key} type="button"
             onClick={() => mapRef.current?.easeTo({ pitch: v.pitch, bearing: v.bearing, duration: 800 })}
-            className="rounded-lg px-2.5 py-1 text-xs font-medium hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            className="min-h-8 rounded-lg px-2.5 py-1 text-left text-xs font-medium hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
             {v.label}
           </button>
         ))}
         <button type="button"
           onClick={() => resetView(1000)}
-          className="rounded-lg px-2.5 py-1 text-xs font-medium text-muted-foreground hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-          Reset
+          className="min-h-8 rounded-lg px-2.5 py-1 text-left text-xs font-medium text-muted-foreground hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          {T("Reset", "I-reset")}
         </button>
       </div>
 
       {/* Interaction hints */}
       <div className={`pointer-events-none absolute right-3 top-36 hidden text-right text-xs leading-5 sm:block ${arch ? "text-slate-600" : "text-white/85 drop-shadow"}`}>
-        <div>Drag · pan</div>
-        <div>Right-drag · tilt &amp; orbit</div>
-        <div>Scroll · zoom</div>
+        <div>{T("Drag · pan", "I-drag · ilipat")}</div>
+        <div>{T("Right-drag · tilt & orbit", "Right-drag · ikiling at iikot")}</div>
+        <div>{T("Scroll · zoom", "Scroll · palakihin o paliitin")}</div>
       </div>
 
       {/* Model panel. Open, it's taller than a phone's map, so it stops above the map's bottom edge
@@ -1280,7 +1285,7 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
           className="flex w-full shrink-0 items-center justify-between gap-2 px-4 pt-3 pb-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-xl"
         >
           <span>
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{arch ? "Architectural view" : "3D view"} · Malate, Manila</span>
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{arch ? T("Architectural view", "Arkitekturang tanaw") : T("3D view", "3D na tanaw")} · Malate, Manila</span>
             <span className="block text-xl font-bold leading-tight">Manila Zoo</span>
           </span>
           {panelOpen ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
@@ -1292,38 +1297,40 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
 
             <p className="text-xs leading-relaxed text-muted-foreground">
               {arch
-                ? "A site model of the Manila Zoological & Botanical Garden following the official site plan. Buildings, habitats, walkways and the lagoon use the map's surveyed outlines at true height."
-                : "The Manila Zoological & Botanical Garden in 3D on an aerial photo. Buildings stand at their real heights, and enclosures show as fenced yards."}
+                ? T("A site model of the Manila Zoological & Botanical Garden following the official site plan. Buildings, habitats, walkways and the lagoon use the map's surveyed outlines at true height.",
+                    "Modelo ng Manila Zoological & Botanical Garden ayon sa opisyal na site plan. Ang mga gusali, tirahan ng hayop, daanan at lagoon ay gumagamit ng sinukat na balangkas ng mapa sa tunay na taas.")
+                : T("The Manila Zoological & Botanical Garden in 3D on an aerial photo. Buildings stand at their real heights, and enclosures show as fenced yards.",
+                    "Ang Manila Zoological & Botanical Garden sa 3D sa ibabaw ng larawang kuha mula sa itaas. Nasa tunay na taas ang mga gusali, at may bakod ang mga kulungan.")}
             </p>
             {(
               <p className="rounded-md bg-muted/60 px-2 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
-                Estimated from the plan: the cascading fountain, parking and Guard House 2. The round model trees
-                are illustrative; the coloured tree markers come from the site plan{props.treeLegend ? " (see Tree legend)" : ""}.
-                Click one for details.
+                {fil
+                  ? `Tinantiya mula sa plano: ang cascading fountain, paradahan at Guard House 2. Halimbawa lang ang mga bilog na puno; ang mga may kulay na marka ng puno ay mula sa site plan. I-click ang isa para sa detalye.`
+                  : `Estimated from the plan: the cascading fountain, parking and Guard House 2. The round model trees are illustrative; the coloured tree markers come from the site plan. Click one for details.`}
               </p>
             )}
 
             <dl className="grid grid-cols-3 gap-2 border-y border-border py-3 font-mono tabular-nums">
               <div>
-                <dt className="sr-only">Area</dt>
+                <dt className="sr-only">{T("Area", "Lawak")}</dt>
                 <dd className="text-base font-semibold">{ZOO_AREA_HA.toFixed(1)} <span className="text-xs text-muted-foreground">ha</span></dd>
-                <dd className="font-sans text-[11px] text-muted-foreground">Area</dd>
+                <dd className="font-sans text-[11px] text-muted-foreground">{T("Area", "Lawak")}</dd>
               </div>
               <div>
-                <dt className="sr-only">Exhibits</dt>
+                <dt className="sr-only">{T("Exhibits", "Mga eksibit")}</dt>
                 <dd className="text-base font-semibold">{stats.exhibits}</dd>
-                <dd className="font-sans text-[11px] text-muted-foreground">Exhibits</dd>
+                <dd className="font-sans text-[11px] text-muted-foreground">{T("Exhibits", "Mga eksibit")}</dd>
               </div>
               <div>
-                <dt className="sr-only">Walkways</dt>
+                <dt className="sr-only">{T("Walkways", "Mga daanan")}</dt>
                 <dd className="text-base font-semibold">{walkway.v} <span className="text-xs text-muted-foreground">{walkway.u}</span></dd>
-                <dd className="font-sans text-[11px] text-muted-foreground">Walkways</dd>
+                <dd className="font-sans text-[11px] text-muted-foreground">{T("Walkways", "Mga daanan")}</dd>
               </div>
             </dl>
 
             <div>
               <div className="mb-1.5 flex items-baseline justify-between">
-                <label htmlFor="zoo3d-exaggeration" className="text-sm font-medium">Height exaggeration</label>
+                <label htmlFor="zoo3d-exaggeration" className="text-sm font-medium">{T("Height exaggeration", "Pagpapalaki ng taas")}</label>
                 <span className="font-mono text-xs tabular-nums text-muted-foreground">{exaggeration.toFixed(1)}×</span>
               </div>
               <input
@@ -1339,7 +1346,7 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
             </div>
 
             <div>
-              <div className="mb-1.5 text-sm font-medium" id="zoo3d-labels">Labels</div>
+              <div className="mb-1.5 text-sm font-medium" id="zoo3d-labels">{T("Labels", "Mga label")}</div>
               <div role="group" aria-labelledby="zoo3d-labels" className="grid grid-cols-3 overflow-hidden rounded-md border border-border font-mono text-xs">
                 {(["off", "exhibits", "all"] as const).map(m => (
                   <button
@@ -1349,16 +1356,16 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
                     onClick={() => setLabelMode(m)}
                     className={`py-1.5 capitalize transition-colors ${labelMode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}
                   >
-                    {m}
+                    {fil ? { off: "Wala", exhibits: "Eksibit", all: "Lahat" }[m] : m}
                   </button>
                 ))}
               </div>
             </div>
 
             <div>
-              <div className="mb-1.5 text-sm font-medium" id="zoo3d-look">Look</div>
+              <div className="mb-1.5 text-sm font-medium" id="zoo3d-look">{T("Look", "Itsura")}</div>
               <div role="group" aria-labelledby="zoo3d-look" className="grid grid-cols-2 overflow-hidden rounded-md border border-border font-mono text-xs">
-                {([["architectural", "Architectural"], ["realistic", "Realistic"]] as const).map(([value, text]) => (
+                {([["architectural", T("Architectural", "Arkitektural")], ["realistic", T("Realistic", "Makatotohanan")]] as const).map(([value, text]) => (
                   <button
                     key={value}
                     type="button"
@@ -1373,9 +1380,9 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
             </div>
 
             <div>
-              <div className="mb-1.5 text-sm font-medium" id="zoo3d-surroundings">Surroundings</div>
+              <div className="mb-1.5 text-sm font-medium" id="zoo3d-surroundings">{T("Surroundings", "Paligid")}</div>
               <div role="group" aria-labelledby="zoo3d-surroundings" className="grid grid-cols-2 overflow-hidden rounded-md border border-border font-mono text-xs">
-                {([["model", "Model only"], ["city", "Show city"]] as const).map(([value, text]) => (
+                {([["model", T("Model only", "Modelo lang")], ["city", T("Show city", "Ipakita ang lungsod")]] as const).map(([value, text]) => (
                   <button
                     key={value}
                     type="button"
@@ -1395,7 +1402,7 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
                 onClick={() => resetView()}
                 className="flex items-center justify-center gap-1.5 rounded-full bg-primary py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
               >
-                <LocateFixed className="h-4 w-4" /> Reset view
+                <LocateFixed className="h-4 w-4" /> {T("Reset view", "I-reset ang tanaw")}
               </button>
               <button
                 type="button"
@@ -1403,22 +1410,22 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
                 onClick={() => setAutoRotate(r => !r)}
                 className={`flex items-center justify-center gap-1.5 rounded-full border py-2 text-sm font-semibold transition-colors ${autoRotate ? "border-primary bg-primary/15 text-primary" : "border-primary/60 text-primary hover:bg-primary/10"}`}
               >
-                <RotateCw className="h-4 w-4" /> {autoRotate ? "Stop" : "Auto-rotate"}
+                <RotateCw className="h-4 w-4" /> {autoRotate ? T("Stop", "Itigil") : T("Auto-rotate", "Paikutin")}
               </button>
             </div>
 
             <div>
-              <div className="mb-1.5 font-mono text-[10px] tracking-[0.18em] text-muted-foreground">FEATURE TYPES</div>
+              <div className="mb-1.5 font-mono text-[10px] tracking-[0.18em] text-muted-foreground">{T("FEATURE TYPES", "MGA URI")}</div>
               <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
                 {FEATURE_TYPES.map(t => (
                   <li key={t.type} className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-sm" style={{ background: arch ? t.arch : t.color }} /> {t.label}
+                    <span className="h-2.5 w-2.5 rounded-sm" style={{ background: arch ? t.arch : t.color }} /> {fil ? t.fil : t.label}
                   </li>
                 ))}
               </ul>
               {stats.tallest && (
                 <p className="mt-2 text-[11px] text-muted-foreground">
-                  Tallest: <span className="text-foreground">{stats.tallest.name}</span>{" "}
+                  {T("Tallest:", "Pinakamataas:")} <span className="text-foreground">{stats.tallest.name}</span>{" "}
                   <span className="font-mono tabular-nums">{stats.tallest.height_m} m</span>
                 </p>
               )}
@@ -1427,18 +1434,9 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
         )}
       </div>
 
-      {/* Tree survey legend (zones and species from the site plan); a side panel or a bottom sheet.
-          Staff map tools only: the visitor map shows the trees without the legend. */}
-      {props.treeLegend && (
-        <TreeLegend
-          open={treeLegendOpen} onOpen={() => setTreeLegendOpen(true)} onClose={() => setTreeLegendOpen(false)}
-          showMarkers={showTreeMarkers} onShowMarkers={setShowTreeMarkers} counts={treeCounts} zones={legendZones}
-        />
-      )}
-
       {/* Hover readout */}
       {readout && (
-        <div className="pointer-events-none absolute bottom-16 left-3 z-10 rounded-lg border border-border bg-card/95 px-3 py-2 font-mono text-xs tabular-nums text-muted-foreground shadow-lg">
+        <div className="pointer-events-none absolute bottom-10 right-3 z-10 rounded-lg border border-border bg-card/95 px-3 py-2 font-mono text-xs tabular-nums text-muted-foreground shadow-lg">
           <div>
             <span className="text-muted-foreground">N</span> <span className="text-foreground">{readout.lat.toFixed(5)}°</span>{" "}
             <span className="text-muted-foreground">E</span> <span className="text-foreground">{readout.lng.toFixed(5)}°</span>

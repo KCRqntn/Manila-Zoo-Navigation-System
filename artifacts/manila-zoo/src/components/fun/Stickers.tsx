@@ -2,11 +2,12 @@ import React from "react";
 
 type Sticker = { emoji: string; className: string; tilt?: number; delay?: number };
 
-// Ready-made sticker sets for page headers; positions are relative to a `relative` parent
+// Ready-made sticker sets for page headers; positions are relative to a `relative` parent.
+// Only animals that actually live at Manila Zoo (no giraffes or elephants).
 export const STICKER_SETS: Record<string, Sticker[]> = {
   animals: [
     { emoji: "🦁", className: "top-0 right-[22%] text-5xl hidden sm:block", tilt: 8 },
-    { emoji: "🐘", className: "top-12 right-[34%] text-4xl hidden md:block", tilt: -6, delay: 1.2 },
+    { emoji: "🐯", className: "top-12 right-[34%] text-4xl hidden md:block", tilt: -6, delay: 1.2 },
     { emoji: "🦜", className: "-top-2 right-[46%] text-3xl hidden lg:block", tilt: 12, delay: 0.6 },
   ],
   chat: [
@@ -18,7 +19,7 @@ export const STICKER_SETS: Record<string, Sticker[]> = {
     { emoji: "🦉", className: "top-2 right-[6%] text-4xl hidden sm:block", tilt: 8, delay: 1 },
   ],
   home: [
-    { emoji: "🦒", className: "top-[12%] right-[6%] text-6xl hidden md:block", tilt: 6 },
+    { emoji: "🦁", className: "top-[12%] right-[6%] text-6xl hidden md:block", tilt: 6 },
     { emoji: "🐊", className: "bottom-[14%] right-[14%] text-5xl hidden md:block", tilt: -6, delay: 1.4 },
     { emoji: "🦅", className: "top-[8%] right-[26%] text-4xl hidden lg:block", tilt: 10, delay: 0.7 },
   ],

@@ -81,7 +81,7 @@ export function AppNavbar() {
       <div className="container flex h-16 max-w-screen-2xl items-center">
         <div className="mr-4 hidden lg:flex items-center">
           <Link href="/" className="mr-6 flex items-center gap-2">
-            <span className="text-2xl hover-wiggle" aria-hidden="true">🦒</span>
+            <span className="text-2xl hover-wiggle" aria-hidden="true">🦁</span>
             <span className="font-bold text-primary text-lg" style={{ fontFamily: "Fredoka, sans-serif" }}>Manila Zoo</span>
           </Link>
           <div className="flex gap-1 text-sm font-medium">
@@ -114,7 +114,7 @@ export function AppNavbar() {
                 <span aria-hidden="true" className="pointer-events-none absolute bottom-1 right-16 -rotate-12 select-none text-3xl opacity-25">🐾</span>
                 <span aria-hidden="true" className="pointer-events-none absolute -bottom-6 -left-4 select-none text-6xl opacity-15">🍃</span>
                 <Link href="/" onClick={close} className="relative flex items-center gap-3">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/95 text-3xl shadow-lg hover-wiggle" aria-hidden="true">🦒</span>
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/95 text-3xl shadow-lg hover-wiggle" aria-hidden="true">🦁</span>
                   <span>
                     <SheetTitle className="text-2xl font-bold text-primary-foreground" style={{ fontFamily: "Fredoka, sans-serif" }}>Manila Zoo</SheetTitle>
                     <SheetDescription className="text-sm text-primary-foreground/85">{fil ? "Ang iyong gabay sa zoo" : "Your wildlife guide"}</SheetDescription>
@@ -199,7 +199,7 @@ export function AppNavbar() {
             </SheetContent>
           </Sheet>
           <Link href="/" className="flex min-w-0 items-center gap-2">
-            <span className="text-xl" aria-hidden="true">🦒</span>
+            <span className="text-xl" aria-hidden="true">🦁</span>
             <span className="truncate font-bold text-primary">Manila Zoo</span>
           </Link>
         </div>

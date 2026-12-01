@@ -16,10 +16,12 @@ export function AiGuideButton() {
     <Link
       href="/chat"
       aria-label={label}
-      className={`group fixed bottom-5 right-5 z-40 items-center ${onMap ? "hidden md:flex" : "flex"} gap-2 rounded-full border-2 border-primary/30 bg-card/95 p-1.5 pr-1.5 shadow-lg backdrop-blur transition-all hover:pr-4 hover:shadow-xl focus-visible:pr-4`}
+      // On the map it sits higher, clear of the map's attribution (i) in the bottom-right corner
+      className={`group fixed ${onMap ? "bottom-12" : "bottom-5"} right-5 z-40 items-center ${onMap ? "hidden md:flex" : "flex"} gap-2 rounded-full border-2 border-primary/30 bg-card/95 p-1.5 pr-1.5 shadow-lg backdrop-blur transition-all hover:pr-4 hover:shadow-xl focus-visible:pr-4`}
     >
-      <span className="hover-wiggle flex h-14 w-14 items-center justify-center rounded-full bg-secondary">
-        <Zookeeper className="h-12 w-12" />
+      {/* The badge draws its own centred green disc, so the button needs no extra background */}
+      <span className="hover-wiggle block h-14 w-14 shrink-0 rounded-full shadow-sm">
+        <Zookeeper badge className="block h-14 w-14" />
       </span>
       <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold text-primary transition-all duration-300 group-hover:max-w-[12rem] group-focus-visible:max-w-[12rem]">
         {label}

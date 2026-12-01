@@ -42,7 +42,7 @@ async function run() {
     { name: "Main Entrance", pin_type: "entrance", lat: 14.56350, lng: 121.01620, description: "Zoo main entrance and ticketing area", color: "#2D6A4F", icon: "door-open", is_active: true },
     { name: "Reptile House", pin_type: "building", lat: 14.56300, lng: 121.01680, description: "Home to crocodiles, pythons, and lizards", color: "#52B788", icon: "building", is_active: true },
     { name: "Bird Sanctuary", pin_type: "building", lat: 14.56250, lng: 121.01720, description: "Various bird species", color: "#74C0FC", icon: "bird", is_active: true },
-    { name: "African Savanna", pin_type: "building", lat: 14.56200, lng: 121.01650, description: "Lions, giraffes, and other African animals", color: "#F4A261", icon: "building", is_active: true },
+    { name: "African Savanna", pin_type: "building", lat: 14.56200, lng: 121.01650, description: "Lions and other African animals", color: "#F4A261", icon: "building", is_active: true },
     { name: "Restroom A", pin_type: "restroom", lat: 14.56330, lng: 121.01660, description: "Restroom near main entrance", color: "#ADB5BD", icon: "restroom", is_active: true },
     { name: "Restroom B", pin_type: "restroom", lat: 14.56230, lng: 121.01700, description: "Restroom near bird sanctuary", color: "#ADB5BD", icon: "restroom", is_active: true },
     { name: "Food Stall", pin_type: "food_stall", lat: 14.56280, lng: 121.01630, description: "Food and beverage stalls", color: "#FF9F1C", icon: "utensils", is_active: true },

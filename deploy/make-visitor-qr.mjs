@@ -26,7 +26,7 @@ const html = `<!doctype html>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1b4332; text-align: center; }
   .sheet { border: 3px solid #2d6a4f; border-radius: 18px; padding: 14mm 12mm; height: 262mm; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
-  .giraffe { font-size: 54px; line-height: 1; }
+  .mascot { font-size: 54px; line-height: 1; }
   h1 { font-size: 40px; margin: 3mm 0 1mm; letter-spacing: .5px; }
   .tag { font-size: 19px; margin: 0 0 8mm; color: #2d6a4f; }
   .qr { width: 112mm; height: 112mm; padding: 4mm; border: 2px solid #2d6a4f; border-radius: 12px; background: #fff; }
@@ -38,7 +38,7 @@ const html = `<!doctype html>
   .note { font-size: 11px; color: #777; margin-top: 2mm; }
 </style></head>
 <body><div class="sheet">
-  <div class="giraffe">🦒</div>
+  <div class="mascot">🦁</div>
   <h1>Manila Zoo</h1>
   <p class="tag">Navigation &amp; Information System · Gabay sa Manila Zoo</p>
   <div class="qr">${svg}</div>

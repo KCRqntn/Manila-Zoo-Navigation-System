@@ -24,9 +24,9 @@ const ASPECTS: [Aspect, RegExp][] = [
   ["habitat", /habitat|\blives?\b|\bliving\b|native to|natural home|in the wild|come from|comes from|tirahan|nakatira|naninirahan|galing saan|saan galing/i],
   ["fact", /\bfacts?\b|\bfun\b|interesting|trivia|did you know|alam mo ba|kawili-wili|kakaiba/i],
   ["status", /conservation|endangered|extinct|threatened|\bstatus\b|\biucn\b|nanganganib|vulnerable/i],
-  ["weight", /\bweigh(s|t)?\b|how heavy|\bkg\b|\bkilos?\b|\bbigat\b|timbang/i],
-  ["height", /how tall|\btall\b|\bheight\b|\blength\b|how long is|how big|\bsize\b|\b(ma)?taas\b|\b(ma)?haba\b|\b(ma)?laki\b/i],
-  ["lifespan", /lifespan|life span|how long (do|does|can) .*\blive|how old|live for|years? old|ilang taon|tagal ng buhay|nabubuhay/i],
+  ["weight", /\bweigh(s|t)?\b|how heavy|\bkg\b|\bkilos?\b|\b(ka)?bigat\b|timbang/i],
+  ["height", /how tall|\btall\b|\bheight\b|\blength\b|how long is|how big|\bsize\b|\b(ma|ka)?taas\b|\b(ma|ka)?haba\b|\b(ma|ka)?laki\b/i],
+  ["lifespan", /lifespan|life span|how long (do|does|can) .*\blive|how many years|how old|live for|years? old|ilang taon|tagal ng buhay|nabubuhay/i],
   ["classification", /\bfamily\b|\bgenus\b|\border\b|\bclass\b|\bphylum\b|\bkingdom\b|\bspecies\b|taxonom|classif|\bpamilya\b|\buri\b/i],
   ["appearance", /\blooks?\s+like\b|\bhow\s+(does|do)\b.*\blook\b|\bappearance\b|\bdescribe\b.*\b(look|body)\b|\bcolou?rs?\b|\bitsura\b|\bhitsura\b|\banyo\b|\bkulay\b|\bphysical\b/i],
   // Where the animal is IN THE ZOO (its exhibit); "where does it live in the wild" is habitat

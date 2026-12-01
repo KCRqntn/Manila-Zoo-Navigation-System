@@ -604,7 +604,6 @@ export default function MapLayoutEditor({ onEditPin, addMode = false, onPickLoca
               <Zoo3DView
                 center={center}
                 fitZoo
-                treeLegend
                 zoom={config?.default_zoom || 18}
                 features={features}
                 paths={paths}

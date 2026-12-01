@@ -1,0 +1,451 @@
+{
+  "api": "http://127.0.0.1:5098/api",
+  "ran_at": "2026-11-25T06:59:07.268Z",
+  "total": 19,
+  "passed": 19,
+  "results": [
+    {
+      "group": "Regression",
+      "question": "Where is the dog?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "ANIMAL_LOCATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_location",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": "dog",
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal location"
+      },
+      "retrieved": [],
+      "reply": "Sorry, there is no dog in the Manila Zoo database, so I can't show where it is. See the Animals page for the animals you can visit.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Magkano ang tickets?",
+      "expected_intent": "TICKET_PRICE",
+      "predicted_intent": "TICKET_PRICE",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "tickets",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": null,
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "admission fee"
+      },
+      "retrieved": [],
+      "reply": "Presyo ng pagpasok sa Manila Zoo:\n• Adults and children 3 years old and above: ₱150 (residente ng Maynila) / ₱300 (hindi residente ng Maynila)\n• Students: ₱100 (residente ng Maynila) / ₱200 (hindi residente ng Maynila) — Valid ID required\n• Senior citizens and PWDs (20% discount): ₱120 (residente ng Maynila) / ₱240 (hindi residente ng Maynila) — Valid ID required\n• Children 2 years old and below: Libre — Registration not required\n• Manila LGU employees and teachers under the Manila Division of City Schools: ₱100 — Valid ID required\n• Senior citizens of Manila with a valid OSCA ID (Wednesdays): Libre (residente ng Maynila) — Free every Wednesday\nMagpakita ng valid ID sa pasukan kung may diskwento. (Huling beripikasyon: 2026-10-19)",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Where can I find the dog?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "ANIMAL_LOCATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_location",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": "dog",
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal location"
+      },
+      "retrieved": [],
+      "reply": "Sorry, there is no dog in the Manila Zoo database, so I can't show where it is. See the Animals page for the animals you can visit.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Saan makikita ang aso?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "ANIMAL_LOCATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_location",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": "aso (dog)",
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal location"
+      },
+      "retrieved": [],
+      "reply": "Paumanhin, walang \"aso (dog)\" sa database ng Manila Zoo, kaya hindi ko maipapakita kung nasaan ito. Tingnan ang Animals page para sa mga hayop na makikita sa zoo.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Nasaan yung dog?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "ANIMAL_LOCATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_location",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": "dog",
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal location"
+      },
+      "retrieved": [],
+      "reply": "Paumanhin, walang \"dog\" sa database ng Manila Zoo, kaya hindi ko maipapakita kung nasaan ito. Tingnan ang Animals page para sa mga hayop na makikita sa zoo.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Nasaan ang aso?",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "ANIMAL_LOCATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_location",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": "aso (dog)",
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal location"
+      },
+      "retrieved": [],
+      "reply": "Paumanhin, walang \"aso (dog)\" sa database ng Manila Zoo, kaya hindi ko maipapakita kung nasaan ito. Tingnan ang Animals page para sa mga hayop na makikita sa zoo.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "where is the dog",
+      "expected_intent": "ANIMAL_LOCATION",
+      "predicted_intent": "ANIMAL_LOCATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_location",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": "dog",
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal location"
+      },
+      "retrieved": [],
+      "reply": "Sorry, there is no dog in the Manila Zoo database, so I can't show where it is. See the Animals page for the animals you can visit.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Magkano ang ticket?",
+      "expected_intent": "TICKET_PRICE",
+      "predicted_intent": "TICKET_PRICE",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "tickets",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": null,
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "admission fee"
+      },
+      "retrieved": [],
+      "reply": "Presyo ng pagpasok sa Manila Zoo:\n• Adults and children 3 years old and above: ₱150 (residente ng Maynila) / ₱300 (hindi residente ng Maynila)\n• Students: ₱100 (residente ng Maynila) / ₱200 (hindi residente ng Maynila) — Valid ID required\n• Senior citizens and PWDs (20% discount): ₱120 (residente ng Maynila) / ₱240 (hindi residente ng Maynila) — Valid ID required\n• Children 2 years old and below: Libre — Registration not required\n• Manila LGU employees and teachers under the Manila Division of City Schools: ₱100 — Valid ID required\n• Senior citizens of Manila with a valid OSCA ID (Wednesdays): Libre (residente ng Maynila) — Free every Wednesday\nMagpakita ng valid ID sa pasukan kung may diskwento. (Huling beripikasyon: 2026-10-19)",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "magkano tickets",
+      "expected_intent": "TICKET_PRICE",
+      "predicted_intent": "TICKET_PRICE",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "tickets",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": null,
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "admission fee"
+      },
+      "retrieved": [],
+      "reply": "Presyo ng pagpasok sa Manila Zoo:\n• Adults and children 3 years old and above: ₱150 (residente ng Maynila) / ₱300 (hindi residente ng Maynila)\n• Students: ₱100 (residente ng Maynila) / ₱200 (hindi residente ng Maynila) — Valid ID required\n• Senior citizens and PWDs (20% discount): ₱120 (residente ng Maynila) / ₱240 (hindi residente ng Maynila) — Valid ID required\n• Children 2 years old and below: Libre — Registration not required\n• Manila LGU employees and teachers under the Manila Division of City Schools: ₱100 — Valid ID required\n• Senior citizens of Manila with a valid OSCA ID (Wednesdays): Libre (residente ng Maynila) — Free every Wednesday\nMagpakita ng valid ID sa pasukan kung may diskwento. (Huling beripikasyon: 2026-10-19)",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Magkano ang tickets bukas?",
+      "expected_intent": "TICKET_PRICE",
+      "predicted_intent": "TICKET_PRICE",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "tickets",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": null,
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "admission fee"
+      },
+      "retrieved": [],
+      "reply": "Presyo ng pagpasok sa Manila Zoo:\n• Adults and children 3 years old and above: ₱150 (residente ng Maynila) / ₱300 (hindi residente ng Maynila)\n• Students: ₱100 (residente ng Maynila) / ₱200 (hindi residente ng Maynila) — Valid ID required\n• Senior citizens and PWDs (20% discount): ₱120 (residente ng Maynila) / ₱240 (hindi residente ng Maynila) — Valid ID required\n• Children 2 years old and below: Libre — Registration not required\n• Manila LGU employees and teachers under the Manila Division of City Schools: ₱100 — Valid ID required\n• Senior citizens of Manila with a valid OSCA ID (Wednesdays): Libre (residente ng Maynila) — Free every Wednesday\nMagpakita ng valid ID sa pasukan kung may diskwento. (Huling beripikasyon: 2026-10-19)",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Magkano po ang tickets ngayon?",
+      "expected_intent": "TICKET_PRICE",
+      "predicted_intent": "TICKET_PRICE",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "tickets",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": null,
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "admission fee"
+      },
+      "retrieved": [],
+      "reply": "Presyo ng pagpasok sa Manila Zoo:\n• Adults and children 3 years old and above: ₱150 (residente ng Maynila) / ₱300 (hindi residente ng Maynila)\n• Students: ₱100 (residente ng Maynila) / ₱200 (hindi residente ng Maynila) — Valid ID required\n• Senior citizens and PWDs (20% discount): ₱120 (residente ng Maynila) / ₱240 (hindi residente ng Maynila) — Valid ID required\n• Children 2 years old and below: Libre — Registration not required\n• Manila LGU employees and teachers under the Manila Division of City Schools: ₱100 — Valid ID required\n• Senior citizens of Manila with a valid OSCA ID (Wednesdays): Libre (residente ng Maynila) — Free every Wednesday\nMagpakita ng valid ID sa pasukan kung may diskwento. (Huling beripikasyon: 2026-10-19)",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Where is APEX?",
+      "expected_intent": "ANIMAL_LOCATION / EXHIBIT_INFORMATION",
+      "predicted_intent": "ANIMAL_LOCATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_location",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": null,
+        "place": "Apex Predators",
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal location"
+      },
+      "retrieved": [
+        "African Lion",
+        "Lioness",
+        "White Bengal Tiger",
+        "place Apex Predators"
+      ],
+      "reply": "Apex Predators is an exhibit in Manila Zoo, marked on the map. Animals here: African Lion, Lioness, White Bengal Tiger. Ask \"How do I get there?\" for walking directions.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "How do I get to the dog?",
+      "expected_intent": "NAVIGATION / ANIMAL_LOCATION",
+      "predicted_intent": "NAVIGATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "navigation",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": "dog",
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "walking route"
+      },
+      "retrieved": [],
+      "reply": "Sorry, there is no dog in the Manila Zoo database, so I can't show where it is. See the Animals page for the animals you can visit.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "What does the dog eat?",
+      "expected_intent": "ANIMAL_DIET",
+      "predicted_intent": "ANIMAL_DIET",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_info",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [],
+        "unknown_animal": "dog",
+        "place": null,
+        "facility_type": "food_stall",
+        "visitor_groups": [],
+        "category": "animal diet"
+      },
+      "retrieved": [],
+      "reply": "Sorry, there is no dog in the Manila Zoo database, so I don't have information about it. See the Animals page for the zoo's animals.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Why does the lion is still sleeping",
+      "expected_intent": "ANIMAL_CHARACTERISTICS / ANIMAL_INFORMATION",
+      "predicted_intent": "ANIMAL_INFORMATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_info",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [
+          "African Lion"
+        ],
+        "unknown_animal": null,
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal profile"
+      },
+      "retrieved": [
+        "African Lion"
+      ],
+      "reply": "Sorry, that information is not currently available in the Manila Zoo database. You can ask about the African Lion's diet, habitat, feeding time or where to find it.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Why is the lion sleeping?",
+      "expected_intent": "ANIMAL_CHARACTERISTICS / ANIMAL_INFORMATION",
+      "predicted_intent": "ANIMAL_INFORMATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_info",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [
+          "African Lion"
+        ],
+        "unknown_animal": null,
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal profile"
+      },
+      "retrieved": [
+        "African Lion"
+      ],
+      "reply": "Sorry, that information is not currently available in the Manila Zoo database. You can ask about the African Lion's diet, habitat, feeding time or where to find it.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Bakit natutulog ang leon?",
+      "expected_intent": "ANIMAL_CHARACTERISTICS / ANIMAL_INFORMATION",
+      "predicted_intent": "ANIMAL_INFORMATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_info",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [
+          "African Lion"
+        ],
+        "unknown_animal": null,
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal profile"
+      },
+      "retrieved": [
+        "African Lion"
+      ],
+      "reply": "Paumanhin, ang impormasyong iyan ay kasalukuyang wala sa database ng Manila Zoo. Maaari mong itanong ang tungkol sa kinakain, tirahan, oras ng pagpapakain o kung nasaan ang African Lion.",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Does the lion have a mane?",
+      "expected_intent": "ANIMAL_CHARACTERISTICS / ANIMAL_INFORMATION",
+      "predicted_intent": "ANIMAL_INFORMATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_info",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [
+          "African Lion"
+        ],
+        "unknown_animal": null,
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal profile"
+      },
+      "retrieved": [
+        "African Lion"
+      ],
+      "reply": "The African Lion's record says: \"Lions have relatively short-legged, long, muscular bodies and large heads. The mane, which covers the head and neck, sometimes extends to the shoulders and belly.\"",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "group": "Regression",
+      "question": "Tell me about the lion",
+      "expected_intent": "ANIMAL_INFORMATION",
+      "predicted_intent": "ANIMAL_INFORMATION",
+      "bert_intent": null,
+      "bert_confidence": null,
+      "handler": "animal_info",
+      "intent_source": "keywords",
+      "entities": {
+        "animals": [
+          "African Lion"
+        ],
+        "unknown_animal": null,
+        "place": null,
+        "facility_type": null,
+        "visitor_groups": [],
+        "category": "animal profile"
+      },
+      "retrieved": [
+        "African Lion"
+      ],
+      "reply": "African Lion (Panthera leo): Lions have relatively short-legged, long, muscular bodies and large heads. The mane, which covers the head and neck, sometimes extends to the shoulders and belly. It varies in length and in colour, from black to tawny; well-fed, healthy lions have longer, fuller manes. The smaller, equally muscular females are of the same lawny colour but lack manes. Both sexes have hooked claws, which are retractable (can be withdrawn), and wide, powerful jaws.",
+      "pass": true,
+      "problems": []
+    }
+  ]
+}

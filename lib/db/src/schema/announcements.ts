@@ -14,6 +14,8 @@ export const announcementsTable = pgTable("announcements", {
   updatedAt: timestamp("updated_at"),
   createdBy: text("created_by"),
   updatedBy: text("updated_by"),
+  // Added by migration 2026-11-21-01: optional banner or photo
+  imageUrl: text("image_url"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 

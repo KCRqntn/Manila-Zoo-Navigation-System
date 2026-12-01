@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { Clock, Ticket, IdCard, HeartHandshake, ShieldCheck, ArrowRight } from "lucide-react";
 import { useAppCtx } from "../../contexts/AppContext";
 import { BackButton } from "@/components/layout/BackButton";
-import { HOURS, LAST_ENTRY, SENIOR_WEDNESDAY, ID_REMINDER } from "@/lib/visitInfo";
+import { WEEK_HOURS, HOLIDAY_HOURS, LAST_ENTRY, SENIOR_WEDNESDAY, ID_REMINDER, TICKET_TEXT_FIL } from "@/lib/visitInfo";
 import { useQuery } from "@tanstack/react-query";
 import { customFetch } from "@workspace/api-client-react";
 import { Loader2, ShieldCheck as Verified, TriangleAlert } from "lucide-react";
@@ -34,16 +34,29 @@ export default function Visit() {
           <h2 id="hours-title" className="mb-4 flex items-center gap-2 text-xl font-bold">
             <Clock className="h-5 w-5 text-primary" /> {fil ? "Oras ng Operasyon" : "Operating Hours"}
           </h2>
+          {/* Monday to Sunday, every day open (Mondays from 11:00 AM) */}
           <dl className="divide-y">
-            {HOURS.map(h => (
-              <div key={h.days.en} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                <dt className="font-medium">{t(h.days)}</dt>
-                <dd className="tabular-nums text-muted-foreground">{h.time}</dd>
+            {WEEK_HOURS.map(h => (
+              <div key={h.day.en} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-2.5">
+                <dt className="font-medium">
+                  {t(h.day)}
+                  {h.late && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">{fil ? "Mas huling bukas" : "Opens later"}</span>}
+                </dt>
+                <dd className="text-right tabular-nums text-muted-foreground">{h.time}</dd>
               </div>
             ))}
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+          </dl>
+          <h3 className="mb-1 mt-5 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{fil ? "Mga holiday" : "Holidays"}</h3>
+          <dl className="divide-y">
+            {HOLIDAY_HOURS.map(h => (
+              <div key={h.day.en} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-2.5">
+                <dt className="font-medium">{t(h.day)}</dt>
+                <dd className="text-right tabular-nums text-muted-foreground">{h.time}</dd>
+              </div>
+            ))}
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-2.5">
               <dt className="font-semibold text-primary">{fil ? "Huling pagpasok ng mga bisita" : "Last entry of visitors"}</dt>
-              <dd className="font-semibold tabular-nums text-primary">{LAST_ENTRY}</dd>
+              <dd className="text-right font-semibold tabular-nums text-primary">{LAST_ENTRY}</dd>
             </div>
           </dl>
         </section>
@@ -96,6 +109,8 @@ function LiveRates({ fil }: { fil: boolean }) {
     queryFn: () => customFetch<{ prices: Price[]; last_verified: string | null; sources: string[]; needs_verification: boolean }>("/api/ticket-prices"),
   });
   const peso = (p?: Price) => (!p ? "—" : p.is_free ? (fil ? "Libre" : "Free") : `₱${Number(p.price).toLocaleString("en-PH")}`);
+  // Dataset labels are entered in English; Filipino shows the translation when there is one
+  const label = (text: string) => (fil ? TICKET_TEXT_FIL[text] ?? text : text);
   const groups = new Map<string, Price[]>();
   for (const p of q.data?.prices ?? []) groups.set(p.category, [...(groups.get(p.category) ?? []), p]);
 
@@ -107,7 +122,9 @@ function LiveRates({ fil }: { fil: boolean }) {
         </h2>
         {q.data?.last_verified && (
           <span className="flex items-center gap-1 text-xs text-green-700 dark:text-green-400">
-            <Verified className="h-3.5 w-3.5" /> {fil ? "Beripikado noong" : "Verified"} {q.data.last_verified}
+            <Verified className="h-3.5 w-3.5" /> {fil ? "Beripikado noong" : "Verified"}{" "}
+            {Number.isNaN(Date.parse(q.data.last_verified)) ? q.data.last_verified
+              : new Date(q.data.last_verified).toLocaleDateString(fil ? "fil-PH" : "en-PH", { dateStyle: "long", timeZone: "Asia/Manila" })}
           </span>
         )}
       </div>
@@ -137,8 +154,8 @@ function LiveRates({ fil }: { fil: boolean }) {
                   return (
                     <tr key={category}>
                       <th scope="row" className="py-3 pr-3 text-left align-top font-medium">
-                        {category}
-                        {note && <span className="block text-xs font-normal text-muted-foreground">{note}</span>}
+                        {label(category)}
+                        {note && <span className="block text-xs font-normal text-muted-foreground">{label(note)}</span>}
                       </th>
                       {all || (manila && !other) ? (
                         <td colSpan={2} className="py-3 pl-2 text-right align-top font-semibold tabular-nums">

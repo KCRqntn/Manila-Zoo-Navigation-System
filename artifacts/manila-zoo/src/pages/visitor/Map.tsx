@@ -6,7 +6,9 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useListMapPins, useGetMapConfig, useGetMapRoute, useSearchAnimals, useListEvents, getGetMapRouteQueryKey, type MapFeature } from "@workspace/api-client-react";
-import { Loader2, Search, MapPin as MapPinIcon, Navigation, Footprints, X, ArrowUpDown, Accessibility, ArrowRight, Flag, CircleDot, Crosshair } from "lucide-react";
+import { Loader2, Search, MapPin as MapPinIcon, Navigation, Footprints, X, ArrowUpDown, Accessibility, ArrowRight, Flag, CircleDot, Crosshair, SlidersHorizontal, ChevronDown, Check } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { SATELLITE_ATTRIBUTION, SATELLITE_MAX_ZOOM, SATELLITE_URL } from "@/lib/satellite";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { QrScannerPanel } from "@/components/QrScannerPanel";
 import { LocationPanel } from "@/components/map/LocationPanel";
@@ -78,18 +80,39 @@ function ZooZoomLimit2D() {
   return null;
 }
 
-type MapView = "2d" | "3d";
+/**
+ * Realistic: the zoo on the aerial photo (Esri World Imagery), with the real surroundings visible.
+ * 2D: the clean top-down map (footprints, walkways, labels). 3D: the tilted MapLibre model.
+ * All three draw the same live places, footprints and walkways from Map Management.
+ */
+type MapView = "realistic" | "2d" | "3d";
 const VIEW_KEY = "zoo:mapView";
+const VIEWS: { id: MapView; en: string; fil: string }[] = [
+  { id: "realistic", en: "Realistic", fil: "Totoong tanaw" },
+  { id: "2d", en: "2D", fil: "2D" },
+  { id: "3d", en: "3D", fil: "3D" },
+];
+/** Low-memory or few-core devices open on the light 2D map instead of the 3D model */
+const lowEndDevice = (() => {
+  try {
+    const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    return (mem != null && mem <= 4) || (navigator.hardwareConcurrency ?? 8) <= 4;
+  } catch { return false; }
+})();
 function savedView(): MapView {
+  let saved: string | null = null;
+  try { saved = localStorage.getItem(VIEW_KEY); } catch { /* storage blocked */ }
+  if (saved === "realistic" || saved === "2d") return saved;
   // Older phones can't run the 3D map; they always get 2D
   if (!can3D) return "2d";
-  try { return localStorage.getItem(VIEW_KEY) === "2d" ? "2d" : "3d"; } catch { return "3d"; }
+  if (saved === "3d") return "3d";
+  return lowEndDevice ? "2d" : "3d";
 }
 
-// Filter chips: one kind of place at a time. Footprints of other kinds lie flat on the map.
-type CategoryId = "all" | "animals" | "buildings" | "food" | "restrooms" | "gates";
+// Map categories. The map opens with animals only (light on slow laptops and phones); visitors turn
+// on more in the filter panel. Footprints of hidden categories lie flat, so the zoo's layout stays.
+type CategoryId = "animals" | "buildings" | "food" | "restrooms" | "gates";
 const CATEGORIES: { id: CategoryId; emoji: string; en: string; fil: string; pinTypes: string[]; featureTypes: string[] }[] = [
-  { id: "all", emoji: "🌏", en: "All", fil: "Lahat", pinTypes: [], featureTypes: [] },
   { id: "animals", emoji: "🦁", en: "Animals", fil: "Mga Hayop", pinTypes: ["animal"], featureTypes: ["enclosure"] },
   { id: "buildings", emoji: "🏛️", en: "Buildings & facilities", fil: "Gusali at pasilidad", pinTypes: ["building", "emergency", "facility", "other"], featureTypes: ["building", "facility"] },
   { id: "food", emoji: "🍔", en: "Food", fil: "Pagkain", pinTypes: ["food_stall"], featureTypes: [] },
@@ -98,7 +121,9 @@ const CATEGORIES: { id: CategoryId; emoji: string; en: string; fil: string; pinT
 ];
 // Water and gardens are part of the ground, so they stay as they are under any filter
 const ALWAYS_SHOWN_FEATURES = ["water", "landscape"];
-// Which filter chip a facility (admin → Facilities) belongs to; the rest are buildings & facilities
+const ALL_CATEGORIES = new Set<CategoryId>(CATEGORIES.map(c => c.id));
+const START_CATEGORIES = new Set<CategoryId>(["animals"]);
+// Which category a facility (admin → Facilities) belongs to; the rest are buildings & facilities
 const facilityCategory = (f: Facility): CategoryId => (f.type === "restroom" ? "restrooms" : "buildings");
 
 const PIN_KIND: Record<string, { emoji: string; en: string; fil: string }> = {
@@ -120,6 +145,84 @@ type Place = {
   description?: string | null; animal_name?: string | null; animal_id?: number | null; is_active: boolean;
   residents: Resident[];
 };
+
+const pinIconCache = new Map<string, L.DivIcon>();
+/** The 2D marker for a place: a white badge with its icon, ringed in its category colour (cached) */
+function pinIcon(pin: Place, selected: boolean): L.DivIcon {
+  const key = `${pin.pin_type}|${pin.name}|${pinColor(pin)}|${selected ? 1 : 0}`;
+  let icon = pinIconCache.get(key);
+  if (!icon) {
+    icon = L.divIcon({
+      className: "custom-pin",
+      html: `<div style="display:flex;align-items:center;justify-content:center;background:#fff;width:34px;height:34px;border-radius:50%;border:3px solid ${pinColor(pin)};box-shadow:0 3px 8px rgba(0,0,0,.3);${selected ? "outline:3px solid #facc15;" : ""}">${placeIconHtml(pin, 17)}</div>`,
+      iconSize: [34, 34],
+      iconAnchor: [17, 17],
+    });
+    pinIconCache.set(key, icon);
+  }
+  return icon;
+}
+
+/**
+ * Category filter: a compact button (the active categories' icons) that opens a vertical list with
+ * every category's full name. The list scrolls on its own; scrolling it never scrolls the page.
+ */
+function CategoryFilter({ shown, onChange, fil }: { shown: Set<CategoryId>; onChange: (next: Set<CategoryId>) => void; fil: boolean }) {
+  const toggle = (id: CategoryId) => {
+    const next = new Set(shown);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    onChange(next);
+  };
+  const all = shown.size === CATEGORIES.length;
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <button type="button"
+          className="flex h-8 shrink-0 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium text-foreground shadow-md transition-colors hover:bg-secondary data-[state=open]:border-primary"
+          aria-label={fil ? `Salain ang mapa: ${shown.size} sa ${CATEGORIES.length} ang ipinapakita` : `Filter the map: ${shown.size} of ${CATEGORIES.length} shown`}>
+          <SlidersHorizontal className="h-4 w-4 text-primary" aria-hidden="true" />
+          <span className="hidden sm:inline">{fil ? "Salain" : "Filter"}</span>
+          <span aria-hidden="true" className="flex -space-x-0.5 text-[15px] leading-none">
+            {CATEGORIES.filter(c => shown.has(c.id)).slice(0, 3).map(c => <span key={c.id}>{c.emoji}</span>)}
+            {shown.size > 3 && <span className="ml-1 text-xs font-semibold text-muted-foreground">+{shown.size - 3}</span>}
+            {shown.size === 0 && <span className="text-xs text-muted-foreground">{fil ? "Wala" : "None"}</span>}
+          </span>
+          <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent align="start" sideOffset={6} collisionPadding={12}
+        className="z-[1100] flex w-64 flex-col p-0"
+        // The panel scrolls on its own and never hands the scroll on to the page or the map
+        onWheel={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b px-3 py-2">
+          <p className="text-sm font-semibold">{fil ? "Ipakita sa mapa" : "Show on the map"}</p>
+          <button type="button" className="text-xs font-medium text-primary hover:underline"
+            onClick={() => onChange(all ? new Set(START_CATEGORIES) : new Set(ALL_CATEGORIES))}>
+            {all ? (fil ? "Hayop lang" : "Animals only") : (fil ? "Lahat" : "Show all")}
+          </button>
+        </div>
+        <ul role="group" aria-label={fil ? "Mga kategorya" : "Categories"}
+          className="max-h-[min(55vh,20rem)] space-y-0.5 overflow-y-auto overscroll-contain p-1.5 [touch-action:pan-y]">
+          {CATEGORIES.map(c => {
+            const on = shown.has(c.id);
+            return (
+              <li key={c.id}>
+                <button type="button" role="checkbox" aria-checked={on} onClick={() => toggle(c.id)}
+                  className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm transition-colors ${on ? "bg-primary/10 font-semibold text-foreground" : "text-muted-foreground hover:bg-muted"}`}>
+                  <span aria-hidden="true" className="w-6 text-center text-lg leading-none">{c.emoji}</span>
+                  <span className="flex-1">{fil ? c.fil : c.en}</span>
+                  <span aria-hidden="true" className={`flex h-5 w-5 items-center justify-center rounded border ${on ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/40 bg-background"}`}>
+                    {on && <Check className="h-3.5 w-3.5" />}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 function MapUpdater({ center, zoom }: { center: [number, number]; zoom: number }) {
   const map = useMap();
@@ -399,7 +502,8 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
   const { data: zones } = useParkAreas(30_000);
   const facilities = useMemo(() => (facilitiesData ?? []).filter(f => isPublished(f) && isInsideZoo(f)), [facilitiesData]);
   const [selectedFacilityId, setSelectedFacilityId] = useState<number | null>(null);
-  const [showTrees, setShowTrees] = useState(true);
+  // Trees are an extra layer: off until the visitor turns them on (lighter on slow devices)
+  const [showTrees, setShowTrees] = useState(false);
   const [show3D, setShow3D] = useState(true);
   // 3D = tilted MapLibre view; 2D = the Leaflet map (top-down with building heights)
   const [view, setView] = useState<MapView>(savedView);
@@ -411,7 +515,7 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
   const [selectedPinId, setSelectedPinId] = useState<number | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [category, setCategory] = useState<CategoryId>("all");
+  const [shown, setShown] = useState<Set<CategoryId>>(() => new Set(START_CATEGORIES));
   const [selectedLocation, setSelectedLocation] = useState<[number, number] | null>(null);
   // "Reset view": both maps frame the whole zoo again
   const [resetSignal, setResetSignal] = useState(0);
@@ -563,7 +667,7 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
 
   const findNearest = (kind: NearestKind) => {
     setNearestKind(kind);
-    setCategory("all"); // the results must be visible on the map
+    setShown(new Set(ALL_CATEGORIES)); // the results must be visible on the map
     // Without a position, ask for one; the search then finishes as soon as one arrives
     setPendingNearest(true);
     if (!here) setNeedLocation(true);
@@ -619,31 +723,37 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
     if (fly) setSelectedLocation([f.lat, f.lng]);
   };
 
-  const cat = CATEGORIES.find(c => c.id === category)!;
-  const inCategory = (p: Place) => category === "all" || cat.pinTypes.includes(p.pin_type);
-  const q = searchQuery.toLowerCase();
-  // Searching "lion" finds the exhibit the lion lives in
-  const filteredPins = places.filter(p => inCategory(p) && (!q ||
-    p.name.toLowerCase().includes(q) ||
-    p.animal_name?.toLowerCase().includes(q) ||
-    p.residents.some(r => r.name.toLowerCase().includes(q))));
-  // Facilities follow the same filter chips and search ("restroom", "fountain", "medical"…)
-  const filteredFacilities = facilities.filter(f => (category === "all" || facilityCategory(f) === category) && (!q ||
-    f.name.toLowerCase().includes(q) ||
-    facilityType(f.type).label.toLowerCase().includes(q) ||
-    f.description?.toLowerCase().includes(q)));
+  const allShown = shown.size === CATEGORIES.length;
+  const shownCats = CATEGORIES.filter(c => shown.has(c.id));
+  const inCategory = (p: Place) => shownCats.some(c => c.pinTypes.includes(p.pin_type));
+  const q = searchQuery.trim().toLowerCase();
+  // A search looks through every category (searching "restroom" finds restrooms even while only
+  // animals are shown); without one, the filter decides. Searching "lion" finds the lion's exhibit.
+  const matchesQuery = (p: Place) => p.name.toLowerCase().includes(q) ||
+    !!p.animal_name?.toLowerCase().includes(q) ||
+    p.residents.some(r => r.name.toLowerCase().includes(q));
+  // The selected place and a route's ends always stay on the map, whatever the filter
+  const keepVisible = new Set<number>([selectedPinId ?? -1, routeTo, routeFrom].filter(n => n > 0));
+  const filteredPins = places.filter(p => (q ? matchesQuery(p) : inCategory(p)) || keepVisible.has(p.id));
+  // Facilities follow the same categories and search ("restroom", "fountain", "medical"…)
+  const filteredFacilities = facilities.filter(f => q
+    ? f.name.toLowerCase().includes(q) || facilityType(f.type).label.toLowerCase().includes(q) || !!f.description?.toLowerCase().includes(q)
+    : shown.has(facilityCategory(f)));
   // Always a list (never "all"): the 3D view loads facilities itself, and drafts must stay off this map
   const facilityIds3D = filteredFacilities.map(f => f.id);
 
   // Footprints that stay standing under the current filter (null = all)
+  const shownKey = [...shown].sort().join(",");
   const keepFeatureIds = useMemo(() => {
-    if (category === "all" || !layout) return null;
+    if (allShown || !layout) return null;
     const pinIds = new Set(places.filter(inCategory).map(p => p.id));
     return features
-      .filter(f => (f.map_pin_id != null && pinIds.has(f.map_pin_id)) || cat.featureTypes.includes(f.feature_type) || ALWAYS_SHOWN_FEATURES.includes(f.feature_type))
+      .filter(f => (f.map_pin_id != null && pinIds.has(f.map_pin_id)) || shownCats.some(c => c.featureTypes.includes(f.feature_type)) || ALWAYS_SHOWN_FEATURES.includes(f.feature_type))
       .map(f => f.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [category, features, places]);
+  }, [shownKey, features, places]);
+  // Every footprint of the selected place (an exhibit's yard and its animal house) is outlined
+  const highlightIds = selectedPinId == null ? [] : features.filter(f => f.map_pin_id === selectedPinId).map(f => f.id);
   const features2D: MapFeature[] = features.filter(f => !keepFeatureIds || keepFeatureIds.includes(f.id));
 
   const selectedFacility = facilities.find(f => f.id === selectedFacilityId);
@@ -844,14 +954,14 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
               </Label>
               <Switch id="layer-walkways" checked={showWalkways} onCheckedChange={setShowWalkways} />
             </div>
-            <div className="flex items-center justify-between">
+            <div className={`flex items-center justify-between ${view === "realistic" ? "hidden" : ""}`}>
               <Label htmlFor="layer-3d" className="flex cursor-pointer items-center text-sm">
                 <span className="mr-2 h-3 w-3 rounded-sm bg-sky-300" /> {fil ? "Mga gusali" : "Buildings"}
               </Label>
               <Switch id="layer-3d" checked={show3D} onCheckedChange={setShow3D} />
             </div>
-            {/* Tree layer switch for the 2D map (the visitor map has no Tree legend in either view) */}
-            {view === "2d" && (
+            {/* Tree markers switch for the 2D and 3D maps, off at first (the visitor map has no Tree legend) */}
+            {view !== "realistic" && (
               <div className="flex items-center justify-between">
                 <Label htmlFor="layer-trees" className="flex cursor-pointer items-center text-sm">
                   <span className="mr-2 h-3 w-3 rounded-full bg-green-600" /> {fil ? "Mga puno" : "Trees"}
@@ -877,37 +987,24 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
 
       {/* Map area */}
       <div ref={mapAreaRef} className="map-area-phone order-1 md:order-2 md:h-auto flex-none md:flex-1 relative z-0 scroll-mt-16">
-        {/* View toggle + filter chips */}
-        <div className="absolute left-3 right-3 top-3 z-[1000] flex items-center gap-2 md:right-14">
+        {/* Back, map view (Realistic / 2D / 3D) and the category filter */}
+        <div className="absolute left-3 right-3 top-3 z-[1000] flex flex-wrap items-center gap-2 md:right-14">
           <BackButton className="ml-0 h-8 rounded-full border bg-card px-3 text-foreground shadow-md hover:bg-muted" />
           <div role="group" aria-label={fil ? "Uri ng mapa" : "Map view"} className="inline-flex shrink-0 rounded-full border bg-card p-0.5 shadow-md">
-            {(can3D ? (["2d", "3d"] as const) : (["2d"] as const)).map(v => (
+            {VIEWS.filter(v => v.id !== "3d" || can3D).map(v => (
               <button
-                key={v}
+                key={v.id}
                 type="button"
-                aria-pressed={view === v}
-                onClick={() => chooseView(v)}
-                className={`rounded-full px-3 py-1 text-sm font-semibold transition-colors ${view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                aria-pressed={view === v.id}
+                onClick={() => chooseView(v.id)}
+                title={v.id === "realistic" ? (fil ? "Larawang kuha mula sa itaas (satellite)" : "Aerial photo (satellite)") : undefined}
+                className={`rounded-full px-3 py-1 text-sm font-semibold transition-colors ${view === v.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
-                {v.toUpperCase()}
+                {fil ? v.fil : v.en}
               </button>
             ))}
           </div>
-          <div role="group" aria-label={fil ? "Ipakita lamang" : "Show only"} className="flex gap-1.5 overflow-x-auto py-1">
-            {CATEGORIES.map(c => (
-              <button
-                key={c.id}
-                type="button"
-                aria-pressed={category === c.id}
-                onClick={() => setCategory(c.id)}
-                className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium shadow-md transition-colors ${
-                  category === c.id ? "border-primary bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-secondary"
-                }`}
-              >
-                <span aria-hidden="true">{c.emoji}</span> {fil ? c.fil : c.en}
-              </button>
-            ))}
-          </div>
+          <CategoryFilter shown={shown} onChange={setShown} fil={fil} />
         </div>
 
         {outsideBy != null && !picking && (
@@ -958,6 +1055,7 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
               onUnsupported={() => setView("2d")}
               onMapTap={(lat, lng) => { if (isInsideZoo({ lat, lng })) setDroppedPin({ lat, lng }); }}
               droppedPin={droppedPin}
+              treeMarkers={showTrees}
             />
           </Suspense>
         ) : (
@@ -970,29 +1068,43 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
             // outside the map (it is 65% of the screen)
             dragging touchZoom
           >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              maxNativeZoom={19}
-              maxZoom={21}
-              bounds={MAP_BOUNDS}
-            />
+            {view === "realistic" ? (
+              // The real zoo grounds from above; the key changes so Leaflet swaps the tiles cleanly
+              <TileLayer key="aerial" attribution={SATELLITE_ATTRIBUTION} url={SATELLITE_URL}
+                maxNativeZoom={SATELLITE_MAX_ZOOM} maxZoom={21} bounds={MAP_BOUNDS} />
+            ) : (
+              <TileLayer key="osm"
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                maxNativeZoom={19}
+                maxZoom={21}
+                bounds={MAP_BOUNDS}
+              />
+            )}
             <ZooZoomLimit2D />
-            {/* Everything outside the zoo is greyed out; only the zoo grounds are part of this map */}
-            <Polygon positions={[WORLD_RING, ZOO_RING]} interactive={false} pathOptions={{ stroke: false, fillColor: "#e5e7eb", fillOpacity: 0.92 }} />
-            <Polygon positions={ZOO_RING} interactive={false} pathOptions={{ color: "#15803d", weight: 2.5, fill: false }} />
-            <FloorPlanOverlay config={mapConfig} />
-            {/* The lagoon, gardens and flat yards lie under the walkways, as in 3D */}
-            {show3D && <FlatFeatures features={features2D} />}
-            {showWalkways && layout && <Walkways paths={paths} />}
-            {show3D && layout && (
+            {/* Outside the zoo: greyed out on the 2D map; only lightly dimmed on the realistic map, so the
+                real surroundings (streets, the estero) stay visible */}
+            <Polygon positions={[WORLD_RING, ZOO_RING]} interactive={false}
+              pathOptions={view === "realistic" ? { stroke: false, fillColor: "#0f172a", fillOpacity: 0.35 } : { stroke: false, fillColor: "#e5e7eb", fillOpacity: 0.92 }} />
+            <Polygon positions={ZOO_RING} interactive={false} pathOptions={{ color: view === "realistic" ? "#86efac" : "#15803d", weight: 2.5, fill: false }} />
+            {view === "2d" && <FloorPlanOverlay config={mapConfig} />}
+            {/* The lagoon, gardens and flat yards lie under the walkways, as in 3D. On the realistic map
+                the photo shows them; only the selected place's footprints are outlined. */}
+            {view === "2d" && show3D && <FlatFeatures features={features2D} highlightIds={highlightIds} />}
+            {view === "realistic" && features.filter(f => highlightIds.includes(f.id)).map(f => (
+              <Polygon key={`hl-${f.id}`} interactive={false}
+                positions={f.geometry.coordinates.map(ring => ring.map(([lng, lat]) => [lat!, lng!] as [number, number]))}
+                pathOptions={{ color: "#facc15", weight: 3, fillColor: "#facc15", fillOpacity: 0.18 }} />
+            ))}
+            {showWalkways && layout && <Walkways paths={paths} faint={view === "realistic"} />}
+            {view === "2d" && show3D && layout && (
               <ExtrudedFeatures
                 features={features2D}
-                highlightId={features.find(f => f.map_pin_id != null && f.map_pin_id === selectedPinId)?.id ?? null}
+                highlightId={highlightIds}
                 describe={f => places.find(p => p.id === f.map_pin_id)?.description}
               />
             )}
-            {showTrees && zones && <ParkTrees2D zones={zones} />}
+            {view === "2d" && showTrees && zones && <ParkTrees2D zones={zones} />}
             <ParkFacilities2D facilities={filteredFacilities} selectedId={selectedFacilityId} onSelect={f => selectFacility(f)} />
             {selectedLocation && <MapUpdater center={selectedLocation} zoom={19} />}
             <FitZoo2D signal={resetSignal} />
@@ -1009,13 +1121,7 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
                 position={[pin.lat, pin.lng]}
                 title={pin.name}
                 eventHandlers={{ click: () => selectPlace(pin.id) }}
-                icon={L.divIcon({
-                  className: "custom-pin",
-                  // White badge with the place's icon, ringed in its category color
-                  html: `<div style="display:flex;align-items:center;justify-content:center;background:#fff;width:34px;height:34px;border-radius:50%;border:3px solid ${pinColor(pin)};box-shadow:0 3px 8px rgba(0,0,0,.3);${selectedPinId === pin.id ? "outline:3px solid #facc15;" : ""}">${placeIconHtml(pin, 17)}</div>`,
-                  iconSize: [34, 34],
-                  iconAnchor: [17, 17],
-                })}
+                icon={pinIcon(pin, selectedPinId === pin.id)}
               />
             ))}
           </MapContainer>

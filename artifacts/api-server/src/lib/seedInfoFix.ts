@@ -1,6 +1,6 @@
 import { inArray } from "drizzle-orm";
 import { db, faqTable, trainingDatasetTable } from "@workspace/db";
-import { HOURS_ANSWER, TICKETS_ANSWER } from "./visitInfo";
+import { HOURS_ANSWER, TICKETS_ANSWER, PREVIOUS_HOURS_ANSWERS } from "./visitInfo";
 import { logger } from "./logger";
 
 /**
@@ -15,6 +15,8 @@ const OUTDATED: { old: string[]; now: string }[] = [
       "Manila Zoo is open Tuesday to Sunday, 8:00 AM to 6:00 PM. Closed every Monday.",
       "Manila Zoo is open Tuesday to Sunday, 8:00 AM to 6:00 PM. We are closed every Monday.",
       "Manila Zoo is open Tuesday to Sunday, 8:00 AM to 6:00 PM. Closed on Mondays.",
+      // The 2026 schedule that also listed a Tuesday–Sunday holiday row (corrected 2026-11-25)
+      ...PREVIOUS_HOURS_ANSWERS.en,
     ],
   },
   {
@@ -22,6 +24,7 @@ const OUTDATED: { old: string[]; now: string }[] = [
     old: [
       "Bukas ang Manila Zoo mula Martes hanggang Linggo, 8:00 AM hanggang 6:00 PM. Sarado tuwing Lunes.",
       "Bukas ang Manila Zoo mula Martes hanggang Linggo, 8:00 AM hanggang 6:00 PM.",
+      ...PREVIOUS_HOURS_ANSWERS.fil,
     ],
   },
   {

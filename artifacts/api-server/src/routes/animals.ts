@@ -132,6 +132,28 @@ router.get("/animals/featured", async (_req, res): Promise<void> => {
   res.json(rows.map(r => ({ ...r.animal, category_name: r.category_name ?? null })));
 });
 
+/**
+ * Most liked animals for the home page: likes are visitors' favorites (the same count the animal
+ * page's heart button adds to), highest first, then most viewed. Only animals placed at an exhibit
+ * on the map are listed, so every one shown can actually be visited at the zoo.
+ */
+router.get("/animals/most-liked", async (req, res): Promise<void> => {
+  const limit = Math.min(Math.max(Number(req.query["limit"]) || 8, 1), 24);
+  const { rows } = await pool.query(
+    `SELECT a.id, a.name, a.scientific_name, a.image_url, a.habitat,
+            p.id AS location_id, p.name AS location_name,
+            COUNT(f.id)::int AS likes
+       FROM animals a
+       JOIN map_pins p ON p.id = a.location_id AND p.is_active
+       LEFT JOIN favorites f ON f.animal_id = a.id
+      GROUP BY a.id, p.id
+      ORDER BY likes DESC, a.view_count DESC, a.name
+      LIMIT $1`,
+    [limit],
+  );
+  res.json(rows);
+});
+
 router.get("/animals/:id", async (req, res): Promise<void> => {
   const params = GetAnimalParams.safeParse(req.params);
   if (!params.success) { res.status(400).json({ error: params.error.message }); return; }

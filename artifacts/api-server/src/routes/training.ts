@@ -4,6 +4,7 @@ import { db, trainingDatasetTable, type TrainingDataset } from "@workspace/db";
 import { AddTrainingDataBody, DeleteTrainingDataParams, UpdateTrainingDataParams, UpdateTrainingDataBody } from "@workspace/api-zod";
 import { requireAdmin } from "../middleware/requireAdmin";
 import { AI_SERVICE_URL } from "../lib/aiService";
+import { INTENTS } from "../lib/intents";
 
 const router = Router();
 
@@ -19,7 +20,7 @@ const serialize = (row: TrainingDataset) => ({
 });
 
 // Used when the AI service is offline, so admins can still pick a valid intent
-const DEFAULT_INTENTS = ["animal_info", "emergency", "events", "facilities", "general", "greeting", "navigation", "parking", "tickets", "zoo_hours"];
+const DEFAULT_INTENTS: string[] = [...INTENTS].sort();
 
 router.get("/training/dataset", async (_req, res): Promise<void> => {
   const rows = await db.select().from(trainingDatasetTable).orderBy(trainingDatasetTable.createdAt);

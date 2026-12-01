@@ -256,6 +256,7 @@ export const DATASETS: Record<string, DatasetDef> = {
     fields: [
       { name: "title", label: "Title", type: "text", required: true, max: 200 },
       { name: "content", label: "Message", type: "longtext", required: true, max: 2000 },
+      { name: "image_url", label: "Image", type: "url", max: 1000, help: "Optional banner or photo: upload one or paste a link" },
       { name: "type", label: "Type", type: "enum", options: ["info", "advisory", "closure", "safety", "event"], default: "info" },
       { name: "priority", label: "Priority", type: "enum", options: ["low", "normal", "high", "urgent"], default: "normal" },
       { name: "status", label: "Status", type: "enum", options: STATUS3, default: "draft" },

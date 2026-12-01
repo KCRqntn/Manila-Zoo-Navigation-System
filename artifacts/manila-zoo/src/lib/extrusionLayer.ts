@@ -44,7 +44,8 @@ export class ExtrusionLayer extends L.Layer {
   declare options: ExtrusionLayerOptions;
 
   private features: ExtrusionFeature[] = [];
-  private highlightId: number | null = null;
+  // A place can have several footprints (an exhibit's yard and its animal house): all are outlined
+  private highlightIds = new Set<number>();
   private canvas: HTMLCanvasElement | null = null;
   private shadowCanvas: HTMLCanvasElement | null = null;
   // Screen-space shapes from the last draw, nearest last, for hit testing.
@@ -61,8 +62,8 @@ export class ExtrusionLayer extends L.Layer {
     return this;
   }
 
-  setHighlight(id: number | null): this {
-    this.highlightId = id;
+  setHighlight(ids: number | number[] | null): this {
+    this.highlightIds = new Set(ids == null ? [] : Array.isArray(ids) ? ids : [ids]);
     this.redraw();
     return this;
   }
@@ -175,7 +176,7 @@ export class ExtrusionLayer extends L.Layer {
         }
       }
 
-      const highlighted = f.id === this.highlightId;
+      const highlighted = this.highlightIds.has(f.id);
       fillRings(ctx, hit.roofs, f.roofColor, highlighted ? "#facc15" : "rgba(0,0,0,0.25)", highlighted ? 3 : 1);
       this.drawn.push({ feature: f, hit });
     }

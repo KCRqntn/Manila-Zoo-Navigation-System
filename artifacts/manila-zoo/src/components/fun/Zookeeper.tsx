@@ -1,10 +1,16 @@
-import React from "react";
+import React, { useId } from "react";
 
-/** The AI Guide's mascot: a little zookeeper in a safari hat. Decorative unless given a title. */
-export function Zookeeper({ className = "w-10 h-10", title }: { className?: string; title?: string }) {
-  return (
-    <svg viewBox="0 0 64 64" className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
-      {title && <title>{title}</title>}
+/**
+ * The AI Guide's mascot: a little zookeeper in a safari hat. Decorative unless given a title.
+ *
+ * With `badge`, it is drawn as a round avatar: a centred brand-green disc with a light ring, the
+ * figure scaled to sit in the middle and cut off cleanly by the circle at the shoulders (so it is
+ * never cropped by its container or pushed off-centre). Used for ZooBot's button and chat avatar.
+ */
+export function Zookeeper({ className = "w-10 h-10", title, badge = false }: { className?: string; title?: string; badge?: boolean }) {
+  const clipId = `zk-${useId().replace(/:/g, "")}`;
+  const figure = (
+    <>
       {/* Shirt */}
       <path d="M14 64c0-11 8-17 18-17s18 6 18 17z" fill="#c8a96a" />
       <path d="M26 48l6 7 6-7" fill="none" stroke="#a88a4e" strokeWidth="2" strokeLinejoin="round" />
@@ -28,6 +34,29 @@ export function Zookeeper({ className = "w-10 h-10", title }: { className?: stri
       <ellipse cx="22.5" cy="37.5" rx="3" ry="1.8" fill="#f4a3a3" opacity="0.8" />
       <ellipse cx="41.5" cy="37.5" rx="3" ry="1.8" fill="#f4a3a3" opacity="0.8" />
       <path d="M28 38.5q4 3.5 8 0" fill="none" stroke="#7a4a3a" strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  );
+
+  return (
+    <svg viewBox="0 0 64 64" className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
+      {title && <title>{title}</title>}
+      {badge ? (
+        <>
+          <defs>
+            <clipPath id={clipId}><circle cx="32" cy="32" r="30" /></clipPath>
+          </defs>
+          {/* The theme's own green at its strong (light-mode) shade, so the figure reads in every theme */}
+          <circle cx="32" cy="32" r="32" style={{ fill: "hsl(var(--hue, 152) 42% 36%)" }} />
+          <circle cx="32" cy="32" r="30" style={{ fill: "hsl(var(--hue, 152) 42% 42%)" }} />
+          {/* Soft light from the top-left */}
+          <ellipse cx="24" cy="18" rx="20" ry="14" fill="#fff" opacity="0.1" />
+          <g clipPath={`url(#${clipId})`}>
+            {/* Head and hat centred in the disc; the shirt ends at the circle's edge */}
+            <g transform="translate(32 33.5) scale(0.82) translate(-32 -32)">{figure}</g>
+          </g>
+          <circle cx="32" cy="32" r="30.5" fill="none" stroke="#fff" strokeOpacity="0.85" strokeWidth="1.6" />
+        </>
+      ) : figure}
     </svg>
   );
 }

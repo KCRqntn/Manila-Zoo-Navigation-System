@@ -84,7 +84,7 @@ export function EntryWindow() {
   if (phase === "splash") {
     return (
       <div role="status" aria-label={fil ? "Naglo-load" : "Loading"} className="fixed inset-0 z-[3000] flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-primary/90 to-primary text-primary-foreground animate-in fade-in">
-        <span className="text-7xl motion-safe:animate-bounce" aria-hidden="true">🦒</span>
+        <span className="text-7xl motion-safe:animate-bounce" aria-hidden="true">🦁</span>
         <p className="text-2xl font-bold">Manila Zoo</p>
         <p className="text-sm opacity-80">{fil ? "Inihahanda ang iyong gabay…" : "Getting your guide ready…"}</p>
       </div>
@@ -96,7 +96,7 @@ export function EntryWindow() {
     <Dialog open onOpenChange={o => { if (!o) close(); }}>
       <DialogContent className="max-w-sm rounded-3xl">
         <DialogHeader className="items-center text-center">
-          <span className="text-5xl" aria-hidden="true">🦒</span>
+          <span className="text-5xl" aria-hidden="true">🦁</span>
           <DialogTitle className="text-2xl">{fil ? "Maligayang pagdating sa Manila Zoo" : "Welcome to Manila Zoo"}</DialogTitle>
           <DialogDescription>{fil ? "Mapa, gabay sa mga hayop, at AI Guide sa iyong telepono." : "Map, animal guide and AI Guide on your phone."}</DialogDescription>
         </DialogHeader>
