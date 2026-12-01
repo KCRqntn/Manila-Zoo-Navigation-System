@@ -11,7 +11,8 @@ import { HOURS_ANSWER } from "../lib/visitInfo";
 import { currentTicketPrices } from "./datasets";
 import { answerAboutAnimal, asksForDetail, detectAspects, rememberAnimal, recalledAnimalId, rememberPlace, recalledPlaceId, awaitChoice, takeChoice, chooseFrom, rememberAspects, recalledAspects, MISSING, type Aspect } from "../lib/animalAnswers";
 import { correctSpelling, zooVocabulary } from "../lib/spelling";
-import { conversationLanguage, replyLanguage } from "../lib/chatLanguage";
+import { conversationLanguage, replyLanguage, detectChatLanguage } from "../lib/chatLanguage";
+import { moderate, recordOffence, moderationReply, offenceCount, clearOffences, APOLOGY, APOLOGY_REPLY, RESPECT_NOTE } from "../lib/moderation";
 import { handlerFor, aspectHint, reportedIntent, SUGGESTIONS, isCountQuestion, NOT_A_COUNT, type Handler } from "../lib/intents";
 import { commonAnimalIn, animalLabel, visitorGroups, CATEGORY, type Entities } from "../lib/entities";
 
@@ -1668,6 +1669,41 @@ async function extractEntities(message: string, facilityType: string | null, rep
 // question as before, about another animal
 const SWITCH_SUBJECT = /^\s*(what|how)\s+about\b|^\s*and\s+(the\s+|a\s+|an\s+)?\w|^\s*(eh?|at)\s+(ang\s+|yung\s+|sa\s+)?\w|^\s*(paano|ano)\s+naman\b|\bnaman\s*\??\s*$/i;
 
+// Words that make a message (with its abusive words removed) a real Manila Zoo question
+const ZOO_TOPIC = /\b(zoo|animals?|hayop|exhibits?|enclosures?|tickets?|tiket|magkano|prices?|presyo|fees?|admission|opening\s+hours?|what\s+time|hours?|oras|bukas|sarado|restrooms?|c\.?r|comfort\s+rooms?|toilets?|banyo|parking|paradahan|events?|shows?|maps?|mapa|directions?|facilit\w*|pasilidad|food\s+court|kainan|first\s+aid|aviary|reptiles?|savann?ah?|primates?|feeding|kinakain|wheelchairs?|souvenir|exit|entrance|labasan|pasukan|lost|nawawala)\b/i;
+
+/**
+ * The reply language for a moderation answer: the message's own; else the conversation's so far (an
+ * English chat stays English after a Filipino swear word); else the abusive words' language.
+ */
+async function moderationLanguage(typed: string, abuseLang: "en" | "fil" | null, session_id: string | null | undefined, appLanguage: string | undefined | null): Promise<"en" | "fil"> {
+  const own = detectChatLanguage(typed);
+  if (own) return own;
+  const earlier = session_id
+    ? await db.select({ message: chatHistoryTable.message }).from(chatHistoryTable)
+        .where(and(eq(chatHistoryTable.sessionId, session_id), eq(chatHistoryTable.role, "user")))
+        .orderBy(desc(chatHistoryTable.createdAt)).limit(10)
+    : [];
+  // Only messages that say which language they are in count (earlier swear words alone don't)
+  const told = earlier.map(r => detectChatLanguage(r.message)).filter((l): l is "en" | "fil" => !!l);
+  if (told.length) return conversationLanguage(earlier.reverse().map(r => r.message), appLanguage);
+  return abuseLang ?? (appLanguage === "fil" ? "fil" : "en");
+}
+
+/** Sends a moderation answer in the same shape as every other chat reply, and logs it (BERT is never asked). */
+async function sendModerated(res: import("express").Response, o: { sessionId: string; typed: string; reply: string; isFil: boolean; meta: Record<string, unknown> }) {
+  const intent = "UNKNOWN_OR_UNSUPPORTED";
+  await db.insert(chatHistoryTable).values({ sessionId: o.sessionId, role: "user", message: o.typed, intent, confidence: "0" });
+  await db.insert(chatHistoryTable).values({ sessionId: o.sessionId, role: "assistant", message: o.reply, intent, confidence: "0" });
+  db.insert(analyticsTable).values({ eventType: "chat_message", sessionId: o.sessionId, metadata: { intent, handler: "moderation", intentSource: "moderation", confidence: 0, language: o.isFil ? "fil" : "en", ...o.meta } }).catch(() => {});
+  res.json({
+    reply: o.reply, session_id: o.sessionId, intent, confidence: 0, related_animals: [], related_locations: [],
+    language_detected: o.isFil ? "fil" : "en", handler: "moderation", intent_source: "moderation",
+    entities: { animals: [], unknown_animal: null, place: null, facility_type: null, visitor_groups: [], category: "unsupported" },
+    needs_clarification: false, bert: null, moderation: o.meta,
+  });
+}
+
 router.post("/chat", async (req, res): Promise<void> => {
   const parsed = SendChatMessageBody.safeParse(req.body);
   if (!parsed.success) { res.status(400).json({ error: parsed.error.message }); return; }
@@ -1679,9 +1715,37 @@ router.post("/chat", async (req, res): Promise<void> => {
   const ctx: ChatContext = { animalId: context_animal_id, lat: contextLat, lng: contextLng };
   const sessionId = session_id || randomUUID();
 
+  // 0. Moderation (lib/moderation.ts), before spelling correction and BERT, so abuse never reaches an
+  // intent or a welcome message. A real zoo question with a swear word in it is still answered (with a
+  // short note); pure abuse gets a polite, then firm, then closing reply as it repeats.
+  const mod = moderate(typed);
+  let input = typed;
+  let respectNote = false;
+  if (mod.flagged) {
+    const rest = mod.cleaned;
+    const legitimate = rest.length > 0 && (ZOO_TOPIC.test(rest) || !!commonAnimalIn(rest) || EMERGENCY_HINT.test(rest)
+      || SELF_HARM.test(rest) || safetyReply(rest, false) !== null || (await findAnimals(rest)).length > 0);
+    const { level, count } = recordOffence(sessionId, mod.severe);
+    if (legitimate) {
+      input = rest;
+      respectNote = true;
+    } else {
+      const isFil = await moderationLanguage(typed, mod.lang, session_id, language) === "fil";
+      const reply = moderationReply(sessionId, level, isFil);
+      await sendModerated(res, { sessionId, typed, reply, isFil, meta: { moderation: level, offences: count, severe: mod.severe } });
+      return;
+    }
+  } else if (APOLOGY.test(typed) && offenceCount(sessionId) > 0) {
+    // "Sorry", "pasensya na" after abuse: acknowledged, and the count starts over
+    clearOffences(sessionId);
+    const isFil = await moderationLanguage(typed, null, session_id, language) === "fil";
+    await sendModerated(res, { sessionId, typed, reply: isFil ? APOLOGY_REPLY.fil : APOLOGY_REPLY.en, isFil, meta: { moderation: "apology" } });
+    return;
+  }
+
   // Misspelt zoo words are fixed first ("leoin" -> "leon", "restrom" -> "restroom"), so the model,
   // the rules and the database lookups all read what the visitor meant. The history keeps what they typed.
-  const { text: message, corrections } = correctSpelling(typed, await zooVocabulary(Object.keys(ANIMAL_ALIASES)));
+  const { text: message, corrections } = correctSpelling(input, await zooVocabulary(Object.keys(ANIMAL_ALIASES)));
 
   // `intent` is the HANDLER that answers (see lib/intents.ts); `modelIntent` is BERT's own label
   let intent: string = detectIntent(message);
@@ -1961,6 +2025,12 @@ router.post("/chat", async (req, res): Promise<void> => {
     location = null;
     needsClarification = false;
     intentSource += "+rules";
+  }
+  // The zoo question is answered, and the abusive words in it get a short reminder in front, except
+  // on a safety or emergency answer (someone in distress who swears gets the help, not a lecture)
+  if (respectNote && !safety && intent !== "emergency") {
+    reply = (isFil ? RESPECT_NOTE.fil : RESPECT_NOTE.en) + reply;
+    intentSource += "+moderated";
   }
 
   // The intent reported for this answer (v6 labels), and what the question was about
