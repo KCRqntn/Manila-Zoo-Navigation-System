@@ -67,6 +67,13 @@ ai-training/ai-training/
 *.bin
 __pycache__/
 *.pyc
+# ...except the live model (ai-training/models, currently v7), stored with Git LFS (.gitattributes)
+# so a fresh clone can run the chatbot. Older model folders and checkpoints stay out.
+!ai-training/models/
+!ai-training/models/*.safetensors
+ai-training/models/_run/
+ai-training/models/checkpoint-*/
+ai-training/models/training_args.bin
 
 # Deployment bundle (rebuilt by the deploy script)
 *.tar.gz
