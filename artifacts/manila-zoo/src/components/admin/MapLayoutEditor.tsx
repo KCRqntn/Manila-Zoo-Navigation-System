@@ -42,11 +42,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Loader2, Trash2, Pencil, Move, RotateCcw, RotateCw, Plus, Box, PenLine, Check, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { ExtrudedFeatures, FlatFeatures, Walkways, FloorPlanOverlay, ParkFacilities2D, ParkTrees2D, isBridgePath, isPublished } from "@/components/map/ZooMapLayers";
+import { ExtrudedFeatures, FlatFeatures, Walkways, FloorPlanOverlay, ParkFacilities2D, isBridgePath, isPublished } from "@/components/map/ZooMapLayers";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { FacilityDialog, newFacilityDraft, toFacilityDraft, type FacilityDraft } from "@/pages/admin/Facilities";
 import { api, jsonBody, errorMessage } from "@/lib/adminApi";
-import { useFacilities, useParkAreas, facilityType, facilityStatus, FACILITIES_KEY, type Facility } from "@/lib/parkAreas";
+import { useFacilities, facilityType, facilityStatus, FACILITIES_KEY, type Facility } from "@/lib/facilities";
 import { centerOf, rotatePoints, translatePoints } from "@/lib/shapeGeometry";
 import { can3D } from "@/lib/browserSupport";
 
@@ -336,9 +336,8 @@ export default function MapLayoutEditor({ onEditPin, addMode = false, onPickLoca
   const { data: layout, isLoading } = useGetMapLayout();
   const { data: config } = useGetMapConfig();
   const { data: pinsData } = useListMapPins();
-  // Facilities and Park Area trees, so the editor shows everything the 3D view and visitors see
+  // Facilities, so the editor shows everything the 3D view and visitors see
   const { data: facilitiesData } = useFacilities();
-  const { data: zones } = useParkAreas();
   const facilities = useMemo(() => facilitiesData ?? [], [facilitiesData]);
   const allPins = Array.isArray(pinsData) ? pinsData : [];
   const pins = visiblePinIds ? allPins.filter(p => visiblePinIds.has(p.id)) : allPins;
@@ -638,7 +637,6 @@ export default function MapLayoutEditor({ onEditPin, addMode = false, onPickLoca
             <Walkways paths={shownPaths} onSelect={picking || shapeEdit ? undefined : selectPath} selectedId={selected?.kind === "path" ? selected.id : null} />
             <ExtrudedFeatures features={shownFeatures} includeDrafts onSelect={selectFeature}
               highlightId={selected?.kind === "feature" ? selected.id : null} />
-            {zones && <ParkTrees2D zones={zones} />}
             <ParkFacilities2D facilities={facilities} onSelect={selectFacility} onMove={moveFacility} />
             {pins.map(p => (
               <Marker
@@ -773,7 +771,7 @@ export default function MapLayoutEditor({ onEditPin, addMode = false, onPickLoca
 
             <TabsContent value="facilities">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-                <span>Drag a facility on the 2D map to move it, or click it to edit. Trees are managed in <a className="underline" href={`${import.meta.env.BASE_URL}admin/park-areas`}>Park Areas</a>.</span>
+                <span>Drag a facility on the 2D map to move it, or click it to edit.</span>
                 <Button size="sm" variant="outline" onClick={() => setFacilityDraft(newFacilityDraft())}><Plus className="mr-1.5 h-4 w-4" /> Add by coordinates</Button>
               </div>
               <div className="overflow-x-auto rounded-md border">

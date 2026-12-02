@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { useAuth } from "../../contexts/AuthContext";
 import {
   LayoutDashboard, PawPrint, Map, QrCode, Bot, Users, Megaphone, CalendarDays, MessageSquareHeart, Gamepad2,
-  LogOut, ChevronLeft, Database, Ticket, Smartphone, Inbox, ShieldCheck, ScrollText, Settings, Menu, UserCheck, UserCog, Loader2, Building2, Trees, Navigation, type LucideIcon,
+  LogOut, ChevronLeft, Database, Ticket, Smartphone, Inbox, ShieldCheck, ScrollText, Settings, Menu, UserCheck, UserCog, Loader2, Building2, Navigation, type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -31,7 +31,6 @@ const NAV: { section: string; items: NavItem[] }[] = [
   { section: "Map & QR", items: [
     { href: "/admin/map", label: "Map Management", icon: Map, perm: "dashboard.read" },
     { href: "/admin/facilities", label: "Facilities", icon: Building2, perm: "dashboard.read" },
-    { href: "/admin/park-areas", label: "Park Areas", icon: Trees, perm: "dashboard.read" },
     { href: "/admin/navigation-demo", label: "Navigation Demo", icon: Navigation, perm: "dashboard.read" },
     { href: "/admin/qr", label: "Exhibit QR Codes", icon: QrCode, perm: "dashboard.read" },
     { href: "/admin/qr-access", label: "QR Code Access", icon: Smartphone, perm: "dashboard.read" },

@@ -1,6 +1,6 @@
 {
   "api": "http://127.0.0.1:5099/api",
-  "ran_at": "2026-12-01T13:15:16.699Z",
+  "ran_at": "2026-12-02T07:40:48.003Z",
   "total": 250,
   "passed": 250,
   "results": [
@@ -1727,7 +1727,7 @@
       "retrieved": [
         "African Lion"
       ],
-      "reply": "Fun fact: A lion's roar can be heard up to 8 km away.",
+      "reply": "Fun fact: Female lions do most of the hunting.",
       "pass": true,
       "problems": []
     },

@@ -18,7 +18,7 @@ import {
 import { ExtrusionLayer, type ExtrusionFeature } from "@/lib/extrusionLayer";
 import { startFootstepTrail, styleFootprint, leafletMetresPerPixel, FOOTPRINT_SVG } from "@/lib/footsteps";
 import { BRIDGE_NAME } from "@/lib/architecturalPlan";
-import { facilityStatus, facilityType, treeStatus, FACILITIES_KEY, PARK_AREAS_KEY, type Facility, type ParkZone } from "@/lib/parkAreas";
+import { facilityStatus, facilityType, FACILITIES_KEY, type Facility } from "@/lib/facilities";
 
 /** A walkway drawn as a timber footbridge: marked as a bridge in Map Management (or the original lagoon bridge). */
 export const isBridgePath = (p: MapPath) => (p as { kind?: string }).kind === "bridge" || p.name === BRIDGE_NAME;
@@ -52,9 +52,8 @@ export function useLiveMapLayout(pollMs = 30_000) {
     queryClient.invalidateQueries({ queryKey: getGetMapConfigQueryKey() });
     // Which animals live at each exhibit (an animal moved to another exhibit also bumps the version)
     queryClient.invalidateQueries({ queryKey: getSearchAnimalsQueryKey() });
-    // Facilities and trees (their edits bump the version too)
+    // Facilities (their edits bump the version too)
     queryClient.invalidateQueries({ queryKey: FACILITIES_KEY });
-    queryClient.invalidateQueries({ queryKey: PARK_AREAS_KEY });
   }, [live?.version, loadedVersion, queryClient]);
 
   return layout;
@@ -237,7 +236,7 @@ const facilityIcon = (f: Facility, selected: boolean) => L.divIcon({
   iconAnchor: [15, 15],
 });
 
-/** Facilities from the admin's Facilities page (Park Areas), clickable, as on the 3D map. */
+/** Facilities from the admin's Facilities page, clickable, as on the 3D map. */
 export function ParkFacilities2D({ facilities, selectedId = null, onSelect, onMove }: {
   facilities: Facility[]; selectedId?: number | null; onSelect?: (f: Facility) => void;
   /** Map Management: facilities can be dragged; resolve false to put one back */
@@ -267,27 +266,6 @@ export function ParkFacilities2D({ facilities, selectedId = null, onSelect, onMo
           )}
         </Marker>
       ))}
-    </>
-  );
-}
-
-/** Trees from the Park Areas, a small dot in each zone's marker colour (grey ✕-style ring when dead). */
-export function ParkTrees2D({ zones }: { zones: ParkZone[] }) {
-  // One canvas for all the dots: hundreds of trees stay smooth on phones
-  const renderer = useMemo(() => L.canvas({ padding: 0.5 }), []);
-  return (
-    <>
-      {zones.flatMap(z => z.trees.map(t => {
-        const dead = t.status === "dead";
-        return (
-          <CircleMarker key={t.id} center={[t.lat, t.lng]} radius={4} renderer={renderer}
-            pathOptions={{ color: dead ? "#6b7280" : "#ffffff", weight: 1.5, fillColor: dead ? "#9ca3af" : z.marker_color, fillOpacity: 0.95 }}>
-            <Tooltip direction="top" offset={[0, -4]}>
-              {t.species || "Tree"} · {z.name}{t.status ? ` · ${treeStatus(t.status).label}` : ""}
-            </Tooltip>
-          </CircleMarker>
-        );
-      }))}
     </>
   );
 }

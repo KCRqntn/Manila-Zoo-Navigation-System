@@ -1,6 +1,6 @@
 # ZooBot validation (60 questions)
 
-Run 2026-12-01T13:15:33.007Z against http://127.0.0.1:5099/api. **60/60 passed.** BERT's own prediction correct: 60/60.
+Run 2026-12-02T07:41:05.726Z against http://127.0.0.1:5099/api. **60/60 passed.** BERT's own prediction correct: 60/60.
 
 Database facts used as the expected answers (counted from the API's data endpoints): animals 36, tigers 1, lions 2, zebras 1, crocodiles 1, birds 13, reptiles 11, aviary 11, facilities 20, restroomPins 5, foodPins 3.
 

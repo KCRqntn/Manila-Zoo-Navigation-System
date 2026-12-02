@@ -14,8 +14,8 @@ import { QrScannerPanel } from "@/components/QrScannerPanel";
 import { LocationPanel } from "@/components/map/LocationPanel";
 import { NavigationCard, hasArrived, type FootstepsPause } from "@/components/map/NavigationCard";
 import { useRouteFromHere, useNearest, outsideZooMetres, type NearestKind } from "@/lib/locationRoutes";
-import { useLiveMapLayout, ExtrudedFeatures, FlatFeatures, Walkways, FloorPlanOverlay, RouteLine, Footsteps2D, ParkFacilities2D, ParkTrees2D, isPublished } from "@/components/map/ZooMapLayers";
-import { useFacilities, useParkAreas, facilityType, facilityStatus, type Facility } from "@/lib/parkAreas";
+import { useLiveMapLayout, ExtrudedFeatures, FlatFeatures, Walkways, FloorPlanOverlay, RouteLine, Footsteps2D, ParkFacilities2D, isPublished } from "@/components/map/ZooMapLayers";
+import { useFacilities, facilityType, facilityStatus, type Facility } from "@/lib/facilities";
 import { useAppCtx } from "../../contexts/AppContext";
 import { BackButton } from "@/components/layout/BackButton";
 import { SaveOfflineButton } from "@/components/map/SaveOfflineButton";
@@ -497,13 +497,10 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
   // Published footprints only (signed-in staff also receive hidden ones, for the editor)
   const features = useMemo(() => (layout?.features ?? []).filter(f => f.is_active), [layout]);
   const paths = useMemo(() => (layout?.paths ?? []).filter(isPublished), [layout]);
-  // Facilities and Park Area trees from the admin dashboard, polled like the 3D map (same queries)
+  // Facilities from the admin dashboard, polled like the 3D map (same query)
   const { data: facilitiesData } = useFacilities(30_000);
-  const { data: zones } = useParkAreas(30_000);
   const facilities = useMemo(() => (facilitiesData ?? []).filter(f => isPublished(f) && isInsideZoo(f)), [facilitiesData]);
   const [selectedFacilityId, setSelectedFacilityId] = useState<number | null>(null);
-  // Trees are an extra layer: off until the visitor turns them on (lighter on slow devices)
-  const [showTrees, setShowTrees] = useState(false);
   const [show3D, setShow3D] = useState(true);
   // 3D = tilted MapLibre view; 2D = the Leaflet map (top-down with building heights)
   const [view, setView] = useState<MapView>(savedView);
@@ -960,15 +957,6 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
               </Label>
               <Switch id="layer-3d" checked={show3D} onCheckedChange={setShow3D} />
             </div>
-            {/* Tree markers switch for the 2D and 3D maps, off at first (the visitor map has no Tree legend) */}
-            {view !== "realistic" && (
-              <div className="flex items-center justify-between">
-                <Label htmlFor="layer-trees" className="flex cursor-pointer items-center text-sm">
-                  <span className="mr-2 h-3 w-3 rounded-full bg-green-600" /> {fil ? "Mga puno" : "Trees"}
-                </Label>
-                <Switch id="layer-trees" checked={showTrees} onCheckedChange={setShowTrees} />
-              </div>
-            )}
           </section>
         </div>
 
@@ -1055,7 +1043,6 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
               onUnsupported={() => setView("2d")}
               onMapTap={(lat, lng) => { if (isInsideZoo({ lat, lng })) setDroppedPin({ lat, lng }); }}
               droppedPin={droppedPin}
-              treeMarkers={showTrees}
             />
           </Suspense>
         ) : (
@@ -1104,7 +1091,6 @@ export default function InteractiveMap({ basePath = "/map", heightClass = "md:h-
                 describe={f => places.find(p => p.id === f.map_pin_id)?.description}
               />
             )}
-            {view === "2d" && showTrees && zones && <ParkTrees2D zones={zones} />}
             <ParkFacilities2D facilities={filteredFacilities} selectedId={selectedFacilityId} onSelect={f => selectFacility(f)} />
             {selectedLocation && <MapUpdater center={selectedLocation} zoom={19} />}
             <FitZoo2D signal={resetSignal} />

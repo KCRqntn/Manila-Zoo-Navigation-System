@@ -20,7 +20,7 @@ import { resizeImage } from "@/lib/imageResize";
 import {
   FACILITIES_KEY, FACILITY_STATUSES, FACILITY_TYPES, facilityStatus, facilityType, useFacilities,
   type Facility, type FacilityStatus, type FacilityType,
-} from "@/lib/parkAreas";
+} from "@/lib/facilities";
 
 export type FacilityDraft = { id?: number; name: string; type: FacilityType | ""; description: string; status: FacilityStatus; photo_url: string; lat: number | null; lng: number | null; is_active: boolean };
 type Draft = FacilityDraft;

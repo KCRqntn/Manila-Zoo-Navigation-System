@@ -1,6 +1,6 @@
 # ZooBot moderation test results
 
-Run 2026-12-01T13:14:32.734Z against http://127.0.0.1:5099/api. **49/49 passed.**
+Run 2026-12-02T07:41:26.375Z against http://127.0.0.1:5099/api. **49/49 passed.**
 
 | Group | Message | Handler / level | BERT | Reply | Result |
 |---|---|---|---|---|---|

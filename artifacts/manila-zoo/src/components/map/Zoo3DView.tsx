@@ -13,48 +13,10 @@ import { SATELLITE_ATTRIBUTION, SATELLITE_MAX_ZOOM, SATELLITE_URL } from "@/lib/
 import { routeArrows } from "@/components/map/ZooMapLayers";
 import { startFootstepTrail, styleFootprint, footprintElement, maplibreMetresPerPixel } from "@/lib/footsteps";
 import { PLAN_STRUCTURES, planTrees, planEllipse, bridgeParts, BRIDGE_NAME, type PlanTree } from "@/lib/architecturalPlan";
-import { MARKER_COLORS, SHAPES, TREE_MARKERS, shapePath, zoneOfShape, type TreeShape } from "@/lib/treeSurvey";
-import { facilityStatus, facilityType, treeStatus, useFacilities, useParkAreas, type Facility, type ParkZone } from "@/lib/parkAreas";
+import { facilityStatus, facilityType, useFacilities, type Facility } from "@/lib/facilities";
 import { useAppCtx } from "@/contexts/AppContext";
 
 setWorkerUrl(workerUrl);
-
-// ─── Trees of the Park Areas (admin dashboard), or the site plan's markers when offline ───
-
-type TreePoint = { lng: number; lat: number; shape: TreeShape; color: string; dead: boolean; zone: string; species: string; status: string; notes: string };
-const treeIconId = (p: Pick<TreePoint, "shape" | "color" | "dead">) => `tree-${p.dead ? "dead" : p.shape}-${p.color.toLowerCase()}`;
-
-/** The built-in markers from the site plan (lib/treeSurvey), in the plan's colours */
-const STATIC_TREES: TreePoint[] = TREE_MARKERS.map(([lng, lat, s, c]) => ({
-  lng, lat, shape: SHAPES[s]!, color: MARKER_COLORS[c]!, dead: false, zone: zoneOfShape(SHAPES[s]!)?.name ?? "", species: "", status: "", notes: "",
-}));
-
-/** Trees from the Park Areas, each in its zone's marker shape and colour (✕ when dead) */
-function treesFromZones(zones: ParkZone[]): TreePoint[] {
-  return zones.flatMap(z => z.trees.map(t => ({
-    lng: t.lng, lat: t.lat, shape: z.marker_shape, color: z.marker_color, dead: t.status === "dead",
-    zone: z.name, species: t.species ?? "", status: treeStatus(t.status).label, notes: t.notes ?? "",
-  })));
-}
-
-function treeGeoJSON(points: TreePoint[]): GeoJSON.FeatureCollection {
-  return {
-    type: "FeatureCollection",
-    features: points.map(p => ({
-      type: "Feature",
-      geometry: { type: "Point", coordinates: [p.lng, p.lat] },
-      properties: { icon: treeIconId(p), zone: p.zone, species: p.species, status: p.status, notes: p.notes },
-    })),
-  };
-}
-
-/** Adds any tree icons the map doesn't have yet */
-function addTreeIcons(map: MapLibreMap, points: TreePoint[]) {
-  for (const p of points) {
-    const id = treeIconId(p);
-    if (!map.hasImage(id)) map.addImage(id, treeIcon(p.dead ? "dead" : p.shape, p.color), { pixelRatio: 2 });
-  }
-}
 
 /** A facility on the map: its type's emoji in a white disc ringed in its status colour */
 function facilityElement(f: Facility): HTMLElement {
@@ -65,39 +27,6 @@ function facilityElement(f: Facility): HTMLElement {
   el.style.cssText = `width:30px;height:30px;border-radius:999px;background:#fff;border:3px solid ${facilityStatus(f.status).color};display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer;padding:0;${f.status === "closed" ? "opacity:.75;" : ""}`;
   el.textContent = facilityType(f.type).emoji;
   return el;
-}
-
-/**
- * A pin standing on the ground: the zone's shape in its colour with a white outline (or ✕ for a dead
- * tree), on a short stem to a ground dot. Drawn at 2× for sharp edges.
- */
-function treeIcon(shape: TreeShape | "dead", color: string): { width: number; height: number; data: Uint8ClampedArray } {
-  const R = 2, W = 26, H = 36;
-  const canvas = document.createElement("canvas");
-  canvas.width = W * R; canvas.height = H * R;
-  const ctx = canvas.getContext("2d")!;
-  ctx.scale(R, R);
-  // Stem and ground dot
-  ctx.fillStyle = "rgba(0,0,0,0.28)";
-  ctx.beginPath(); ctx.ellipse(13, 33.5, 3.5, 1.4, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = "#3f3f46"; ctx.lineWidth = 1.4;
-  ctx.beginPath(); ctx.moveTo(13, 22); ctx.lineTo(13, 33.2); ctx.stroke();
-  // Shape (24×24 path, centred in the top 26×26)
-  ctx.translate(1, 0.5);
-  const { d, stroke } = shape === "dead" ? { d: "M5 5 L19 19 M19 5 L5 19", stroke: true } : shapePath(shape);
-  const path = new Path2D(d);
-  ctx.lineJoin = "round"; ctx.lineCap = "round";
-  if (stroke) {
-    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 6; ctx.stroke(path);
-    ctx.strokeStyle = color; ctx.lineWidth = 3.4; ctx.stroke(path);
-  } else {
-    ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 2; ctx.shadowOffsetY = 1;
-    ctx.fillStyle = color; ctx.fill(path, "evenodd");
-    ctx.shadowColor = "transparent";
-    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8; ctx.stroke(path);
-  }
-  const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  return { width: img.width, height: img.height, data: img.data };
 }
 
 /**
@@ -151,14 +80,12 @@ export type Zoo3DViewProps = {
   onMapTap?: (lat: number, lng: number) => void;
   /** The dropped location pin, drawn in red */
   droppedPin?: { lat: number; lng: number } | null;
-  /** Facilities (Park Areas) to show, e.g. under the visitor's category filter or search (null/undefined = all) */
+  /** Facilities to show, e.g. under the visitor's category filter or search (null/undefined = all) */
   facilityIds?: number[] | null;
   /** Open (and reset) framing the whole zoo for this map's size, instead of at `center`/`zoom` */
   fitZoo?: boolean;
   /** Each change moves the camera back to its opening view (the page's own "Reset view") */
   resetSignal?: number;
-  /** The page's own Trees switch for the tree survey markers (the visitor map: off until turned on). Unset: the legend's switch decides. */
-  treeMarkers?: boolean;
 };
 
 type LabelMode = "off" | "exhibits" | "all";
@@ -262,7 +189,7 @@ const buildingBase = (k: number, keep: number[] | null) =>
     ["==", ["get", "type"], "landscape"], 0,
     ["*", ["get", "base"], k]] as unknown as number;
 // Footprints that can be clicked to open their place, or (plan structures) to say what they are
-const CLICKABLE_LAYERS = ["zoo-tree-markers", "zoo-buildings", "zoo-fences", "zoo-enclosure-floor", "zoo-plan"];
+const CLICKABLE_LAYERS = ["zoo-buildings", "zoo-fences", "zoo-enclosure-floor", "zoo-plan"];
 const TREE_SHADES = ["#5f7d4a", "#6e8c55", "#7f9a5f"];
 
 function featureData(features: MapFeature[]): GeoJSON.FeatureCollection {
@@ -538,14 +465,8 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
   // The architectural site model, from the official site plan, is the main look
   const [look, setLook] = useState<Look>("architectural");
   const arch = look === "architectural";
-  // Tree survey markers from the site plan, and their legend panel
-  // Tree survey markers: shown unless the page has its own Trees switch (treeMarkers); there is no Tree legend
-  const showTreeMarkers = true;
-  // Facilities and Park Areas from the admin dashboard; polled so changes show up within 30 seconds
-  const parkAreas = useParkAreas(30_000);
+  // Facilities from the admin dashboard; polled so changes show up within 30 seconds
   const facilitiesQuery = useFacilities(30_000);
-  const zones = parkAreas.data;
-  const treePoints = useMemo(() => (zones ? treesFromZones(zones) : STATIC_TREES), [zones]);
   const facilityMarkersRef = useRef<Marker[]>([]);
 
   const stats = useMemo(() => {
@@ -732,26 +653,6 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
         },
       });
 
-      // Tree survey markers from the site plan: pins standing on the ground, above the model, small
-      // enough at the zoo-wide view not to cover the buildings
-      // (the site plan's markers until the Park Areas load, see the effect below)
-      addTreeIcons(map, STATIC_TREES);
-      map.addSource("zoo-tree-markers", { type: "geojson", data: treeGeoJSON(STATIC_TREES) });
-      map.addLayer({
-        id: "zoo-tree-markers", type: "symbol", source: "zoo-tree-markers",
-        layout: {
-          "icon-image": ["get", "icon"],
-          "icon-anchor": "bottom",
-          "icon-size": ["interpolate", ["linear"], ["zoom"], 16.5, 0.42, 18, 0.62, 19.5, 0.95],
-          "icon-allow-overlap": true,
-          "icon-ignore-placement": true,
-          "icon-pitch-alignment": "viewport",
-          "icon-rotation-alignment": "viewport",
-          // Nearer pins drawn over farther ones
-          "symbol-z-order": "viewport-y",
-        },
-      });
-
       // Clicking a footprint opens its place's details; shapes without a place just show their name
       // Picking a position: any tap on the map is where the visitor is standing
       map.on("click", e => {
@@ -765,34 +666,6 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
         if (pickingRef.current) return;
         const hit = e.features?.[0];
         if (!hit) return;
-        // A tree marker: its planting zone from the plan's legend
-        if (hit.layer.id === "zoo-tree-markers") {
-          const root = document.createElement("div");
-          root.className = "font-sans";
-          const title = document.createElement("strong");
-          const species = String(hit.properties["species"] ?? "");
-          title.textContent = species || "Tree";
-          const zoneLine = document.createElement("p");
-          zoneLine.className = "text-sm text-gray-600 mt-1";
-          const status = String(hit.properties["status"] ?? "");
-          zoneLine.textContent = [String(hit.properties["zone"] ?? ""), status].filter(Boolean).join(" · ");
-          root.append(title, zoneLine);
-          const notes = String(hit.properties["notes"] ?? "");
-          if (notes) {
-            const n = document.createElement("p");
-            n.className = "text-sm mt-1";
-            n.textContent = notes;
-            root.append(n);
-          }
-          if (!species) {
-            const p = document.createElement("p");
-            p.className = "text-xs text-gray-500 mt-1";
-            p.textContent = "Species not recorded yet.";
-            root.append(p);
-          }
-          new Popup({ offset: 14 }).setLngLat(e.lngLat).setDOMContent(root).addTo(map);
-          return;
-        }
         const pinId = Number(hit.properties["pinId"]);
         if (pinId > 0) { onSelectPinRef.current(pinId); return; }
         const root = document.createElement("div");
@@ -823,15 +696,14 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
         frame = requestAnimationFrame(() => {
           frame = 0;
           const hits = map.queryRenderedFeatures(e.point, {
-            layers: ["zoo-tree-markers", "zoo-buildings", "zoo-fences", "zoo-tree-canopies", "zoo-route", "zoo-bridge", "zoo-plan", "zoo-enclosure-floor", "zoo-walkways", "zoo-walkways-edge", "zoo-walkways-closed", "zoo-ground", "zoo-water"],
+            layers: ["zoo-buildings", "zoo-fences", "zoo-tree-canopies", "zoo-route", "zoo-bridge", "zoo-plan", "zoo-enclosure-floor", "zoo-walkways", "zoo-walkways-edge", "zoo-walkways-closed", "zoo-ground", "zoo-water"],
           });
           const top = hits[0];
           // Open ground is checked against the zoo's outline
           let what = metresOutsideZoo(e.lngLat.lat, e.lngLat.lng) === 0 ? "Zoo grounds" : "Outside the zoo";
           if (top) {
             const p = top.properties;
-            if (top.layer.id === "zoo-tree-markers") what = `${p["species"] || "Tree"} · ${p["zone"]}${p["status"] ? ` · ${p["status"]}` : ""}`;
-            else if (top.layer.id === "zoo-route") what = "Your walking route";
+            if (top.layer.id === "zoo-route") what = "Your walking route";
             else if (top.layer.id === "zoo-tree-canopies") what = "Tree (illustrative)";
             else if (top.layer.id === "zoo-bridge") what = `${BRIDGE_NAME} · over the lagoon`;
             else if (top.layer.id === "zoo-plan") what = `${p["name"]} · from site plan (estimated)`;
@@ -941,7 +813,6 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
     }
     // Tree canopies would hide the route too
     map.setPaintProperty("zoo-tree-canopies", "fill-extrusion-opacity", route ? 0.4 : 1);
-    map.setPaintProperty("zoo-tree-markers", "icon-opacity", route ? 0.45 : 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded, route]);
 
@@ -952,19 +823,6 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
     // Kerbs in both looks, like the architectural model
     map.setLayoutProperty("zoo-walkways-edge", "visibility", showWalkways ? "visible" : "none");
   }, [loaded, showWalkways, arch]);
-
-  useEffect(() => {
-    if (!loaded) return;
-    mapRef.current?.setLayoutProperty("zoo-tree-markers", "visibility", (props.treeMarkers ?? showTreeMarkers) ? "visible" : "none");
-  }, [loaded, showTreeMarkers, props.treeMarkers]);
-
-  // Trees added, edited or removed in Park Areas
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!loaded || !map) return;
-    addTreeIcons(map, treePoints);
-    (map.getSource("zoo-tree-markers") as GeoJSONSource | undefined)?.setData(treeGeoJSON(treePoints));
-  }, [loaded, treePoints]);
 
   // Facilities: one marker each, with a popup (photo, type, status, description)
   useEffect(() => {
@@ -1305,8 +1163,8 @@ export default function Zoo3DView(props: Zoo3DViewProps) {
             {(
               <p className="rounded-md bg-muted/60 px-2 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
                 {fil
-                  ? `Tinantiya mula sa plano: ang cascading fountain, paradahan at Guard House 2. Halimbawa lang ang mga bilog na puno; ang mga may kulay na marka ng puno ay mula sa site plan. I-click ang isa para sa detalye.`
-                  : `Estimated from the plan: the cascading fountain, parking and Guard House 2. The round model trees are illustrative; the coloured tree markers come from the site plan. Click one for details.`}
+                  ? `Tinantiya mula sa plano: ang cascading fountain, paradahan at Guard House 2. Halimbawa lang ang mga bilog na puno.`
+                  : `Estimated from the plan: the cascading fountain, parking and Guard House 2. The round model trees are illustrative.`}
               </p>
             )}
 

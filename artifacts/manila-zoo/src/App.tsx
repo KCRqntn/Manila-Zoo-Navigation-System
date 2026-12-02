@@ -54,7 +54,6 @@ const AdminFeedback = lazy(() => import("./pages/admin/Feedback"));
 const AdminGames = lazy(() => import("./pages/admin/Games"));
 const AdminAccounts = lazy(() => import("./pages/admin/AdminAccounts"));
 const AdminFacilities = lazy(() => import("./pages/admin/Facilities"));
-const AdminParkAreas = lazy(() => import("./pages/admin/ParkAreas"));
 const AdminNavigationDemo = lazy(() => import("./pages/admin/NavigationDemo"));
 
 // Shown for the moment a page is downloading
@@ -87,7 +86,6 @@ function AdminRouter() {
           <Route path="/admin/animals" component={AdminAnimals} />
           <Route path="/admin/map" component={AdminMapEditor} />
           <Route path="/admin/facilities" component={AdminFacilities} />
-          <Route path="/admin/park-areas" component={AdminParkAreas} />
           {/* Live navigation with a simulated GPS, for demos away from the zoo (admin portal only) */}
           <Route path="/admin/navigation-demo" component={AdminNavigationDemo} />
           <Route path="/admin/qr" component={AdminQrCodes} />

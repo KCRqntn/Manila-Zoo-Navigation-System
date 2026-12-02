@@ -1,6 +1,6 @@
 # ZooBot end-to-end test results
 
-Run 2026-12-01T13:15:16.706Z against http://127.0.0.1:5099/api. **250/250 passed** (100.0%).
+Run 2026-12-02T07:40:48.009Z against http://127.0.0.1:5099/api. **250/250 passed** (100.0%).
 
 Reported intent correct: 250/250. BERT's own prediction correct (before the backend rules): 246/250.
 
@@ -101,7 +101,7 @@ Reported intent correct: 250/250. BERT's own prediction correct (before the back
 | 66 | What is the scientific name of the saltwater crocodile? | ANIMAL_INFORMATION | ANIMAL_INFORMATION | ANIMAL_INFORMATION (0.9938) | Saltwater Crocodile | Saltwater Crocodile | The scientific name of the Saltwater Crocodile is Crocodylus porosus. | PASS |
 | 67 | Is the Philippine eagle endangered? | ANIMAL_INFORMATION | ANIMAL_INFORMATION | ANIMAL_INFORMATION (0.9937) | Philippine Eagle | Philippine Eagle | The Philippine Eagle's conservation status is Critically Endangered. | PASS |
 | 68 | Tell me about the zebra | ANIMAL_INFORMATION | ANIMAL_INFORMATION | ANIMAL_INFORMATION (0.9938) | Zebra, Zebra | Zebra | Zebra (Equus grevyi, Equus quagga, Equus zebra): Zebras belong to the horse family. They have short manes and distinct black and white stripâ€¦ | PASS |
-| 69 | Fun facts about the lion? | ANIMAL_INFORMATION | ANIMAL_INFORMATION | ANIMAL_INFORMATION (0.9937) | African Lion | African Lion | Fun fact: A lion's roar can be heard up to 8 km away. | PASS |
+| 69 | Fun facts about the lion? | ANIMAL_INFORMATION | ANIMAL_INFORMATION | ANIMAL_INFORMATION (0.9937) | African Lion | African Lion | Fun fact: Female lions do most of the hunting. | PASS |
 | 70 | Ano ang capybara? | ANIMAL_INFORMATION | ANIMAL_INFORMATION | ANIMAL_INFORMATION (0.9937) | Capybara, Capybara | Capybara | Capybara (Hydrochoerus hydrochaeris): The capybara is the world's largest rodent and belongs to the family Caviidae, together with guinea piâ€¦ | PASS |
 | 71 | What is the conservation status of the zebra? | ANIMAL_INFORMATION | ANIMAL_INFORMATION | ANIMAL_INFORMATION (0.9938) | Zebra, Zebra | Zebra | Sorry, that information is not currently available in the Manila Zoo database. | PASS |
 | 72 | Tell me about the elephant | ANIMAL_INFORMATION | ANIMAL_INFORMATION | ANIMAL_INFORMATION (0.9938) | not in DB: elephant |  | Sorry, there is no elephant in the Manila Zoo database, so I don't have information about it. See the Animals page for the zoo's animals. | PASS |

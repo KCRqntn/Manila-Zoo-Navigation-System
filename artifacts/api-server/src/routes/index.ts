@@ -25,7 +25,7 @@ import auditLogsRouter from "./auditLogs";
 import backupRouter from "./backup";
 import adminAccountsRouter from "./adminAccounts";
 import rewardsRouter from "./rewards";
-import parkAreasRouter from "./parkAreas";
+import facilitiesRouter from "./facilities";
 import imagesRouter from "./images";
 
 const router: IRouter = Router();
@@ -59,7 +59,7 @@ router.use(auditLogsRouter);
 router.use(backupRouter);
 router.use(adminAccountsRouter);
 router.use(rewardsRouter);
-// Facilities and Park Areas (zones and their trees), shown on the 3D map
-router.use(parkAreasRouter);
+// Facilities, shown on the 3D map
+router.use(facilitiesRouter);
 
 export default router;
